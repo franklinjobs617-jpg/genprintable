@@ -9,14 +9,26 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/styles/christmas.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where does each maze begin?", "acceptedAnswer": {"@type": "Answer", "text": "Start at the opening at the top left. Move along open corridors and exit at the bottom right. The next page shows one complete route."}}, {"@type": "Question", "name": "Which pages should I print for learners?", "acceptedAnswer": {"@type": "Answer", "text": "Print page 1 for the easy maze, page 3 for the medium maze, and page 5 for the challenge. Pages 2, 4 and 6 are the matching answer keys."}}]}</script>
+    <link rel="stylesheet" href="/styles/site-navigation.css">
+    <script src="/script/site-navigation.js" defer></script>
 </head>
 <body class="christmas-page">
-  <header class="christmas-header">
-    <div class="christmas-wrap christmas-nav">
-      <a class="logo" href="/">GenPrintable</a>
-      <nav aria-label="Christmas printables"><a href="/christmas/advent-calendar-printable.html">Advent calendar</a><a href="/maze/theme/christmas-printable.html" aria-current="page">Christmas mazes</a><a href="/word-search/theme/christmas-printable.html">Christmas word search</a></nav>
-    </div>
-  </header>
+  <!-- Shared site header -->
+    <header class="gp-site-header">
+        <div class="gp-wrap gp-header-inner">
+            <a class="gp-brand" href="/"><span class="gp-brand-mark" aria-hidden="true"></span>GenPrintable</a>
+            <nav class="gp-desktop-nav" aria-label="Main navigation">
+                <details class="gp-disclosure "><summary>Tools</summary><div class="gp-panel"><div class="gp-nav-group"><p class="gp-nav-title">Create a worksheet</p><ul><li><a href="/tools/connect-the-dots.html">Connect the Dots Generator</a></li><li><a href="/tools/tracing-generator.html">Name Tracing Generator</a></li><li><a href="/tools/maze-generator.html">Maze Generator</a></li><li><a href="/tools/word-search-generator.html">Word Search Generator</a></li><li><a href="/tools/color-by-number.html">Color by Number Generator</a></li><li><a href="/tools/cut-and-paste-crafts.html">Cut and Paste Crafts</a></li></ul></div></div></details><details class="gp-disclosure gp-wide"><summary>Printables</summary><div class="gp-panel"><div class="gp-nav-group"><p class="gp-nav-title">Ready to print</p><ul><li><a href="/dots/adults/free-printable.html">Free Dot-to-Dot for Adults</a></li><li><a href="/dots/adults/printable.html">Printable Dot-to-Dot Art</a></li><li><a href="/dots/difficulty/hard-printable.html">Hard Dot-to-Dot</a></li><li><a href="/dots/difficulty/extreme-printable.html">Extreme Dot-to-Dot</a></li><li><a href="/dots/topic/alphabet-printable.html">Alphabet Dot-to-Dot</a></li><li><a href="/tracing/preschool/name-tracing.html">Name Tracing Worksheets</a></li></ul></div><div class="gp-nav-group"><p class="gp-nav-title">Christmas printables</p><ul><li><a href="/christmas/advent-calendar-printable.html">Printable Advent Calendar</a></li><li><a href="/maze/theme/christmas-printable.html" aria-current="page">Christmas Mazes</a></li><li><a href="/word-search/theme/christmas-printable.html">Christmas Word Search</a></li></ul></div></div></details>
+                <a href="/christmas/advent-calendar-printable.html" class="gp-seasonal-link">Printable Advent Calendar</a>
+                <a href="/about.html" class="gp-about-link">About</a>
+            </nav>
+            <div class="gp-header-actions">
+                <nav class="gp-mobile-nav" aria-label="Main navigation"><details class="gp-disclosure gp-wide"><summary>Menu</summary><div class="gp-panel"><div class="gp-nav-group"><p class="gp-nav-title">Christmas printables</p><ul><li><a href="/christmas/advent-calendar-printable.html">Printable Advent Calendar</a></li><li><a href="/maze/theme/christmas-printable.html" aria-current="page">Christmas Mazes</a></li><li><a href="/word-search/theme/christmas-printable.html">Christmas Word Search</a></li></ul></div><div class="gp-nav-group"><p class="gp-nav-title">Create a worksheet</p><ul><li><a href="/tools/connect-the-dots.html">Connect the Dots Generator</a></li><li><a href="/tools/tracing-generator.html">Name Tracing Generator</a></li><li><a href="/tools/maze-generator.html">Maze Generator</a></li><li><a href="/tools/word-search-generator.html">Word Search Generator</a></li><li><a href="/tools/color-by-number.html">Color by Number Generator</a></li><li><a href="/tools/cut-and-paste-crafts.html">Cut and Paste Crafts</a></li></ul></div><div class="gp-nav-group"><p class="gp-nav-title">Ready to print</p><ul><li><a href="/dots/adults/free-printable.html">Free Dot-to-Dot for Adults</a></li><li><a href="/dots/adults/printable.html">Printable Dot-to-Dot Art</a></li><li><a href="/dots/difficulty/hard-printable.html">Hard Dot-to-Dot</a></li><li><a href="/dots/difficulty/extreme-printable.html">Extreme Dot-to-Dot</a></li><li><a href="/dots/topic/alphabet-printable.html">Alphabet Dot-to-Dot</a></li><li><a href="/tracing/preschool/name-tracing.html">Name Tracing Worksheets</a></li></ul></div><div class="gp-nav-group"><p class="gp-nav-title">About GenPrintable</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/pricing.html">Pricing</a></li></ul></div></div></details></nav>
+                <button type="button" class="gp-theme" aria-label="Dark mode" aria-pressed="false" hidden><span aria-hidden="true">◐</span></button>
+            </div>
+        </div>
+    </header>
+    <!-- End shared site header -->
   <main class="christmas-wrap">
     <section class="christmas-hero" aria-labelledby="page-title">
       <div>
@@ -53,15 +65,14 @@
       <h3>Which pages should I print for learners?</h3><p>Print page 1 for the easy maze, page 3 for the medium maze, and page 5 for the challenge. Pages 2, 4 and 6 are the matching answer keys.</p>
     </section>
   </main>
-  <footer class="christmas-footer">
-    <div class="christmas-wrap">
-      <nav aria-label="Site information">
-        <a href="/about.html">About GenPrintable</a>
-        <a href="/contact.html">Contact</a>
-        <a href="/privacy.html">Privacy</a>
-        <a href="/terms.html">Terms</a>
-      </nav>
-    </div>
-  </footer>
+  <footer class="gp-site-footer">
+        <div class="gp-wrap">
+            <nav class="gp-footer-directory" aria-label="Explore GenPrintable"><div class="gp-nav-group"><p class="gp-nav-title">Tools</p><ul><li><a href="/tools/connect-the-dots.html">Connect the Dots Generator</a></li><li><a href="/tools/tracing-generator.html">Name Tracing Generator</a></li><li><a href="/tools/maze-generator.html">Maze Generator</a></li><li><a href="/tools/word-search-generator.html">Word Search Generator</a></li><li><a href="/tools/color-by-number.html">Color by Number Generator</a></li><li><a href="/tools/cut-and-paste-crafts.html">Cut and Paste Crafts</a></li></ul></div><div class="gp-nav-group"><p class="gp-nav-title">Printables</p><ul><li><a href="/dots/adults/free-printable.html">Free Dot-to-Dot for Adults</a></li><li><a href="/dots/adults/printable.html">Printable Dot-to-Dot Art</a></li><li><a href="/dots/difficulty/hard-printable.html">Hard Dot-to-Dot</a></li><li><a href="/dots/difficulty/extreme-printable.html">Extreme Dot-to-Dot</a></li><li><a href="/dots/topic/alphabet-printable.html">Alphabet Dot-to-Dot</a></li><li><a href="/tracing/preschool/name-tracing.html">Name Tracing Worksheets</a></li><li><a href="/dots/adults/for-adults-printable.html">Landmark Dot-to-Dot</a></li></ul></div><div class="gp-nav-group"><p class="gp-nav-title">Seasonal printables</p><ul><li><a href="/christmas/advent-calendar-printable.html">Printable Advent Calendar</a></li><li><a href="/maze/theme/christmas-printable.html" aria-current="page">Christmas Mazes</a></li><li><a href="/word-search/theme/christmas-printable.html">Christmas Word Search</a></li><li><a href="/dots/theme/halloween-printable.html">Halloween Dot-to-Dot</a></li><li><a href="/maze/theme/halloween-printable.html">Halloween Mazes</a></li><li><a href="/maze/theme/valentine-printable.html">Valentine Mazes</a></li></ul></div><div class="gp-nav-group"><p class="gp-nav-title">GenPrintable</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/pricing.html">Pricing</a></li><li><a href="/#difference">How we make the printables</a></li></ul></div></nav>
+            <div class="gp-footer-bottom">
+                <p>&copy; <span data-gp-year>2026</span> GenPrintable</p>
+                <nav aria-label="Site policies"><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></nav>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

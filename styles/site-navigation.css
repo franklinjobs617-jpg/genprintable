@@ -1,0 +1,183 @@
+.gp-site-header, .gp-site-footer, .gp-announcement {
+    --gp-surface: #fffdf8;
+    --gp-panel: #fff;
+    --gp-ink: #182e38;
+    --gp-muted: #465a60;
+    --gp-line: #deded3;
+    --gp-teal: #18594b;
+    --gp-accent: #8b2d40;
+    --gp-highlight: #edf5ed;
+    color: var(--gp-ink);
+    font: 500 .91rem/1.45 "Plus Jakarta Sans", system-ui, sans-serif;
+}
+.dark :is(.gp-site-header, .gp-site-footer, .gp-announcement) {
+    --gp-surface: #14232d;
+    --gp-panel: #1b303b;
+    --gp-ink: #edf6f3;
+    --gp-muted: #bccac7;
+    --gp-line: #3f5157;
+    --gp-teal: #ade6c9;
+    --gp-accent: #ffc1c8;
+    --gp-highlight: #243e42;
+}
+.gp-site-header *, .gp-site-footer *, .gp-announcement * { box-sizing: border-box; }
+.gp-wrap { width: min(1180px, calc(100% - 32px)); margin-inline: auto; }
+.gp-site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--gp-surface);
+    border-bottom: 1px solid var(--gp-line);
+}
+.gp-header-inner {
+    position: relative;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+.gp-site-header a, .gp-site-footer a, .gp-announcement a {
+    color: inherit;
+    text-decoration: none;
+}
+.gp-site-header :is(a, button, summary):focus-visible,
+.gp-site-footer a:focus-visible, .gp-announcement a:focus-visible {
+    outline: 2px solid var(--gp-teal);
+    outline-offset: 2px;
+}
+.gp-site-header .gp-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    white-space: nowrap;
+    font: 800 1.12rem/1 "Outfit", system-ui, sans-serif;
+}
+.gp-brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: #17624f;
+    display: grid;
+    place-items: center;
+}
+.gp-brand-mark::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin: -7px 7px 0 0;
+    border-radius: 1px;
+    background: #edfff2;
+    box-shadow: 7px 0 #a3e7bf, 0 7px #a3e7bf, 7px 7px #edfff2;
+}
+.gp-desktop-nav, .gp-header-actions { display: flex; align-items: center; gap: 10px; }
+.gp-header-actions { margin-left: auto; }
+.gp-desktop-nav > a, .gp-disclosure > summary, .gp-theme {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-weight: 700;
+}
+.gp-disclosure { position: relative; }
+.gp-disclosure > summary { cursor: pointer; list-style: none; }
+.gp-disclosure > summary::-webkit-details-marker { display: none; }
+.gp-disclosure > summary::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-bottom: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+}
+.gp-disclosure[open] > summary::after { transform: translateY(1px) rotate(225deg); }
+.gp-desktop-nav > a:hover, .gp-disclosure > summary:hover, .gp-disclosure[open] > summary {
+    background: var(--gp-highlight);
+}
+.gp-desktop-nav > .gp-seasonal-link { color: var(--gp-accent); }
+.gp-panel {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: max-content;
+    min-width: 224px;
+    padding: 10px;
+    background: var(--gp-panel);
+    border: 1px solid var(--gp-line);
+    border-radius: 12px;
+    box-shadow: 0 12px 26px #172f4626;
+}
+.gp-wide .gp-panel { display: grid; grid-template-columns: 1.18fr 1fr; gap: 12px; }
+.gp-nav-title {
+    margin: 0 0 7px;
+    color: var(--gp-muted);
+    font-size: .82rem;
+    font-weight: 800;
+}
+.gp-nav-group ul { margin: 0; padding: 0; list-style: none; }
+.gp-panel .gp-nav-title { padding: 4px 8px 0; }
+.gp-panel a { display: flex; align-items: center; min-height: 44px; padding: 6px 8px; border-radius: 6px; }
+.gp-panel a:hover, .gp-panel a[aria-current="page"] {
+    background: var(--gp-highlight);
+    color: var(--gp-teal);
+}
+.gp-site-header a[aria-current="page"], .gp-site-footer a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.gp-theme {
+    justify-content: center;
+    min-width: 44px;
+    font-size: 1.25rem;
+    border: 1px solid var(--gp-line);
+    background: var(--gp-panel);
+    cursor: pointer;
+}
+.gp-theme[hidden], .gp-mobile-nav { display: none; }
+.gp-announcement { background: var(--gp-highlight); border-bottom: 1px solid var(--gp-line); }
+.gp-announcement-inner {
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 3px 15px;
+    padding-block: 5px;
+    font-size: .83rem;
+}
+.gp-announcement strong { color: var(--gp-accent); }
+.gp-announcement a { color: var(--gp-teal); text-decoration: underline; text-underline-offset: .18em; }
+.gp-site-footer { background: var(--gp-surface); border-top: 1px solid var(--gp-line); padding: 32px 0 18px; }
+.gp-footer-directory { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.gp-footer-directory .gp-nav-title { color: var(--gp-ink); font-size: .92rem; }
+.gp-footer-directory a, .gp-footer-bottom a { display: inline-flex; align-items: center; min-height: 32px; }
+.gp-site-footer a:hover { color: var(--gp-teal); text-decoration: underline; text-underline-offset: .18em; }
+.gp-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px 20px;
+    flex-wrap: wrap;
+    align-items: center;
+    border-top: 1px solid var(--gp-line);
+    padding-top: 12px;
+    margin-top: 20px;
+    font-size: .85rem;
+    color: var(--gp-muted);
+}
+.gp-footer-bottom p { margin: 0; }
+.gp-footer-bottom nav { display: flex; flex-wrap: wrap; gap: 5px 17px; }
+@media (max-width: 750px) {
+    .gp-desktop-nav { display: none; }
+    .gp-mobile-nav { display: block; }
+    .gp-mobile-nav .gp-disclosure { position: static; }
+    .gp-mobile-nav .gp-panel { top: 100%; right: 0; width: auto; max-height: 72vh; overflow: auto; }
+    .gp-footer-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 17px; }
+    .gp-announcement-inner { justify-content: flex-start; }
+}
+@media (max-width: 380px) {
+    .gp-announcement-inner strong { flex-basis: 100%; }
+    .gp-header-inner { gap: 10px; }
+    .gp-header-actions { gap: 3px; }
+}

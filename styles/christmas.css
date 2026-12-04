@@ -60,47 +60,22 @@
 .winter-home a { color: inherit; text-underline-offset: 4px; text-decoration: underline; font-size: .92rem; }
 .winter-home a:first-child { background:#ffd896; color:#172b3b; border-radius: 8px; padding:0 13px; text-decoration:none; }
 .winter-home a:hover { text-decoration: underline; }
-.winter-motion {
-    position: absolute;
-    z-index: 2;
-    top: 5px;
-    right: 9px;
-    min-height: 44px;
-    padding: 0 10px;
-    border: 1px solid #adc5cc;
-    border-radius: 7px;
-    background: #17334b;
-    color: #fff6df;
-    font-weight: 600;
-    font-size: .8rem;
-    cursor: pointer;
-}
-.winter-motion[hidden] { display: none; }
 @keyframes winter-snow { to { transform: translateY(72px); } }
 @keyframes winter-flight {
-    0%, 100% { transform: translate(0, 4px) rotate(-3deg); }
-    50% { transform: translate(37%, -5px) rotate(1deg); }
+    from { transform: translate(-12%, 8px) rotate(-3deg); }
+    to { transform: translate(15%, 1px) rotate(0deg); }
 }
 @media (prefers-reduced-motion: no-preference) {
-    .winter-scene[data-motion="on"] .winter-sky::before { animation: winter-snow 6s linear infinite; }
-    .winter-scene[data-motion="on"] .winter-sky::after { animation: winter-snow 10s linear infinite; }
-    .winter-scene[data-motion="on"] .winter-sleigh { animation: winter-flight 10s ease-in-out infinite; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .winter-motion { display: none; }
+    .winter-scene[data-motion="intro"] .winter-sky::before { animation: winter-snow 3.8s linear 1; }
+    .winter-scene[data-motion="intro"] .winter-sky::after { animation: winter-snow 4.5s linear 1; }
+    .winter-scene[data-motion="intro"] .winter-sleigh { animation: winter-flight 4.2s ease-out 1 both; }
 }
 .christmas-page { margin: 0; background: #f7f3eb; color:#192d37; font: 16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif; }
 .christmas-page * { box-sizing: border-box; }
-.christmas-page a { color:#16564c; text-underline-offset: .2em; }
-.winter-home a:focus-visible, .winter-motion:focus-visible, .christmas-page :focus-visible { outline: 3px solid #b85b05; outline-offset: 4px; }
-.winter-home a:focus-visible, .winter-motion:focus-visible { outline-color: #ffe8a9; }
-.christmas-header { background:#fffdf6; border-bottom:1px solid #ddd9c9; }
+.christmas-page main a { color:#16564c; text-underline-offset: .2em; }
+.winter-home a:focus-visible, .christmas-page main :focus-visible { outline: 3px solid #b85b05; outline-offset: 4px; }
+.winter-home a:focus-visible { outline-color: #ffe8a9; }
 .christmas-wrap { width:min(1100px,calc(100% - 32px)); margin-inline:auto; }
-.christmas-nav { min-height:57px; display:flex; gap:3px 17px; justify-content:space-between; align-items:center; flex-wrap:wrap; padding-block:7px; }
-.christmas-nav nav { display:flex; gap:0 15px; flex-wrap:wrap; }
-.christmas-nav a { display:inline-flex; align-items:center; min-height:44px; font-size:.9rem; }
-.christmas-nav .logo { font-weight:850; font-size:1.18rem; color:#193944; text-decoration:none; }
-.christmas-nav a[aria-current="page"] { color:#79222d; }
 .christmas-hero {
     display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:24px;
     background:#fffdf6; border:1px solid #e5dece; border-radius:24px;
@@ -127,8 +102,6 @@
 .christmas-day .day { display:block; color:#6e3037; font-size:.85rem; font-weight:700; margin-bottom:6px; }
 .christmas-faq p { margin-top:4px; }
 .christmas-faq h3 { margin-bottom:3px; }
-.christmas-footer { margin-top:38px; padding:22px 0; background:#fffdf6; border-top:1px solid #e5dece; }
-.christmas-footer nav { display:flex; flex-wrap:wrap; gap:9px 20px; }
 @media (max-width:690px) {
     .christmas-hero { grid-template-columns:1fr; }
     .christmas-guide,.christmas-day { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -137,3 +110,11 @@
     .christmas-downloads > a { flex:1; justify-content:center; white-space:nowrap; font-size:.88rem; }
     .christmas-guide { grid-template-columns:1fr; }
 }
+
+.dark .christmas-page { background: #14232d; color: #edf6f3; }
+.dark .christmas-hero, .dark .christmas-guide > li, .dark .christmas-day > li {
+    background: #1b303b;
+    border-color: #3f5157;
+}
+.dark .christmas-day .day { color: #ffc1c8; }
+.dark .christmas-page main a:not(.download) { color: #ade6c9; }
