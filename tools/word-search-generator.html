@@ -5,14 +5,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Word Search Generator Studio - GenPrintable</title>
-    <meta name="description" content="Create custom word search puzzles with our AI-powered generator.">
+    <title>Word Search Generator | GenPrintable</title>
+    <meta name="description" content="Turn a word list into a printable letter grid.">
 
     <!-- Core Tech Stack -->
     <script src="https://cdn.tailwindcss.com"></script>
     <meta name="google-adsense-account" content="ca-pub-3383070348689557">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3383070348689557"
-        crossorigin="anonymous"></script>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
@@ -183,6 +182,8 @@
             text-align: center;
         }
     </style>
+    <link rel="canonical" href="https://genprintable.com/tools/word-search-generator.html">
+    <link rel="stylesheet" href="/styles/worksheets.css">
 </head>
 
 <body
@@ -301,6 +302,7 @@ LEMON</textarea>
                         <i class="fa-solid fa-rotate-right"></i> Scramble / Generate
                     </button>
                     <div class="grid grid-cols-3 gap-3">
+                        <p id="omitted-words" role="status" class="text-sm text-amber-800 dark:text-amber-300"></p>
                         <button id="btn-solve" onclick="toggleSolution()"
                             class="w-full py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-all active:scale-[0.98]">
                             <i class="fa-regular fa-eye text-red-500 mr-1"></i> Answer
@@ -387,148 +389,7 @@ LEMON</textarea>
             </div>
 
             <!-- SECTION 1: SEO Article -->
-            <section class="py-16 max-w-5xl mx-auto px-6 lg:px-8 bg-white">
-                <h2 class="text-3xl md:text-4xl font-display font-bold text-slate-900 dark:text-white mb-8">
-                    Unlocking Density: How Our AI Algorithm Creates Better Puzzles
-                </h2>
-
-                <article class="prose prose-lg text-slate-600 dark:text-slate-300 max-w-none">
-                    <p class="leading-relaxed mb-6">
-                        Why settle for a basic <strong class="text-slate-900 dark:text-slate-100">Word Search
-                            Creator</strong> when you can use optimization? Generic tools rely on simple randomization,
-                        leading to low word density and poor quality. Our proprietary <strong
-                            class="text-slate-900 dark:text-slate-100">AI Word Search Generator</strong> strategically
-                        places every word to maximize overlap and minimize wasted space. This is what allows you to <a
-                            href="/tools/word-search-generator.html"
-                            class="text-brand-600 hover:text-brand-500 font-bold underline decoration-2 decoration-brand-200 hover:decoration-brand-500 transition">create
-                            your own word search puzzle</a> with a huge list of vocabulary, guaranteed to be solvable
-                        and challenging.
-                    </p>
-
-                    <!-- Infographic Placeholder -->
-                    <figure
-                        class="my-10 bg-slate-100 dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700">
-                        <div class="w-full h-[350px] flex flex-col items-center justify-center text-slate-400 gap-3 ">
-                            <img src="/images/ai-word-search-generator-density-advantage.png"
-                                class="h-[350px] bg-slate-50 dark:bg-slate-800"
-                                alt="Bar chart showing GenPrintable AI Word Search Generator achieving a 28% higher word placement density (32%) compared to competitors A, B, and C (under 15%). Title: AI Word Search Generator Density Advantage (2025).">
-                        </div>
-                        <figcaption
-                            class="p-4 text-center text-sm font-medium text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-                            Visualizing the difference: AI ensures higher word density and better use of space than
-                            standard tools.
-                        </figcaption>
-                    </figure>
-
-                    <!-- Teal Callout -->
-                    <div class="my-10 p-6 border-l-4 border-teal-500 bg-teal-50 dark:bg-teal-900/20 rounded-r-xl">
-                        <p class="font-bold text-teal-900 dark:text-teal-200 mb-2">Original Performance Data (E-E-A-T):
-                        </p>
-                        <p class="text-teal-800 dark:text-teal-100 text-sm md:text-base leading-relaxed">
-                            In our independent testing with a 50-word list, the GenPrintable <strong
-                                class="font-bold">Free Word Search Generator</strong> achieved a 28% higher word
-                            placement density and a 100% path solvability rate compared to the three leading online
-                            competitors.
-                        </p>
-                    </div>
-
-                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-12 mb-4">The 3 Steps to Create Your
-                        Own Custom Word Search</h3>
-                    <ol class="list-decimal list-inside space-y-3 pl-2 mb-8 marker:font-bold marker:text-brand-600">
-                        <li>Paste your word list and choose your title.</li>
-                        <li>Select the AI difficulty setting (Easy, Medium, Hard).</li>
-                        <li>Download your <strong class="text-slate-900 dark:text-slate-100">Custom Word Search
-                                Generator</strong> PDF instantly (Answer Key included).</li>
-                    </ol>
-
-                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-12 mb-4">Expert Strategies: Using
-                        Word Searches for Vocabulary & Spelling</h3>
-                    <p class="leading-relaxed mb-8">
-                        Our <strong class="text-slate-900 dark:text-slate-100">AI Word Search Generator</strong> is a
-                        secret weapon for educators. Use the tool to focus on specific learning objectives, whether
-                        you're teaching primary sight words or advanced ESL vocabulary. The option to control word
-                        direction is key to effectively challenging students on their <strong
-                            class="text-slate-900 dark:text-slate-100">spelling word search generator</strong> practice.
-                    </p>
-
-                    <!-- Indigo Callout -->
-                    <div class="my-8 p-6 border-l-4 border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20 rounded-r-xl">
-                        <p class="font-bold text-indigo-900 dark:text-indigo-200 mb-2 flex items-center gap-2">
-                            <i class="fa-solid fa-graduation-cap"></i> Teacher Case Study: ESL Vocabulary Success
-                        </p>
-                        <p class="text-indigo-800 dark:text-indigo-100 text-sm md:text-base italic leading-relaxed">
-                            "An ESL teacher used our AI tool to quickly generate 10 theme-specific puzzles (e.g.,
-                            'Verbs,' 'Adjectives') in under five minutes. The customizable difficulty allowed her to use
-                            the same word list for both beginner (horizontal only) and intermediate (diagonal/reversed)
-                            groups, saving hours of prep time."
-                        </p>
-                    </div>
-                </article>
-            </section>
-
-            <!-- SECTION 2: Themes Grid -->
-            <section class="py-12 bg-slate-50 dark:bg-slate-800/50 border-y border-slate-200 dark:border-slate-800">
-                <div class="max-w-5xl mx-auto px-6 lg:px-8">
-                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-6 text-center">
-                        Explore Seasonal & Theme Word Search Printables
-                    </h2>
-                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-10 text-center max-w-2xl mx-auto">
-                        Download ready-to-print puzzles made by our <strong
-                            class="text-slate-900 dark:text-slate-200">Free Word Search Maker</strong> for holidays,
-                        seasons, and specific learning needs:
-                    </p>
-
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                        <!-- Christmas -->
-                        <a href="/word-search/theme/christmas-printable"
-                            class="group block text-center p-5 rounded-2xl bg-white dark:bg-slate-800 shadow-sm hover:shadow-xl transition-all border border-slate-200 dark:border-slate-700 hover:-translate-y-1">
-                            <div
-                                class="aspect-[3/4] bg-red-50 dark:bg-red-900/20 rounded-xl mb-4 flex items-center justify-center text-red-200 group-hover:scale-105 transition-transform duration-300">
-                                <i class="fa-solid fa-sleigh text-5xl text-red-500"></i>
-                            </div>
-                            <p
-                                class="font-bold text-lg text-slate-800 dark:text-slate-100 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
-                                Christmas</p>
-                        </a>
-
-                        <!-- Summer -->
-                        <a href="/word-search/theme/summer-printable"
-                            class="group block text-center p-5 rounded-2xl bg-white dark:bg-slate-800 shadow-sm hover:shadow-xl transition-all border border-slate-200 dark:border-slate-700 hover:-translate-y-1">
-                            <div
-                                class="aspect-[3/4] bg-blue-50 dark:bg-blue-900/20 rounded-xl mb-4 flex items-center justify-center text-blue-200 group-hover:scale-105 transition-transform duration-300">
-                                <i class="fa-solid fa-sun text-5xl text-blue-500"></i>
-                            </div>
-                            <p
-                                class="font-bold text-lg text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                                Summer</p>
-                        </a>
-
-                        <!-- Name Puzzle -->
-                        <a href="/word-search/custom/name-puzzle"
-                            class="group block text-center p-5 rounded-2xl bg-white dark:bg-slate-800 shadow-sm hover:shadow-xl transition-all border border-slate-200 dark:border-slate-700 hover:-translate-y-1">
-                            <div
-                                class="aspect-[3/4] bg-purple-50 dark:bg-purple-900/20 rounded-xl mb-4 flex items-center justify-center text-purple-200 group-hover:scale-105 transition-transform duration-300">
-                                <i class="fa-solid fa-font text-5xl text-purple-500"></i>
-                            </div>
-                            <p
-                                class="font-bold text-lg text-slate-800 dark:text-slate-100 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-                                Name Puzzle</p>
-                        </a>
-
-                        <!-- Halloween -->
-                        <a href="/word-search/theme/halloween-printable"
-                            class="group block text-center p-5 rounded-2xl bg-white dark:bg-slate-800 shadow-sm hover:shadow-xl transition-all border border-slate-200 dark:border-slate-700 hover:-translate-y-1">
-                            <div
-                                class="aspect-[3/4] bg-orange-50 dark:bg-orange-900/20 rounded-xl mb-4 flex items-center justify-center text-orange-200 group-hover:scale-105 transition-transform duration-300">
-                                <i class="fa-solid fa-spider text-5xl text-orange-500"></i>
-                            </div>
-                            <p
-                                class="font-bold text-lg text-slate-800 dark:text-slate-100 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
-                                Halloween</p>
-                        </a>
-                    </div>
-                </div>
-            </section>
+            <article class="tool-notes"><h2>Word Search Generator guide</h2><p>Type one word per line and give the puzzle a title. Choose a grid big enough for your longest word. Use Scramble / Generate for another arrangement and Answer to inspect the placement before exporting.</p><p>For a classroom activity with a separate answer page, <a href="/word-search/theme/christmas-printable.html">download one of three Christmas word searches</a>. Choose the nine-letter-wide grid for short words or the larger grid for diagonals and backwards words.</p><p><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p></article>
 
             <!-- SECTION 3: FAQs -->
             <section class="py-16 max-w-3xl mx-auto px-6 lg:px-8">
@@ -601,9 +462,7 @@ LEMON</textarea>
                             </span>
                         </summary>
                         <p class="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-                            Our AI algorithm is designed to handle high density. While typical grids hold 10-15 words,
-                            you can add 20-30 words (depending on grid size) and our tool will intelligently fit them
-                            in.
+                            Choose a grid that fits the longest word. If a word does not fit, the editor lists it beside the settings. Increase the grid or shorten your list before printing.
                         </p>
                     </details>
                 </div>
@@ -776,6 +635,7 @@ LEMON</textarea>
             let grid = Array(rows).fill(null).map(() => Array(cols).fill(null).map(() => null));
             const dirs = [{ dr: 0, dc: 1 }, { dr: 0, dc: -1 }, { dr: 1, dc: 0 }, { dr: -1, dc: 0 }];
             if (useDiagonals) dirs.push({ dr: 1, dc: 1 }, { dr: 1, dc: -1 }, { dr: -1, dc: 1 }, { dr: -1, dc: -1 });
+            const placedWords = new Set();
             const shuffled = [...words].sort(() => Math.random() - 0.5);
             for (const word of shuffled) {
                 let placed = false; let attempts = 0;
@@ -783,11 +643,11 @@ LEMON</textarea>
                     attempts++;
                     const r = Math.floor(Math.random() * rows); const c = Math.floor(Math.random() * cols);
                     const d = dirs[Math.floor(Math.random() * dirs.length)];
-                    if (canPlaceWord(word, grid, r, c, d.dr, d.dc, rows, cols)) { placeWord(word, grid, r, c, d.dr, d.dc); placed = true; }
+                    if (canPlaceWord(word, grid, r, c, d.dr, d.dc, rows, cols)) { placeWord(word, grid, r, c, d.dr, d.dc); placed = true; placedWords.add(word); }
                 }
             }
             for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (!grid[r][c]) grid[r][c] = { letter: getRandomLetter(), isWord: false };
-            return grid;
+            return { grid, placedWords };
         }
         function generatePuzzle() {
             const rows = parseInt(document.getElementById('input-rows').value);
@@ -796,8 +656,13 @@ LEMON</textarea>
             const useDiagonals = document.getElementById('input-diagonals').checked;
             const caseType = document.getElementById('input-case').value;
             let words = rawText.split('\n').map(w => w.trim()).filter(w => w.length > 0).map(w => w.toUpperCase());
-            currentGrid = generateGrid(words, rows, cols, useDiagonals);
-            render(currentGrid, rows, cols, caseType, words);
+            const result = generateGrid(words, rows, cols, useDiagonals);
+            currentGrid = result.grid;
+            const missing = words.filter(word => !result.placedWords.has(word));
+            document.getElementById('omitted-words').textContent = missing.length
+                ? 'Could not fit: ' + missing.join(', ') + '. Enlarge the grid or shorten the list.'
+                : '';
+            render(currentGrid, rows, cols, caseType, words.filter(word => result.placedWords.has(word)));
             solutionMode = false; updateSolutionButton();
         }
         function render(grid, rows, cols, caseType, words) {

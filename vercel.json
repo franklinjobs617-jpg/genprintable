@@ -1,0 +1,34 @@
+{
+  "redirects": [
+    {
+      "source": "/dots/adults/difficulty/hard-printable.html",
+      "destination": "/dots/difficulty/hard-printable.html",
+      "permanent": true
+    },
+    {
+      "source": "/dots/difficulty/easy-printable.html",
+      "destination": "/dots/adults/free-printable.html",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/hard-connect-dots-500-1000-abstract-preview.pdf",
+      "destination": "/printable-pdf/worksheets/aster.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/hardest-dot-to-dot-completion-time-statistics-chart.pdf",
+      "destination": "/dots/difficulty/extreme-printable.html",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/printable-vintage-car-dot-to-dot-750-hard.pdf",
+      "destination": "/dots/difficulty/hard-printable.html",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/detailed-animal-connect-the-dots-600-adults.pdf",
+      "destination": "/dots/difficulty/hard-printable.html",
+      "permanent": true
+    }
+  ]
+}
