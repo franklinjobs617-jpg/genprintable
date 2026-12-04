@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles/christmas.css">
+    <script src="/script/christmas-motion.js" defer></script>
     <title>Educational Printables and Worksheet Generators | GenPrintable</title>
     <meta name="description" content="Create handwriting, maze, word search and dot-to-dot worksheets or download classroom-ready activity packs.">
 
@@ -154,61 +156,6 @@
             animation: fadeInDown 0.3s ease-out forwards;
         }
 
-        .advent-banner {
-            background: #ecfdf5;
-            color: #064e3b;
-            border-bottom: 1px solid #a7f3d0;
-        }
-
-        .dark .advent-banner {
-            background: #06382f;
-            color: #d1fae5;
-            border-color: #136652;
-        }
-
-        .advent-banner[hidden],
-        .advent-banner-dismiss[hidden] {
-            display: none;
-        }
-
-        .advent-banner-inner {
-            display: flex;
-            align-items: center;
-            gap: 0.25rem;
-            max-width: 80rem;
-            margin-inline: auto;
-            padding-inline: 0.75rem;
-        }
-
-        .advent-banner-link {
-            flex: 1 1 auto;
-            display: grid;
-            place-items: center;
-            min-height: 44px;
-            padding: 0.45rem 0.25rem;
-            color: inherit;
-            font-size: 0.875rem;
-            font-weight: 700;
-            line-height: 1.35;
-            text-align: center;
-            text-decoration: underline;
-            text-underline-offset: 0.18em;
-        }
-
-        .advent-banner-dismiss {
-            flex: 0 0 44px;
-            width: 44px;
-            height: 44px;
-            color: inherit;
-            font-size: 1.25rem;
-            border-radius: 0.375rem;
-        }
-
-        .advent-banner-link:focus-visible,
-        .advent-banner-dismiss:focus-visible {
-            outline: 2px solid currentColor;
-            outline-offset: -3px;
-        }
     </style>
     <link rel="canonical" href="https://genprintable.com/">
     <link rel="stylesheet" href="/styles/worksheets.css">
@@ -315,6 +262,7 @@
                     </div>
                 </div>
 
+                <a href="/christmas/advent-calendar-printable.html" class="text-sm font-bold text-rose-800 dark:text-rose-300 hover:underline">Christmas</a>
                 <a href="/index.html#difference"
                     class="text-sm font-semibold text-paper-800 hover:text-brand-600 transition-colors dark:text-slate-200 dark:hover:text-brand-400">Features</a>
                 <a href="/pricing.html"
@@ -334,7 +282,7 @@
                     Start Creating
                 </a>
             </div>
-            <button id="mobile-menu-btn" class="md:hidden text-slate-600 dark:text-slate-200 text-2xl p-2"><i
+            <button id="mobile-menu-btn" aria-label="Open site menu" class="md:hidden text-slate-600 dark:text-slate-200 text-2xl p-2"><i
                     class="fa-solid fa-bars"></i></button>
         </div>
 
@@ -410,6 +358,7 @@
                 <div class="mb-4">
                     <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 ml-1">Explore</h3>
                     <div class="flex flex-col space-y-1">
+                        <a href="/christmas/advent-calendar-printable.html" class="flex items-center min-h-11 pl-3 rounded-xl font-bold text-rose-800 dark:text-rose-300 hover:underline">Christmas printables</a>
                         <a href="/index.html#difference" onclick="toggleMenu()"
                             class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 group"><span
                                 class="text-base font-bold text-slate-800 dark:text-slate-200">Features</span><i
@@ -443,42 +392,6 @@
             </div>
         </div>
     </header>
-
-    <aside class="advent-banner" id="advent-banner" aria-label="Christmas activity">
-        <div class="advent-banner-inner">
-            <a class="advent-banner-link"
-                href="https://onedooraday.com/?utm_source=genprintable&amp;utm_medium=referral&amp;utm_campaign=advent_2026&amp;utm_content=header_banner"
-                target="_blank" rel="noopener">
-                Make a free Advent calendar with your family
-            </a>
-            <button class="advent-banner-dismiss" type="button" aria-label="Dismiss Christmas activity" hidden>
-                <span aria-hidden="true">×</span>
-            </button>
-        </div>
-    </aside>
-    <script>
-        (() => {
-            const banner = document.getElementById('advent-banner');
-            const dismiss = banner.querySelector('.advent-banner-dismiss');
-            const storageKey = 'genprintable-advent-2026-dismissed';
-            try {
-                banner.hidden = localStorage.getItem(storageKey) === '1';
-            } catch {
-                // The banner stays usable when browser storage is unavailable.
-            }
-            if (banner.hidden) return;
-
-            dismiss.hidden = false;
-            dismiss.addEventListener('click', () => {
-                banner.hidden = true;
-                try {
-                    localStorage.setItem(storageKey, '1');
-                } catch {
-                    // The banner can still be dismissed for this page view.
-                }
-            });
-        })();
-    </script>
 
     <!-- 2. HERO SECTION (Updated for Dark Mode) -->
     <section
@@ -528,7 +441,22 @@
                         </a>
                     </div>
                 </div>
-                <a href="/word-search/theme/christmas-printable.html" class="block text-center p-5 rounded-3xl bg-emerald-50 dark:bg-slate-800"><img src="/printable-pdf/worksheets/christmas-easy.webp" width="435" height="615" alt="Christmas Lights word search with six words" class="mx-auto max-h-72 w-auto shadow-md"><span class="inline-block mt-3 font-bold text-emerald-800 dark:text-emerald-300">Open the Christmas word search</span></a>
+                <aside class="winter-scene winter-home" aria-labelledby="winter-heading">
+                    <div class="winter-trees" aria-hidden="true"></div>
+                    <div class="winter-sky" aria-hidden="true">
+                        <img class="winter-sleigh" src="/images/santa-sleigh.webp" width="750" height="250" alt="">
+                    </div>
+                    <button type="button" class="winter-motion" hidden>Pause animation</button>
+                    <div class="winter-home-content">
+                        <h2 id="winter-heading">Christmas printables</h2>
+                        <p>Count down with a daily activity, guide a reindeer through a maze, or print a word search for a quiet moment.</p>
+                        <div class="winter-links">
+                            <a href="/christmas/advent-calendar-printable.html">Print the Advent calendar</a>
+                            <a href="/maze/theme/christmas-printable.html">Christmas mazes</a>
+                            <a href="/word-search/theme/christmas-printable.html">Christmas word search</a>
+                        </div>
+                    </div>
+                </aside>
             </div>
         </div>
     </section>
@@ -806,7 +734,7 @@
     </section>
 
     <!-- 5. QUALITY (Dark mode handled via utility classes or existing dark background) -->
-    <section id="quality" class="sheet-library"><h2>Inside a printable pack</h2><p class="lede">Choose a puzzle, print the first page and keep the solution for checking. These previews show the worksheets in the downloadable files.</p><div class="shelf"><article class="sheet-card"><div class="paper"><img src="/printable-pdf/worksheets/christmas-easy.webp" width="435" height="615" alt="First page of Christmas lights"></div><div class="card-copy"><h2 style="margin:0;font-size:1.33rem">Christmas lights</h2><p>9 × 9 grid with 6 hidden words.</p><p class="meta">A4 · 1 puzzle + 1 answer page</p><a class="action" href="/printable-pdf/worksheets/christmas-easy.pdf" download aria-label="Download Christmas lights PDF">Download PDF</a></div></article><article class="sheet-card"><div class="paper"><img src="/printable-pdf/worksheets/rosette.webp" width="435" height="615" alt="First page of Garden rosette"></div><div class="card-copy"><h2 style="margin:0;font-size:1.33rem">Garden rosette</h2><p>85 numbered dots across 2 separate loops.</p><p class="meta">A4 · 1 puzzle + 1 answer page</p><a class="action" href="/printable-pdf/worksheets/rosette.pdf" download aria-label="Download Garden rosette PDF">Download PDF</a></div></article></div><p><a href="/word-search/theme/christmas-printable.html">See all three Christmas word searches</a> · <a href="/about.html">How we make and check worksheets</a></p></section>
+    <section id="quality" class="sheet-library"><h2>Inside a printable pack</h2><p class="lede">Choose a puzzle, print the first page and keep the solution for checking. These previews show the worksheets in the downloadable files.</p><div class="shelf"><article class="sheet-card"><div class="paper"><img src="/printable-pdf/worksheets/christmas-easy.webp" width="435" height="615" alt="First page of Christmas lights"></div><div class="card-copy"><h2 style="margin:0;font-size:1.33rem">Christmas lights</h2><p>9 × 9 grid with 6 hidden words.</p><p class="meta">A4 · 1 puzzle + 1 answer page</p><a class="action" href="/printable-pdf/worksheets/christmas-easy.pdf" download aria-label="Download Christmas lights PDF">Download PDF</a></div></article><article class="sheet-card"><div class="paper"><img src="/printable-pdf/worksheets/rosette.webp" width="435" height="615" alt="First page of Garden rosette"></div><div class="card-copy"><h2 style="margin:0;font-size:1.33rem">Garden rosette</h2><p>85 numbered dots across 2 separate loops.</p><p class="meta">A4 · 1 puzzle + 1 answer page</p><a class="action" href="/printable-pdf/worksheets/rosette.pdf" download aria-label="Download Garden rosette PDF">Download PDF</a></div></article></div><p><a href="/word-search/theme/christmas-printable.html">See all four Christmas word searches</a> · <a href="/about.html">How we make and check worksheets</a></p></section>
 
     <!-- 7. SCROLLING TESTIMONIALS (Updated) -->
 
@@ -974,6 +902,8 @@
                                 Tracing</a>
                         </li>
 
+                        <li><a href="/christmas/advent-calendar-printable.html" class="hover:text-brand-600 dark:hover:text-brand-400">Advent Calendar</a></li>
+                        <li><a href="/maze/theme/christmas-printable.html" class="hover:text-brand-600 dark:hover:text-brand-400">Christmas Mazes</a></li>
                         <li>
                             <a href="/word-search/theme/christmas-printable.html"
                                 class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Christmas Word

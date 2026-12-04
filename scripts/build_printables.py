@@ -227,7 +227,7 @@ def maze_pack(c,theme,num,seed):
             c.showPage()
 
 
-def word_sheet(c,name,words,n,directions,seed):
+def word_sheet(c,name,words,n,directions,seed,max_font=24):
     rng=random.Random(seed);grid={};placed=[]
     for word in sorted(words,key=len,reverse=True):
         options=[]
@@ -251,7 +251,7 @@ def word_sheet(c,name,words,n,directions,seed):
             for _, cells in placed:
                 (a,b),(x,y)=cells[0],cells[-1]
                 c.line(left+(a+.5)*cell,top-(b+.5)*cell,left+(x+.5)*cell,top-(y+.5)*cell)
-        c.setFont('Courier-Bold',min(cell*.63,24));c.setFillColor(INK)
+        c.setFont('Courier-Bold',min(cell*.63,max_font));c.setFillColor(INK)
         for (x,y),ch in grid.items():c.drawCentredString(left+(x+.5)*cell,top-(y+.5)*cell-cell*.2,ch)
         c.setFont('Helvetica-Bold',13)
         for i,word in enumerate(words):c.drawString(left+(i%3)*150,170-(i//3)*23,word)
