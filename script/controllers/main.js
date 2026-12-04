@@ -305,16 +305,21 @@ angular.module('pbnApp')
 			$scope.view = "outline";
 		};
 
+		function downloadCanvas(canvas, filename) {
+			var link = document.createElement('a');
+			link.download = filename;
+			link.href = canvas.toDataURL('image/png');
+			document.body.appendChild(link);
+			link.click();
+			link.remove();
+		}
+
 		$scope.saveFilled = function () {
-			var win = window.open();
-			win.document.write('<html><head><title>PBN filled</title></head><body><img src="' + $scope.c2.toDataURL() + '"></body></html>');
-			// win.print();
+			downloadCanvas($scope.c2, 'color-by-number-filled.png');
 		};
 
 		$scope.saveOutline = function () {
-			var win = window.open();
-			win.document.write('<html><head><title>PBN outline</title></head><body><img src="' + $scope.c3.toDataURL() + '"></body></html>');
-			// win.print();
+			downloadCanvas($scope.c3, 'color-by-number-outline.png');
 		};
 
 		$scope.savePalette = function () {
@@ -340,9 +345,7 @@ angular.module('pbnApp')
 				ctx.strokeRect(x + 10, y + 10, 60, 60);
 			}
 
-			var win = window.open();
-			win.document.write('<html><head><title>PBN palette</title></head><body><img src="' + canvas.toDataURL() + '"></body></html>');
-			// win.print();
+			downloadCanvas(canvas, 'color-by-number-palette.png');
 		};
 
 
