@@ -14,6 +14,7 @@ from PIL import Image
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen.canvas import Canvas
+from reportlab.pdfbase.pdfmetrics import stringWidth
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'printable-pdf' / 'worksheets'
@@ -87,7 +88,35 @@ def loop(shape, n, scale=1):
     return [(W/2+x*208*scale, H*.49+y*222*scale) for x,y in shape(n)]
 
 
-def draw_track(c, points, start, key, alpha=False, label_size=8):
+def label_position(point, normal, label, size, all_points, occupied):
+    """Keep labels legible, clear of other dots, and closest to their own dot."""
+    x, y = point
+    base_angle = math.atan2(normal[1], normal[0])
+    half_width = stringWidth(label, 'Helvetica', size) / 2
+    nearby = [p for p in all_points if p != point and math.dist(p, point) < 50]
+    for distance in (8, 9.5, 6.5, 11, 13, 15, 17, 20):
+        for turn in (0, 180, 30, -30, 150, -150, 60, -60, 120, -120, 90, -90):
+            angle = base_angle + math.radians(turn)
+            cx, cy = x + distance * math.cos(angle), y + distance * math.sin(angle)
+            baseline = cy - 2
+            # Include ascenders, descenders and a thin margin for print.
+            box = (cx-half_width-.5, baseline-size*.30-.5,
+                   cx+half_width+.5, baseline+size*1.08+.5)
+            left, bottom, right, top = box
+            if any(left < r and l < right and bottom < t and b < top
+                   for l, b, r, t in occupied):
+                continue
+            if any(left-1.6 < px < right+1.6 and bottom-1.6 < py < top+1.6
+                   for px, py in [point] + nearby):
+                continue
+            if any(math.hypot(px-cx, py-cy) < distance+.15 for px, py in nearby):
+                continue
+            occupied.append(box)
+            return cx, baseline
+    raise ValueError(f'Cannot place label {label} without a collision')
+
+
+def draw_track(c, points, start, key, alpha, label_size, all_points, occupied):
     if key:
         path=c.beginPath()
         path.moveTo(*points[0])
@@ -101,13 +130,12 @@ def draw_track(c, points, start, key, alpha=False, label_size=8):
         c.circle(x,y,1.6,fill=1,stroke=0)
         if key:continue
         prev, nxt = points[i-1], points[(i+1)%len(points)]
-        tx,ty=nxt[0]-prev[0],nxt[1]-prev[1]
-        length=math.hypot(tx,ty) or 1
-        nx,ny=-ty/length,tx/length
+        nx, ny = prev[1]-nxt[1], nxt[0]-prev[0]
         if nx*(x-W/2)+ny*(y-H*.49)<0:nx,ny=-nx,-ny
         label=string.ascii_uppercase[i] if alpha else str(start+i)
+        cx, baseline = label_position((x,y), (nx,ny), label, label_size, all_points, occupied)
         c.setFont('Helvetica',label_size)
-        c.drawCentredString(x+nx*8,y+ny*8-2,label)
+        c.drawCentredString(cx,baseline,label)
 
 
 def dot_sheet(c, name, tracks, alpha=False):
@@ -116,14 +144,18 @@ def dot_sheet(c, name, tracks, alpha=False):
     for _,n,_ in tracks:
         ranges.append(f'{idx}-{idx+n-1}')
         idx+=n
+    paths = [loop(shape,n,scale) for shape,n,scale in tracks]
+    all_points = [point for path in paths for point in path]
     for key in (False,True):
+        occupied = []
         instruction = ('Follow A to Z, then join Z to A.' if alpha else
                        'Follow each number range in order and close its loop.')
         note='Lift your pencil between tracks: '+', '.join(ranges)+'.' if len(tracks)>1 else 'Close the shape by connecting the last dot to the first.'
         heading(c,name+(' | Answer' if key else ''),[instruction,note],f'{"Answer key" if key else "Worksheet"}   /   {total} points')
         idx=1
-        for shape,n,size in tracks:
-            draw_track(c,loop(shape,n,size),idx,key,alpha,8 if n<80 else 6.8)
+        for path in paths:
+            n = len(path)
+            draw_track(c,path,idx,key,alpha,8 if n<80 else 6.8,all_points,occupied)
             idx+=n
         c.showPage()
 
