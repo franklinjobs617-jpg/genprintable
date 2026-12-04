@@ -156,7 +156,7 @@
             background: #334155;
         }
     </style>
-<meta name="description" content="Convert an outline into a custom numbered dot-to-dot and save the result.">
+<meta name="description" content="Upload an image or try the fish outline to make a numbered connect-the-dots worksheet. Adjust points and download your puzzle as an A4 PDF or PNG.">
     <link rel="canonical" href="https://genprintable.com/tools/connect-the-dots.html">
     <link rel="stylesheet" href="/styles/worksheets.css">
 </head>
@@ -423,9 +423,8 @@
                     <div class="text-center space-y-4">
                         <h2
                             class="text-4xl md:text-5xl font-display font-extrabold text-slate-900 dark:text-white tracking-tight">
-                            Create Your Puzzle</h2>
-                        <p class="text-lg text-slate-500 dark:text-slate-400 max-w-lg mx-auto">Upload an image or
-                            describe what you want, and our AI will create a dot-to-dot activity in seconds.</p>
+                            Make a connect-the-dots puzzle from an image</h2>
+                        <p class="text-lg text-slate-500 dark:text-slate-400 max-w-lg mx-auto">Use a JPG, PNG or WebP with one clear outline. Adjust the numbered points, then save your worksheet as an A4 PDF or PNG.</p>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -462,6 +461,13 @@
 
                     <!-- Hidden Action Containers (Populated by JS) -->
                     <div id="action-ui-container" class="mt-8 w-full max-w-2xl mx-auto"></div>
+                    <div class="mt-4 text-center">
+                        <button type="button" id="try-fish" class="inline-flex items-center gap-3 rounded-xl border border-slate-300 px-4 py-2 font-bold">
+                            <img src="/images/fish-outline.png" width="56" height="35" alt="" class="rounded bg-white">
+                            Try the fish outline
+                        </button>
+                        <p id="fish-status" role="status" class="text-sm mt-2"></p>
+                    </div>
 
                     <!-- Inspiration -->
                     <div id="inspiration-area" class="mt-12 pt-10 border-t border-slate-200 dark:border-slate-800">
@@ -495,7 +501,7 @@
 
 
 
-                <article class="tool-notes" id="seo-article"><h2>Connect the Dots Generator guide</h2><p>Choose an example or upload a clear drawing you have permission to use. The line-drawing option works in your browser. Photo background removal uses an external processing service. Review the <a href="/privacy.html">privacy information</a> before sending an image.</p><p>Once the dot count appears, check that the sequence follows the intended outline. Adjust the number of points or add points manually. Export the PDF or PNG after the drawing has at least two points. For a no-upload activity, <a href="/dots/difficulty/hard-printable.html">print a checked two-track puzzle and key</a>. The <a href="/terms.html">personal and classroom usage terms</a> apply.</p><p><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p></article>
+                <article class="tool-notes" id="seo-article"><h2>Connect the Dots Generator guide</h2><p>Try the fish silhouette first. Follow the numbers around the tail and dorsal fin, then use Settings to change the point count. With your own high-contrast outline, choose Line Drawing / Sketch after uploading. Use an image you have permission to use. The line-drawing option works in your browser. Photo background removal uses an external processing service. Review the <a href="/privacy.html">privacy information</a> before sending an image.</p><p>Once the dot count appears, check that the sequence follows the intended outline. Adjust the number of points or add points manually. Export the PDF or PNG after the drawing has at least two points. For a no-upload activity, <a href="/dots/difficulty/hard-printable.html">print a checked two-track puzzle and key</a>. The <a href="/terms.html">personal and classroom usage terms</a> apply.</p><p><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p></article>
 
 
 
@@ -571,17 +577,15 @@
     </div>
 
     <!-- Mobile FAB (Open Config) -->
-    <button onclick="toggleDrawer()"
-        class="lg:hidden fixed bottom-6 right-6 w-14 h-14 bg-slate-900 dark:bg-brand-600 text-white rounded-full shadow-xl shadow-slate-900/30 flex items-center justify-center z-50 hover:scale-105 active:scale-95 transition-all">
-        <i class="fa-solid fa-sliders text-xl"></i>
-    </button>
+    <button aria-controls="sidebar-drawer" onclick="toggleDrawer()"
+        class="lg:hidden fixed bottom-6 right-6 px-4 h-12 bg-slate-900 dark:bg-brand-600 text-white rounded-full shadow-xl shadow-slate-900/30 flex items-center justify-center z-50 hover:scale-105 active:scale-95 transition-all">Settings</button>
     </div>
 
     <!-- HIDDEN TEMPLATES -->
     <div class="hidden">
         <!-- 1. Upload Template -->
         <div id="upload-template">
-            <div id="drop-zone"
+            <div id="drop-zone" role="button" tabindex="0" aria-label="Choose an image to make a connect-the-dots puzzle"
                 class="mt-4 border-3 border-dashed border-slate-200 dark:border-slate-700 rounded-[1.5rem] p-12 text-center transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:border-brand-400 cursor-pointer group">
                 <div
                     class="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
@@ -1250,6 +1254,9 @@
                     dropZone = document.getElementById('drop-zone');
                     imageLoader.addEventListener('change', (e) => handleFile(e.target.files[0]));
                     dropZone.addEventListener('click', () => imageLoader.click());
+                    dropZone.addEventListener('keydown', e => {
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); imageLoader.click(); }
+                    });
                     dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-brand-500'); dropZone.classList.add('bg-brand-50'); });
                     dropZone.addEventListener('dragleave', (e) => { e.preventDefault(); dropZone.classList.remove('border-brand-500'); dropZone.classList.remove('bg-brand-50'); });
                     dropZone.addEventListener('drop', (e) => { e.preventDefault(); handleFile(e.dataTransfer.files[0]); });
@@ -1276,6 +1283,22 @@
                 setupActionUI('ai');
             });
 
+            const fishButton = document.getElementById('try-fish');
+            fishButton.addEventListener('click', async () => {
+                const status = document.getElementById('fish-status');
+                fishButton.disabled = true;
+                status.textContent = 'Opening the fish outline…';
+                try {
+                    const response = await fetch('/images/fish-outline.png');
+                    if (!response.ok) throw new Error('Sample unavailable');
+                    handleFile(new File([await response.blob()], 'fish-outline.png', {type: 'image/png'}), true);
+                    status.textContent = '';
+                } catch {
+                    status.textContent = 'Could not open the sample. Try again or choose your own image.';
+                } finally {
+                    fishButton.disabled = false;
+                }
+            });
             document.querySelectorAll('#examples-content img').forEach(img => {
                 img.addEventListener('click', async () => {
                     const res = await fetch(img.src);
