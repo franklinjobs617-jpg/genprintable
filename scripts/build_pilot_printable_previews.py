@@ -67,6 +67,24 @@ def teaching_images():
         mark((474, 622, 551, 687), ((242, 243, 244, 245, 246, 247),), 247, "stop")
 
 
+def landmark_previews():
+    # Each detail uses the same rectangle on the worksheet and answer pages.
+    crops = {
+        "tower": ((108, 177, 487, 653), (211, 525, 384, 646)),
+        "bridge": ((65, 278, 530, 561), (184, 388, 410, 470)),
+    }
+    for name, (overview, detail) in crops.items():
+        with fitz.open(SHEETS / f"{name}.pdf") as document:
+            puzzle, answer = document
+            raster(puzzle, fitz.Rect(overview), 1.6).save(
+                SHEETS / f"landmark-{name}-worksheet.webp", quality=91
+            )
+            for page, state in ((puzzle, "puzzle"), (answer, "answer")):
+                raster(page, fitz.Rect(detail), 3).save(
+                    SHEETS / f"landmark-{name}-detail-{state}.webp", quality=93
+                )
+
+
 def worksheets_only():
     for size in ("a4", "letter"):
         with fitz.open(SHEETS / f"adult-dot-to-dot-pack-{size}.pdf") as pack:
@@ -88,4 +106,5 @@ def worksheets_only():
 if __name__ == "__main__":
     art_previews()
     teaching_images()
+    landmark_previews()
     worksheets_only()
