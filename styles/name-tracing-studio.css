@@ -1,0 +1,39 @@
+.trace-toolbar {width:min(100%,58rem);margin:0 auto;padding:1.35rem 1rem .8rem;display:grid;gap:.6rem;}
+.trace-toolbar h1 {font:800 clamp(1.25rem,3vw,2rem)/1.15 Outfit,system-ui,sans-serif;}
+.trace-toolbar p {font-size:.89rem;line-height:1.5;}
+.trace-output,.trace-preview-title {display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;}
+.trace-output label {display:flex;align-items:center;gap:.4rem;font-size:.84rem;font-weight:700;}
+.trace-toolbar button,.trace-toolbar select,.trace-preview-title button,.trace-options input,.trace-options select {min-height:44px;padding:.45rem .65rem;border:1px solid #9fbab3;border-radius:.56rem;background:white;color:#173a30;font-weight:700;}
+.trace-toolbar button:disabled,.trace-preview-title button:disabled {opacity:.52;cursor:default;}
+#downloadBtn {background:#14594a;color:#fff;border-color:#14594a;}
+#export-status {min-height:1.34em;margin:0;color:#344e44;}
+.dark #export-status {color:#c5e3d5;}
+.trace-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;}
+.trace-options label {display:grid;gap:.25rem;font-size:.82rem;font-weight:700;}
+.trace-options input,.trace-options select {width:100%;}
+.trace-copy-line {display:flex;align-items:center;gap:.45rem;font-size:.85rem;min-height:44px;}
+.trace-copy-line input {width:1.1rem;height:1.1rem;}
+.trace-preview-title {justify-content:center;margin:.15rem 1rem .5rem;font-size:.82rem;}
+.trace-preview-title span {min-width:7.4rem;text-align:center;}
+.trace-sheet {width:min(calc(100% - 1.5rem),36rem,calc(76svh * var(--trace-paper-ratio,.707)));margin:0 auto 1.4rem;background:white;box-shadow:0 14px 32px #122e2638;}
+.trace-sheet canvas {display:block;width:100%;height:auto;}
+.trace-toolbar :focus-visible,.trace-preview-title :focus-visible,.trace-options :focus-visible {outline:3px solid #cf7c24;outline-offset:2px;}
+#retry-export {justify-self:start;}
+@media(min-width:1024px){#trace-edit {display:none;}}
+@media(max-width:390px){.trace-output {gap:.35rem;}.trace-toolbar button,.trace-toolbar select{padding:.4rem .48rem;font-size:.8rem;}}
+
+@font-face {
+    font-family: "Andika";
+    src: url("./handwriting-fonts/andika.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Edu SA Beginner";
+    src: url("./handwriting-fonts/edusabeginner.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Edu VIC WA NT Beginner";
+    src: url("./handwriting-fonts/eduvicwantbeginner.woff2") format("woff2");
+    font-display: swap;
+}

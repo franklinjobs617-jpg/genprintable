@@ -17,60 +17,51 @@ angular.module('pbnApp')
 		return {
 			restrict: 'A',
 			scope: {
-				imageLoaded: '&'
+				imageLoaded: '&',
+				imageError: '&'
 			},
-			link: function (scope, elem, attr) {
-				elem = elem[0];
-				elem.ondragover = function () {
-					elem.style.border = "4px dashed black";
+			link: function (scope, elem) {
+				var zone = elem[0];
+				var input = zone.querySelector('input[type="file"]');
 
-					return false;
-				};
-				elem.ondragleave = function () {
-					elem.style.border = "4px dashed #777777";
-
-					return false;
-				};
-				elem.ondrop = function (e) {
-					e.preventDefault();
-					console.log("LoadFile: 检测到文件拖入"); // 调试
-
-					var file = e.dataTransfer.files[0];
-					var reader = new FileReader();
-					reader.onload = function (event) { // 建议用 onload 而不是 onloadend
-						console.log("LoadFile: FileReader 读取完成"); // 调试
+				function load(file) {
+					if (!file) return;
+					if (!file.type.startsWith('image/')) {
 						scope.$apply(function () {
-							// 在 apply 内部调用，确保 angular 知道状态变化
-							scope.imageLoaded({ img: event.target.result });
+							scope.imageError({ message: 'Choose an image file such as JPG, PNG or WebP.' });
+						});
+						return;
+					}
+					var reader = new FileReader();
+					reader.onload = function () {
+						scope.$apply(function () {
+							scope.imageLoaded({ img: reader.result });
+						});
+					};
+					reader.onerror = function () {
+						scope.$apply(function () {
+							scope.imageError({ message: 'This file could not be read. Choose it again or try another image.' });
 						});
 					};
 					reader.readAsDataURL(file);
-					elem.style.border = "4px dashed gray";
-					return false;
-				};
-
-				var fileInput = document.getElementById('fileBrowser');
-				// 增加判空，防止还没渲染出来导致报错（虽然你说没报错，加个保险）
-				if (fileInput) {
-					fileInput.addEventListener('change', function (e) {
-						console.log("LoadFile: 检测到文件选择"); // 调试
-						var file = fileInput.files[0];
-						if (file && file.type.match(/image.*/)) {
-							var reader = new FileReader();
-							reader.onload = function (event) {
-								console.log("LoadFile: FileReader 读取完成"); // 调试
-								scope.$apply(function () {
-									scope.imageLoaded({ img: event.target.result });
-								});
-							};
-							reader.readAsDataURL(file);
-						} else {
-							alert("wrong file format or no file selected");
-						}
-					});
-				} else {
-					console.error("LoadFile Error: 找不到 ID 为 fileBrowser 的 input 元素");
 				}
+
+				zone.addEventListener('dragover', function (event) {
+					event.preventDefault();
+					zone.classList.add('pbn-drop-active');
+				});
+				zone.addEventListener('dragleave', function () {
+					zone.classList.remove('pbn-drop-active');
+				});
+				zone.addEventListener('drop', function (event) {
+					event.preventDefault();
+					zone.classList.remove('pbn-drop-active');
+					load(event.dataTransfer.files[0]);
+				});
+				input.addEventListener('change', function () {
+					load(input.files[0]);
+					input.value = '';
+				});
 			}
-		}
+		};
 	});
