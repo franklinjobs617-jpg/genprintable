@@ -189,6 +189,20 @@
         .dot-crop-controls label { display:grid; align-content:start; gap:.2rem; font-size:.8rem; font-weight:700; }
         .dot-crop-controls input { width:100%; height:32px; margin:0; }
         .dot-crop-controls input:focus-visible { outline:2px solid #37885e; outline-offset:1px; }
+        .dot-example-link { display:inline-block; margin-top:.5rem; font-size:.83rem; font-weight:750; text-decoration:underline; text-underline-offset:3px; }
+        .dot-studies { color:#18363b; scroll-margin-top:1rem; }
+        .dark .dot-studies { color:#d6eee9; }
+        .dot-studies h2 { margin-bottom:.85rem; font:750 clamp(1.6rem,3vw,2.6rem)/1.07 Outfit,sans-serif; }
+        .dot-study-grid { display:grid; gap:.85rem; }
+        .dot-study { background:#f7fbf8; border:1px solid #c9dad2; border-radius:1rem; padding:clamp(.65rem,2vw,1.25rem); min-width:0; }
+        .dark .dot-study { background:#1a363a; border-color:#456567; }
+        .dot-study h3 { font:750 1.2rem/1.1 Outfit,sans-serif; margin:.9rem 0 .45rem; }
+        .dot-study p { margin-bottom:.65rem; line-height:1.55; font-size:.88rem; }
+        .dot-study .dot-study-credit { margin:.6rem 0 0; font-size:.74rem; }
+        .dot-study a { text-decoration:underline; text-underline-offset:3px; }
+        .dot-study .dot-start-actions { align-items:center; }
+        .dot-study .dot-start-actions a { display:inline-flex; min-height:44px; align-items:center; padding:0 .3rem; font-size:.84rem; font-weight:750; }
+        @media (min-width:760px) { .dot-study-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
         @media(min-width:760px) { .dot-workbench { grid-template-columns:1.05fr 1fr; align-items:center; } }
     </style>
     <link rel="canonical" href="https://genprintable.com/tools/connect-the-dots.html">
@@ -465,6 +479,7 @@
                                 <button type="button" id="blank-sheet">Start blank</button>
                             </div>
                             <p class="dot-detail">JPG, PNG or WebP · PDF and PNG export</p>
+                            <a class="dot-example-link" href="#worksheet-examples">Follow a photo or blank-sheet example</a>
                         </div>
                         <div class="dot-workbench-sample">
                             <div class="dot-sample-pair">
@@ -476,6 +491,45 @@
                                 <button type="button" id="try-fish">Auto-trace the fish</button>
                             </div>
                             <p id="fish-status" role="status" class="dot-detail"></p>
+                        </div>
+                    </section>
+
+                    <section class="dot-studies" id="worksheet-examples" aria-labelledby="study-heading">
+                        <h2 id="study-heading">Make a worksheet from a photo or from scratch</h2>
+                        <div class="dot-study-grid">
+                            <article class="dot-study">
+                                <div class="dot-sample-pair">
+                                    <figure><img src="/images/dot-studies/coffee-photo.webp" alt="A coffee cup on a red saucer with a spoon and visible wood grain" width="600" height="400" loading="lazy"><figcaption>Original photo</figcaption></figure>
+                                    <figure><img src="/images/dot-studies/coffee-dot-study.webp" alt="Detail from the printed cup puzzle with 24 numbered dots" width="600" height="470" loading="lazy"><figcaption>24-dot puzzle</figcaption></figure>
+                                </div>
+                                <div class="dot-study-copy">
+                                    <h3>Find the cup in a busy photo</h3>
+                                    <p>Choose <strong>Crop and place dots</strong>. On this photo, trim roughly a quarter from each side and a fifth from the bottom. Follow the outside of the cup and its handle. Skip the saucer, spoon, and wood grain.</p>
+                                    <p>Add more dots around the handle than along a gentle curve. Connect dot 24 back to 1 to finish the cup.</p>
+                                    <div class="dot-start-actions">
+                                        <button type="button" class="dot-primary" id="crop-coffee">Try cropping the photo</button>
+                                        <button type="button" id="edit-coffee">Edit the 24-dot puzzle</button>
+                                        <a href="/printable-pdf/worksheets/coffee-dot-study-a4.pdf" download>Download cup PDF</a>
+                                    </div>
+                                    <p class="dot-study-credit">Photo by Rachel Michetti · <a href="https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.coffee">CC0 via scikit-image</a></p>
+                                    <p class="dot-detail" id="coffee-study-status" role="status"></p>
+                                </div>
+                            </article>
+                            <article class="dot-study">
+                                <div class="dot-sample-pair">
+                                    <figure><img src="/images/dot-studies/lamp-dot-study.webp" alt="Detail from the printed lamp puzzle with 20 numbered dots" width="600" height="470" loading="lazy"><figcaption>20-dot puzzle</figcaption></figure>
+                                    <figure><img src="/images/dot-studies/lamp-order-study.webp" alt="The same 20 lamp dots linked by the editor's dot order guide" width="600" height="470" loading="lazy"><figcaption>Order check in the editor</figcaption></figure>
+                                </div>
+                                <div class="dot-study-copy">
+                                    <h3>Draw a lamp with 20 points</h3>
+                                    <p>Open the lamp on a blank worksheet and drag dot 5 to change the lampshade. Turn on <strong>Show dot order</strong> to check the shape. If the edge looks wrong, use Undo.</p>
+                                    <p>To draw your own, start blank and place the corners in order. The order guide stays out of the PDF. Join dot 20 back to 1 after printing to close the lampshade.</p>
+                                    <div class="dot-start-actions">
+                                        <button type="button" class="dot-primary" id="edit-lamp">Edit the 20-dot lamp</button>
+                                        <a href="/printable-pdf/worksheets/lamp-dot-study-a4.pdf" download>Download lamp PDF</a>
+                                    </div>
+                                </div>
+                            </article>
                         </div>
                     </section>
 
@@ -552,7 +606,7 @@
                     <h3>Trace a clean outline</h3>
                     <p>Auto-trace the fish or upload a drawing with one dark outline. Use Settings to adjust the approximate number of points. On a faint drawing, try Strengthen faint lines and close small gaps, then check whether the points follow the right edge.</p>
                     <h3>Use a photo with a busy background</h3>
-                    <p>Choose Crop and place dots, then trim distracting edges. Use the faint photo as a guide while you follow one object. Pick No Hint in Settings to print just the dots and numbers. To use the original framing, choose Place dots myself. The optional background-removal action sends the image to a processing service. Read the <a href="/privacy.html">privacy information</a> before using it.</p>
+                    <p>Choose Crop and place dots, then trim distracting edges. Use the faint photo as a guide while you follow one object. Pick No Hint in Settings to print just the dots and numbers. Check the numbering around sharp turns with Show dot order before you save the PDF. To use the original framing, choose Place dots myself. The optional background-removal action sends the image to a processing service. Read the <a href="/privacy.html">privacy information</a> before using it.</p>
                     <h3>Make one from scratch</h3>
                     <p>Choose Start blank. Tap a start point and add the next points in order. Drag a dot to move it, double-tap to delete it, or use Undo to restore the previous layout. Show dot order checks the route and leaves the guide off the exported file.</p>
                     <p>For a ready-to-print activity, <a href="/dots/difficulty/hard-printable.html">try a checked lighthouse puzzle and key</a>. <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/terms.html">Terms</a></p>
@@ -1585,6 +1639,44 @@
                 } finally {
                     button.disabled = false;
                 }
+            });
+            const coffeePhoto = '/images/dot-studies/coffee-photo.webp';
+            const coffeeRim = [[185, 75], [208, 46], [236, 29], [267, 20], [299, 19], [330, 24],
+                [359, 36], [382, 54], [399, 80], [405, 114], [400, 150], [389, 187], [372, 218],
+                [346, 244], [316, 270], [281, 281], [253, 278], [233, 306], [205, 304], [196, 280],
+                [210, 247], [190, 217], [179, 179], [175, 125]];
+            const lampOutline = [[.33, .22], [.69, .22], [.72, .29], [.76, .37], [.82, .46], [.87, .55],
+                [.66, .55], [.54, .55], [.54, .72], [.67, .72], [.73, .79], [.73, .85], [.49, .85],
+                [.27, .85], [.27, .79], [.33, .72], [.45, .72], [.45, .55], [.13, .55], [.22, .4]];
+            const coffeeStudyStatus = document.getElementById('coffee-study-status');
+            for (const id of ['crop-coffee', 'edit-coffee']) {
+                document.getElementById(id).addEventListener('click', async event => {
+                    const button = event.currentTarget;
+                    button.disabled = true;
+                    coffeeStudyStatus.textContent = 'Opening the sample photo…';
+                    try {
+                        if (id === 'crop-coffee') {
+                            const response = await fetch(coffeePhoto);
+                            if (!response.ok) throw new Error('Photo unavailable');
+                            handleFile(new File([await response.blob()], 'coffee-photo.webp', {type: 'image/webp'}));
+                        } else {
+                            const photo = new Image();
+                            photo.src = coffeePhoto;
+                            await photo.decode();
+                            const points = coffeeRim.map(([x, y]) => [x / photo.naturalWidth, y / photo.naturalHeight]);
+                            openEditor(photo, 'Coffee cup study', 'sample', points,
+                                'Move a dot or show the order. The sheet prints without the photo in No Hint mode.');
+                        }
+                        coffeeStudyStatus.textContent = '';
+                    } catch {
+                        coffeeStudyStatus.textContent = 'Could not open the photo. Try again or choose an image.';
+                    } finally {
+                        button.disabled = false;
+                    }
+                });
+            }
+            document.getElementById('edit-lamp').addEventListener('click', () => {
+                openEditor(null, 'Desk lamp study', 'blank', lampOutline, 'Drag dot 5 to edit the shade. Use Undo to restore the original.');
             });
             document.getElementById('editor-reset').addEventListener('click', () => {
                 if (confirm('Start over and leave this worksheet?')) location.reload();
