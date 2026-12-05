@@ -171,3 +171,29 @@
     .dp-button { flex: 1 1 auto; }
     .dp-exhibit-grid { gap: 5px; }
 }
+
+.dp-hero.dp-resource-hero {
+    background: radial-gradient(ellipse at 88% 24%, var(--guide-glow, #446953) 0, transparent 58%), var(--hero);
+}
+.dp-hero.dp-resource-hero.dp-art-study {
+    --hero: #172738;
+    --guide-glow: #3a5365;
+    --board: #344656;
+}
+.dp-hero.dp-resource-hero.dp-halloween {
+    --hero: #34241f;
+    --guide-glow: #855336;
+    --board: #58392e;
+    --hero-muted: #f0ddce;
+}
+.dp .dp-card-preview {
+    display: block;
+    width: 100%;
+    height: clamp(170px, 23vw, 250px);
+    object-fit: contain;
+    padding: 12px;
+    background: #fff;
+}
+.dp-page-map { margin-top: 14px; }
+.dp-page-map dd { text-align: left; }
+.dp .dp-recovery { margin-top: 14px; color: var(--muted); }

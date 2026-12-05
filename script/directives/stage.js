@@ -14,45 +14,45 @@
  */
 angular.module('pbnApp')
     .directive('stage', function () {
-	return {
-	    restrict: 'A',
-	    link: function(scope, elem, attr) {
-		var canvas = elem[0];
-		canvas.addEventListener('click', function(event) {
-		    if (scope.step == 'select') {
-			var rect = canvas.getBoundingClientRect();
-			var x = event.clientX - rect.left;
-			var y = event.clientY - rect.top;
-			
-			var pixels = { r: [], g: [], b: [] };
-			for (var xNear = x - 3; xNear <= x + 3; xNear ++) {
-			    for (var yNear = y - 3; yNear <= y + 3; yNear ++) {
-				var pixel = scope.ctx.getImageData(xNear, yNear, 1, 1).data;
-				pixels.r.push(pixel[0]);
-				pixels.g.push(pixel[1]);
-				pixels.b.push(pixel[2]);
-			    }
-			}
-			// var pixel = scope.ctx.getImageData(x, y, 1, 1).data;
-			// var color = {
-			// 	r: pixel[0],
-			// 	g: pixel[1],
-			// 	b: pixel[2]
-			// };
-			var mean = function(array) {
-			    return array.reduce(function(a, b) {return a + b;}, 0) / array.length;
-			};
-			var color = {
-			    x: x,
-			    y: y,
-			    r: Math.round(mean(pixels.r)),
-			    g: Math.round(mean(pixels.g)),
-			    b: Math.round(mean(pixels.b))
-			};
-			scope.addColor(color);
-			scope.$apply();
-		    }
-		});
-	    }
-	};
+        return {
+            restrict: 'A',
+            link: function (scope, elem) {
+                const canvas = elem[0];
+                canvas.addEventListener('click', function (event) {
+                    if (scope.step !== 'select') return;
+
+                    const rect = canvas.getBoundingClientRect();
+                    if (!rect.width || !rect.height || !canvas.width || !canvas.height) return;
+
+                    const xRatio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+                    const yRatio = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+                    const x = Math.min(canvas.width - 1, Math.floor(xRatio * canvas.width));
+                    const y = Math.min(canvas.height - 1, Math.floor(yRatio * canvas.height));
+
+                    const left = Math.max(0, x - 3);
+                    const top = Math.max(0, y - 3);
+                    const width = Math.min(canvas.width, x + 4) - left;
+                    const height = Math.min(canvas.height, y + 4) - top;
+                    const { data } = scope.ctx.getImageData(left, top, width, height);
+
+                    let red = 0;
+                    let green = 0;
+                    let blue = 0;
+                    for (let i = 0; i < data.length; i += 4) {
+                        red += data[i];
+                        green += data[i + 1];
+                        blue += data[i + 2];
+                    }
+                    const pixelCount = width * height;
+                    scope.addColor({
+                        x: xRatio * 100,
+                        y: yRatio * 100,
+                        r: Math.round(red / pixelCount),
+                        g: Math.round(green / pixelCount),
+                        b: Math.round(blue / pixelCount)
+                    });
+                    scope.$apply();
+                });
+            }
+        };
     });

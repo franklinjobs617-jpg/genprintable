@@ -181,6 +181,14 @@
         .dot-editor-tools .dot-start-actions { justify-content:center; }
         .dot-editor-tools p { margin-top:.25rem; font-size:.75rem; }
         .dot-editor-sheet { width:min(100%,29rem,calc((100dvh - 14rem) * .707)); min-width:min(100%,16rem); aspect-ratio:210/297; position:relative; flex:none; background:#fff; box-shadow:0 18px 48px #09233a30; }
+        .dot-source-panel { max-height:calc(100dvh - 1.5rem); overflow:auto; }
+        .dot-crop-frame { position:relative; overflow:hidden; width:max-content; max-width:100%; margin:auto; border-radius:.45rem; }
+        .dot-crop-frame img { display:block; max-height:min(30dvh, 240px); width:auto; height:auto; max-width:100%; }
+        .dot-crop-outline { position:absolute; pointer-events:none; border:2px solid #fff; box-shadow:0 0 0 360px #071418aa; }
+        .dot-crop-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem .8rem; }
+        .dot-crop-controls label { display:grid; align-content:start; gap:.2rem; font-size:.8rem; font-weight:700; }
+        .dot-crop-controls input { width:100%; height:32px; margin:0; }
+        .dot-crop-controls input:focus-visible { outline:2px solid #37885e; outline-offset:1px; }
         @media(min-width:760px) { .dot-workbench { grid-template-columns:1.05fr 1fr; align-items:center; } }
     </style>
     <link rel="canonical" href="https://genprintable.com/tools/connect-the-dots.html">
@@ -544,7 +552,7 @@
                     <h3>Trace a clean outline</h3>
                     <p>Auto-trace the fish or upload a drawing with one dark outline. Use Settings to adjust the approximate number of points. On a faint drawing, try Strengthen faint lines and close small gaps, then check whether the points follow the right edge.</p>
                     <h3>Use a photo with a busy background</h3>
-                    <p>Choose Place dots myself and follow the outline of a single object. Try the faint image as a guide while editing, then choose No Hint in Settings for a sheet with just numbers and dots. The optional background-removal action sends the image to a processing service. Read the <a href="/privacy.html">privacy information</a> before using it.</p>
+                    <p>Choose Crop and place dots, then trim distracting edges. Use the faint photo as a guide while you follow one object. Pick No Hint in Settings to print just the dots and numbers. To use the original framing, choose Place dots myself. The optional background-removal action sends the image to a processing service. Read the <a href="/privacy.html">privacy information</a> before using it.</p>
                     <h3>Make one from scratch</h3>
                     <p>Choose Start blank. Tap a start point and add the next points in order. Drag a dot to move it, double-tap to delete it, or use Undo to restore the previous layout. Show dot order checks the route and leaves the guide off the exported file.</p>
                     <p>For a ready-to-print activity, <a href="/dots/difficulty/hard-printable.html">try a checked lighthouse puzzle and key</a>. <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/terms.html">Terms</a></p>
@@ -656,14 +664,14 @@
     <div id="image-type-modal" class="fixed inset-0 z-[100] hidden" role="dialog" aria-modal="true" aria-labelledby="image-options-title">
         <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm transition-opacity"></div>
         <div
-            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-slate-900 rounded-[2rem] shadow-2xl p-6 sm:p-8 w-[calc(100%-2rem)] max-w-md transform transition-all border border-slate-100 dark:border-slate-800">
-            <div class="text-center mb-8">
+            class="dot-source-panel absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-slate-900 rounded-[2rem] shadow-2xl p-6 sm:p-8 w-[calc(100%-2rem)] max-w-md transform transition-all border border-slate-100 dark:border-slate-800">
+            <div class="text-center mb-5" id="image-mode-header">
                 <div
                     class="w-16 h-16 bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400 rounded-2xl flex items-center justify-center mx-auto mb-4 rotate-3">
                     <i class="fa-solid fa-layer-group text-3xl"></i>
                 </div>
                 <h3 id="image-options-title" class="text-2xl font-display font-bold text-slate-900 dark:text-white">How should we use this image?</h3>
-                <p class="text-slate-600 dark:text-slate-300 mt-2 text-sm leading-relaxed">Auto-trace and placing dots by hand keep the image in your browser. Background removal sends your selected photo to a processing service.</p>
+                <p class="text-slate-600 dark:text-slate-300 mt-2 text-sm leading-relaxed">Cropping, auto-tracing drawings and placing dots by hand keep the image in your browser. The optional background removal sends the photo to a processing service.</p>
             </div>
 
             <!-- Loader inside modal -->
@@ -674,7 +682,10 @@
             </div>
 
             <div id="modal-actions" class="space-y-3">
-                <button type="button" id="btn-select-manual" class="dot-primary w-full">Place dots myself</button>
+                <div class="dot-start-actions">
+                    <button type="button" id="btn-select-crop" class="dot-primary">Crop and place dots</button>
+                    <button type="button" id="btn-select-manual">Place dots myself</button>
+                </div>
                 <button id="btn-select-photo"
                     class="w-full py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-bold hover:bg-black dark:hover:bg-slate-200 transition-all flex items-center justify-center gap-3 shadow-lg hover:-translate-y-0.5">
                     <i class="fa-solid fa-camera"></i> Try automatic background removal
@@ -684,6 +695,25 @@
                     <i class="fa-solid fa-pen-nib"></i> Auto-trace a drawing
                 </button>
                 <button type="button" id="cancel-image" class="w-full min-h-11 underline font-bold">Choose a different image</button>
+            </div>
+            <div id="photo-crop" class="hidden space-y-3">
+                <h3 id="photo-crop-title" tabindex="-1" class="text-xl font-bold">Crop around the subject</h3>
+                <p class="text-sm">Move the sliders to trim distractions. The box shows what will stay in your worksheet editor.</p>
+                <div class="dot-crop-frame">
+                    <img id="photo-crop-image" alt="Photo preview">
+                    <span class="dot-crop-outline" id="photo-crop-outline" aria-hidden="true"></span>
+                </div>
+                <div class="dot-crop-controls">
+                    <label>Trim left <input type="range" min="0" max="80" value="0" step="1" data-trim="left"></label>
+                    <label>Trim right <input type="range" min="0" max="80" value="0" step="1" data-trim="right"></label>
+                    <label>Trim top <input type="range" min="0" max="80" value="0" step="1" data-trim="top"></label>
+                    <label>Trim bottom <input type="range" min="0" max="80" value="0" step="1" data-trim="bottom"></label>
+                </div>
+                <p id="photo-crop-status" role="status" class="text-sm"></p>
+                <div class="dot-start-actions">
+                    <button type="button" class="dot-primary" id="use-photo-crop" disabled>Use this crop</button>
+                    <button type="button" id="cancel-photo-crop">Back</button>
+                </div>
             </div>
         </div>
     </div>
@@ -1277,7 +1307,7 @@
                 } else {
                     state.pendingFile = file;
                     imageTypeModal.classList.remove('hidden');
-                    document.getElementById('btn-select-manual').focus();
+                    document.getElementById('btn-select-crop').focus();
                 }
             };
 
@@ -1294,6 +1324,99 @@
                 return response.blob();
             };
 
+            const cropPanel = document.getElementById('photo-crop');
+            const cropImage = document.getElementById('photo-crop-image');
+            const cropOutline = document.getElementById('photo-crop-outline');
+            const cropStatus = document.getElementById('photo-crop-status');
+            const cropButton = document.getElementById('btn-select-crop');
+            const useCrop = document.getElementById('use-photo-crop');
+            const modeHeader = document.getElementById('image-mode-header');
+            const trimFields = Array.from(cropPanel.querySelectorAll('[data-trim]'));
+            let cropUrl;
+
+            function updateCrop() {
+                const trims = Object.fromEntries(trimFields.map(field => [field.dataset.trim, Number(field.value)]));
+                const opposite = { left: 'right', right: 'left', top: 'bottom', bottom: 'top' };
+                for (const field of trimFields) {
+                    const side = field.dataset.trim;
+                    field.max = 80 - trims[opposite[side]];
+                    field.setAttribute('aria-valuetext', trims[side] + ' percent');
+                    cropOutline.style[side] = trims[side] + '%';
+                }
+                return trims;
+            }
+            trimFields.forEach(field => field.addEventListener('input', updateCrop));
+
+            function closeCrop() {
+                if (cropUrl) URL.revokeObjectURL(cropUrl);
+                cropUrl = null;
+                cropImage.removeAttribute('src');
+                cropPanel.classList.add('hidden');
+                modalActions.classList.remove('hidden');
+                modeHeader.classList.remove('hidden');
+                imageTypeModal.setAttribute('aria-labelledby', 'image-options-title');
+            }
+
+            cropButton.addEventListener('click', async () => {
+                if (!state.pendingFile) return;
+                const url = URL.createObjectURL(state.pendingFile);
+                cropUrl = url;
+                modalActions.classList.add('hidden');
+                modeHeader.classList.add('hidden');
+                cropPanel.classList.remove('hidden');
+                imageTypeModal.setAttribute('aria-labelledby', 'photo-crop-title');
+                useCrop.disabled = true;
+                cropStatus.textContent = 'Opening the photo…';
+                trimFields.forEach(field => { field.max = 80; field.value = 0; });
+                updateCrop();
+                document.getElementById('photo-crop-title').focus();
+                cropImage.src = url;
+                try {
+                    await cropImage.decode();
+                    if (cropUrl !== url) return;
+                    useCrop.disabled = false;
+                    cropStatus.textContent = '';
+                } catch {
+                    if (cropUrl === url) cropStatus.textContent = 'Could not open this image. Go back and choose a JPG, PNG or WebP.';
+                }
+            });
+
+            document.getElementById('cancel-photo-crop').addEventListener('click', () => {
+                closeCrop();
+                cropButton.focus();
+            });
+
+            useCrop.addEventListener('click', () => {
+                if (!state.pendingFile || !cropImage.naturalWidth) return;
+                const url = cropUrl;
+                const { left, right, top, bottom } = updateCrop();
+                const width = cropImage.naturalWidth;
+                const height = cropImage.naturalHeight;
+                const croppedWidth = width * (1 - (left + right) / 100);
+                const croppedHeight = height * (1 - (top + bottom) / 100);
+                const scale = Math.min(1, 1800 / Math.max(croppedWidth, croppedHeight));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(croppedWidth * scale));
+                canvas.height = Math.max(1, Math.round(croppedHeight * scale));
+                canvas.getContext('2d').drawImage(cropImage, width * left / 100, height * top / 100,
+                    croppedWidth, croppedHeight, 0, 0, canvas.width, canvas.height);
+                useCrop.disabled = true;
+                canvas.toBlob(blob => {
+                    if (cropUrl !== url) return;
+                    if (!blob) {
+                        cropStatus.textContent = 'Could not crop this image. Try again or go back to use the original.';
+                        useCrop.disabled = false;
+                        return;
+                    }
+                    const name = state.pendingFile.name.replace(/\.[^.]+$/, '');
+                    state.pendingFile = null;
+                    closeCrop();
+                    imageTypeModal.classList.add('hidden');
+                    loadImageToCanvas(new File([blob], name + '-cropped.png', { type: 'image/png' }), 'manual',
+                        'Cropped photo ready. Place dots around the subject, then choose No Hint for a dots-only worksheet.');
+                }, 'image/png');
+            });
+
             document.getElementById('cancel-image').addEventListener('click', () => {
                 state.pendingFile = null;
                 imageLoader.value = '';
@@ -1301,9 +1424,9 @@
                 document.getElementById('pick-image').focus();
             });
             imageTypeModal.addEventListener('keydown', event => {
-                if (event.key === 'Escape' && !modalActions.classList.contains('hidden')) {
-                    document.getElementById('cancel-image').click();
-                }
+                if (event.key !== 'Escape') return;
+                if (!cropPanel.classList.contains('hidden')) document.getElementById('cancel-photo-crop').click();
+                else if (!modalActions.classList.contains('hidden')) document.getElementById('cancel-image').click();
             });
             document.getElementById('btn-select-manual').addEventListener('click', () => {
                 imageTypeModal.classList.add('hidden');

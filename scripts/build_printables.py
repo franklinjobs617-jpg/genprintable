@@ -117,7 +117,7 @@ def label_position(point, normal, label, size, all_points, occupied):
     raise ValueError(f'Cannot place label {label} without a collision')
 
 
-def draw_track(c, points, start, key, alpha, label_size, all_points, occupied):
+def draw_track(c, points, start, key, alphabet, label_size, all_points, occupied):
     if key:
         path=c.beginPath()
         path.moveTo(*points[0])
@@ -133,13 +133,14 @@ def draw_track(c, points, start, key, alpha, label_size, all_points, occupied):
         prev, nxt = points[i-1], points[(i+1)%len(points)]
         nx, ny = prev[1]-nxt[1], nxt[0]-prev[0]
         if nx*(x-W/2)+ny*(y-H*.49)<0:nx,ny=-nx,-ny
-        label=string.ascii_uppercase[i] if alpha else str(start+i)
+        label=alphabet[i] if alphabet else str(start+i)
         cx, baseline = label_position((x,y), (nx,ny), label, label_size, all_points, occupied)
         c.setFont('Helvetica',label_size)
         c.drawCentredString(cx,baseline,label)
 
 
-def dot_sheet(c, name, tracks, alpha=False):
+def dot_sheet(c, name, tracks, alpha=False, *, lowercase=False):
+    alphabet = string.ascii_lowercase if lowercase else string.ascii_uppercase if alpha else None
     total=sum(n for _,n,_ in tracks)
     ranges=[]; idx=1
     for _,n,_ in tracks:
@@ -149,14 +150,15 @@ def dot_sheet(c, name, tracks, alpha=False):
     all_points = [point for path in paths for point in path]
     for key in (False,True):
         occupied = []
-        instruction = ('Follow A to Z, then join Z to A.' if alpha else
+        instruction = (f'Follow {alphabet[0]} to {alphabet[-1]}, then join {alphabet[-1]} to {alphabet[0]}.' if alphabet else
                        'Follow each number range in order and close its loop.')
         note='Lift your pencil between tracks: '+', '.join(ranges)+'.' if len(tracks)>1 else 'Close the shape by connecting the last dot to the first.'
         heading(c,name+(' | Answer' if key else ''),[instruction,note],f'{"Answer key" if key else "Worksheet"}   /   {total} points')
         idx=1
         for path in paths:
             n = len(path)
-            draw_track(c,path,idx,key,alpha,8 if n<80 else 6.8,all_points,occupied)
+            label_size = 13 if lowercase else 8 if n < 80 else 6.8
+            draw_track(c, path, idx, key, alphabet, label_size, all_points, occupied)
             idx+=n
         c.showPage()
 
