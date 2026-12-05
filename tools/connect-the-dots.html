@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connect the Dots Generator | GenPrintable</title>
 
     <!-- Core Tech Stack -->
@@ -16,7 +16,7 @@
         rel="stylesheet">
 
     <!-- PDF Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="/script/vendor/jspdf-2.5.1.umd.min.js"></script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-L157KWFB78"></script>
     <script>
@@ -156,7 +156,33 @@
             background: #334155;
         }
     </style>
-<meta name="description" content="Upload an image or try the fish outline to make a numbered connect-the-dots worksheet. Adjust points and download your puzzle as an A4 PDF or PNG.">
+<meta name="description" content="Make a numbered connect-the-dots worksheet from a drawing, photo or blank page. Edit the dots and download an A4 PDF or PNG.">
+    <style>
+        .dot-workbench { background:#eaf4f0; color:#162f36; border-radius:1.5rem; border:1px solid #b9d5cb; padding:clamp(1.1rem,3vw,2.5rem); display:grid; gap:1.5rem; }
+        .dark .dot-workbench { background:#183139; color:#e9f9f7; border-color:#3d5960; }
+        .dot-workbench h2 { font:800 clamp(1.9rem,4.5vw,3.3rem)/1.02 Outfit,sans-serif; letter-spacing:-.035em; max-width:15ch; }
+        .dot-workbench p { margin-top:.65rem; max-width:42ch; }
+        .dot-workbench .dot-start-actions { margin-top:.9rem; }
+        .dot-start-actions { display:flex; flex-wrap:wrap; gap:.45rem; }
+        .dot-start-actions button,.dot-primary { min-height:2.75rem; border:1px solid #73968f; border-radius:.65rem; padding:.4rem .72rem; background:#fff; color:#1c3940; font-size:.82rem; font-weight:700; }
+        .dot-start-actions button:hover { background:#d8ebe5; }
+        .dot-start-actions button:disabled { opacity:.5; }
+        .dot-start-actions .dot-primary,.dot-primary,.dot-start-actions button[aria-pressed=true] { background:#164f52; color:white; }
+        .dot-start-actions .dot-primary:hover { background:#20676b; }
+        .dot-start-actions button:focus-visible,.dot-primary:focus-visible { outline:3px solid #5b876d; outline-offset:2px; }
+        .dot-sample-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+        .dot-sample-pair figure { border:1px solid #88a9a2; background:#fff; color:#233d47; overflow:hidden; border-radius:.75rem; }
+        .dot-sample-pair img { display:block; width:100%; aspect-ratio:3/2; object-fit:contain; height:auto; }
+        .dot-sample-pair figcaption { border-top:1px solid #d6e2de; padding:.4rem; text-align:center; font-size:.75rem; font-weight:700; }
+        .dot-detail { font-size:.79rem; }
+        .dot-detail:empty { display:none; }
+        .dot-editor:not(.hidden) { width:100%; display:flex; flex-direction:column; align-items:center; gap:.55rem; padding:.75rem .6rem 4rem; }
+        .dot-editor-tools { position:relative; text-align:center; }
+        .dot-editor-tools .dot-start-actions { justify-content:center; }
+        .dot-editor-tools p { margin-top:.25rem; font-size:.75rem; }
+        .dot-editor-sheet { width:min(100%,29rem,calc((100dvh - 14rem) * .707)); min-width:min(100%,16rem); aspect-ratio:210/297; position:relative; flex:none; background:#fff; box-shadow:0 18px 48px #09233a30; }
+        @media(min-width:760px) { .dot-workbench { grid-template-columns:1.05fr 1fr; align-items:center; } }
+    </style>
     <link rel="canonical" href="https://genprintable.com/tools/connect-the-dots.html">
     <link rel="stylesheet" href="/styles/worksheets.css">
 </head>
@@ -177,21 +203,21 @@
                     class="text-lg font-display font-bold tracking-tight text-paper-900 dark:text-white hidden sm:block">GenPrintable</span>
             </a>
             <div class="h-6 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block"></div>
-            <h1 class="text-sm font-semibold text-slate-500 dark:text-slate-400">Connect Dots Studio</h1>
+            <h1 class="text-sm font-semibold text-slate-500 dark:text-slate-400">Connect the Dots Generator</h1>
         </div>
 
         <div class="flex items-center gap-2 lg:gap-3">
-            <button id="theme-toggle"
+            <button id="theme-toggle" aria-label="Toggle dark mode"
                 class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center hover:bg-slate-200 transition-colors">
                 <i class="fa-solid fa-moon dark:hidden"></i>
                 <i class="fa-solid fa-sun hidden dark:block"></i>
             </button>
-            <button id="change-image-btn"
+            <button id="change-image-btn" aria-label="Start over"
                 class="hidden lg:flex items-center gap-2 px-4 py-2 text-sm font-bold text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-colors dark:text-slate-300 dark:hover:bg-slate-800">
                 <i class="fa-solid fa-rotate-left"></i> <span class="hidden xl:inline">Start Over</span>
             </button>
             <div class="flex items-center gap-2">
-                <button id="download-pdf-btn" disabled
+                <button id="download-pdf-btn" aria-label="Download worksheet PDF" disabled
                     class="bg-paper-900 dark:bg-brand-600 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-black dark:hover:bg-brand-500 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center gap-2">
                     <i class="fa-solid fa-print"></i> <span class="hidden sm:inline">PDF</span>
                 </button>
@@ -235,9 +261,8 @@
                 <div
                     class="bg-brand-50 dark:bg-brand-900/20 rounded-xl p-3 flex items-center justify-between border border-brand-100 dark:border-brand-800/50">
                     <div class="flex items-center gap-2">
-                        <div id="status-indicator" class="w-2 h-2 rounded-full bg-slate-300 animate-pulse"></div>
-                        <span id="opencv-status" class="text-xs font-bold text-brand-700 dark:text-brand-300">Loading
-                            Engine...</span>
+                        <div id="status-indicator" class="w-2 h-2 rounded-full bg-slate-300"></div>
+                        <span id="opencv-status" class="text-xs font-bold text-brand-700 dark:text-brand-300">Choose an image or start blank</span>
                     </div>
                     <span id="points-counter"
                         class="bg-white dark:bg-slate-800 px-2 py-0.5 rounded-md text-xs font-mono font-bold text-slate-600 dark:text-slate-300 shadow-sm border border-slate-100 dark:border-slate-700">0
@@ -271,6 +296,9 @@
                         </div>
                         <input type="number" id="points-number-input" value="25" class="hidden">
 
+                        <label class="mt-3 flex items-center gap-2 text-sm">
+                            <input type="checkbox" id="close-gaps"> Strengthen faint lines and close small gaps
+                        </label>
                         <button id="clear-btn" disabled
                             class="w-full mt-4 py-2.5 bg-white dark:bg-slate-700 border border-red-200 dark:border-red-900/30 text-red-500 text-xs font-bold rounded-xl hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
                             <i class="fa-regular fa-trash-can"></i> Clear All Dots
@@ -419,25 +447,33 @@
             <div class="flex-1 overflow-auto flex flex-col items-center relative">
 
                 <!-- STATE 1: Empty State (Upload / AI) -->
-                <div id="step1-choice-area" class="w-full max-w-4xl space-y-8 animate-fade-in-up mt-10">
-                    <div class="text-center space-y-4">
-                        <h2
-                            class="text-4xl md:text-5xl font-display font-extrabold text-slate-900 dark:text-white tracking-tight">
-                            Make a connect-the-dots puzzle from an image</h2>
-                        <p class="text-lg text-slate-500 dark:text-slate-400 max-w-lg mx-auto">Use a JPG, PNG or WebP with one clear outline. Adjust the numbered points, then save your worksheet as an A4 PDF or PNG.</p>
-                    </div>
-
-                    <div class="text-center">
-                        <button type="button" id="try-fish" class="inline-flex items-center gap-3 rounded-xl border border-slate-300 px-4 py-2 font-bold">
-                            <img src="/images/fish-outline.png" width="56" height="35" alt="" class="rounded bg-white">
-                            Try the fish outline
-                        </button>
-                        <p id="fish-status" role="status" class="text-sm mt-2"></p>
-                    </div>
+                <div id="step1-choice-area" class="w-full max-w-5xl space-y-8 my-5 px-4 sm:px-6">
+                    <section class="dot-workbench" aria-labelledby="workbench-title">
+                        <div class="dot-workbench-copy">
+                            <h2 id="workbench-title">Make a connect-the-dots puzzle from an image</h2>
+                            <p>Trace a drawing, place dots over a photo, or start with a blank sheet. Check the order before downloading your A4 worksheet.</p>
+                            <div class="dot-start-actions">
+                                <button type="button" class="dot-primary" id="pick-image">Choose an image</button>
+                                <button type="button" id="blank-sheet">Start blank</button>
+                            </div>
+                            <p class="dot-detail">JPG, PNG or WebP · PDF and PNG export</p>
+                        </div>
+                        <div class="dot-workbench-sample">
+                            <div class="dot-sample-pair">
+                                <figure><img src="/images/kite-outline.svg" width="600" height="400" alt="Faint pencil sketch of a paper kite with gaps in the outline"><figcaption>Faint sketch</figcaption></figure>
+                                <figure><img src="/images/kite-worksheet-preview.webp" width="773" height="551" alt="The same kite outlined by 18 numbered dots"><figcaption>18-dot worksheet detail</figcaption></figure>
+                            </div>
+                            <div class="dot-start-actions">
+                                <button type="button" id="try-kite">Edit the kite puzzle</button>
+                                <button type="button" id="try-fish">Auto-trace the fish</button>
+                            </div>
+                            <p id="fish-status" role="status" class="dot-detail"></p>
+                        </div>
+                    </section>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <!-- Upload Card -->
-                        <div id="upload-choice-card"
+                        <div id="upload-choice-card" role="button" tabindex="0"
                             class="group relative bg-white dark:bg-slate-800 rounded-[2rem] p-8 border-2 border-slate-100 dark:border-slate-700 hover:border-brand-400 dark:hover:border-brand-600 cursor-pointer shadow-xl shadow-slate-200/50 dark:shadow-none hover:-translate-y-1 transition-all duration-300">
                             <div class="flex flex-col items-center text-center h-full">
                                 <div
@@ -452,7 +488,7 @@
                         </div>
 
                         <!-- AI Card -->
-                        <div id="ai-choice-card"
+                        <div id="ai-choice-card" role="button" tabindex="0"
                             class="group relative bg-white dark:bg-slate-800 rounded-[2rem] p-8 border-2 border-slate-100 dark:border-slate-700 hover:border-accent-400 dark:hover:border-accent-600 cursor-pointer shadow-xl shadow-slate-200/50 dark:shadow-none hover:-translate-y-1 transition-all duration-300">
                             <div class="flex flex-col items-center text-center h-full">
                                 <div
@@ -503,7 +539,16 @@
 
 
 
-                <article class="tool-notes" id="seo-article"><h2>Connect the Dots Generator guide</h2><p>Try the fish silhouette first. Follow the numbers around the tail and dorsal fin, then use Settings to change the point count. With your own high-contrast outline, choose Line Drawing / Sketch after uploading. Use an image you have permission to use. The line-drawing option works in your browser. Photo background removal uses an external processing service. Review the <a href="/privacy.html">privacy information</a> before sending an image.</p><p>Once the dot count appears, check that the sequence follows the intended outline. Adjust the number of points or add points manually. Export the PDF or PNG after the drawing has at least two points. For a no-upload activity, <a href="/dots/difficulty/hard-printable.html">print a checked two-track puzzle and key</a>. The <a href="/terms.html">personal and classroom usage terms</a> apply.</p><p><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p></article>
+                <article class="tool-notes" id="seo-article">
+                    <h2>How to make a dot-to-dot worksheet</h2>
+                    <h3>Trace a clean outline</h3>
+                    <p>Auto-trace the fish or upload a drawing with one dark outline. Use Settings to adjust the approximate number of points. On a faint drawing, try Strengthen faint lines and close small gaps, then check whether the points follow the right edge.</p>
+                    <h3>Use a photo with a busy background</h3>
+                    <p>Choose Place dots myself and follow the outline of a single object. Try the faint image as a guide while editing, then choose No Hint in Settings for a sheet with just numbers and dots. The optional background-removal action sends the image to a processing service. Read the <a href="/privacy.html">privacy information</a> before using it.</p>
+                    <h3>Make one from scratch</h3>
+                    <p>Choose Start blank. Tap a start point and add the next points in order. Drag a dot to move it, double-tap to delete it, or use Undo to restore the previous layout. Show dot order checks the route and leaves the guide off the exported file.</p>
+                    <p>For a ready-to-print activity, <a href="/dots/difficulty/hard-printable.html">try a checked lighthouse puzzle and key</a>. <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/terms.html">Terms</a></p>
+                </article>
 
 
 
@@ -525,34 +570,17 @@
             </div>
 
 
-            <div id="generator-main-area"
-                class="hidden w-full h-full flex flex-col items-center justify-center dark:bg-slate-950/50 overflow-hidden relative">
-
-
-                <!-- 提示文字 (悬浮在顶部或固定在上方) -->
-                <div class="absolute top-4 left-0 right-0 text-center z-10 pointer-events-none">
-                    <span
-                        class="inline-block bg-white/80 dark:bg-slate-800/80 backdrop-blur px-4 py-1.5 rounded-full text-[12px] font-bold text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <i class="fa-solid fa-arrow-pointer mr-1"></i>
-                        Interactive Editor: Click to Add • Drag to Move • Double-click Delete
-                    </span>
+            <div id="generator-main-area" class="hidden dot-editor dark:bg-slate-950/50">
+                <div class="dot-editor-tools">
+                    <div class="dot-start-actions">
+                        <button type="button" id="undo-dot" disabled>Undo</button>
+                        <button type="button" id="show-order" aria-pressed="false">Show dot order</button>
+                        <button type="button" id="retrace-outline">Auto-trace</button>
+                        <button type="button" id="editor-reset">Start over</button>
+                    </div>
+                    <p id="edit-status" role="status">Tap to add · drag to move · double-tap to delete</p>
                 </div>
-
-                <!-- Paper Container -->
-                <!-- 🟢 修改点 2: 
-                         - 使用 CSS 动态计算高度：calc(100vh - 160px) 
-                           (100vh 减去 头部Header高度 + 上下边距)
-                         - 设置 width: auto 和 aspect-ratio
-                         - 这样纸张会自动缩放以适应屏幕高度，永远不会出现滚动条
-                    -->
-                <div class="relative shadow-2xl dark:shadow-black/60 transition-transform origin-center bg-white  h-[75%] md:h-[100%]"
-                    style="
-                            max-height: calc(100vh - 140px); 
-                            aspect-ratio: 210/297; 
-                            width: auto;
-                            max-width: 95%; /* 防止在超窄手机上溢出 */
-                         ">
-
+                <div class="dot-editor-sheet">
                     <!-- Canvas Wrapper -->
                     <div class="absolute inset-0 bg-white h-full w-full" id="canvas-wrapper">
                         <!-- Loading Overlay -->
@@ -565,14 +593,11 @@
                                 Processing...</p>
                         </div>
                         <!-- Canvas -->
-                        <canvas id="draw-canvas" class="w-full h-full cursor-crosshair block touch-none"></canvas>
+                        <canvas aria-label="Worksheet editor. Use a pointer to place or move dots." id="draw-canvas" class="w-full h-full cursor-crosshair block touch-none"></canvas>
                     </div>
                 </div>
 
-                <!-- 底部水印 (装饰) -->
-                <div class="absolute bottom-4 text-[10px] text-slate-900 font-mono opacity-60">
-                    A4 Print Preview
-                </div>
+                <p class="text-xs text-slate-500 text-center">A4 print preview</p>
             </div>
         </main>
 
@@ -586,7 +611,7 @@
     <!-- HIDDEN TEMPLATES -->
     <div class="hidden">
         <!-- 1. Upload Template -->
-        <div id="upload-template">
+        <template id="upload-template">
             <div id="drop-zone" role="button" tabindex="0" aria-label="Choose an image to make a connect-the-dots puzzle"
                 class="mt-4 border-3 border-dashed border-slate-200 dark:border-slate-700 rounded-[1.5rem] p-12 text-center transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:border-brand-400 cursor-pointer group">
                 <div
@@ -598,10 +623,10 @@
                 <p class="text-sm text-slate-400 dark:text-slate-500">or drag file here</p>
                 <input id="image-loader" type="file" class="hidden" accept="image/*">
             </div>
-        </div>
+        </template>
 
         <!-- 2. AI Template -->
-        <div id="ai-generate-template">
+        <template id="ai-generate-template">
             <div
                 class="mt-4 bg-white dark:bg-slate-800 p-6 rounded-[1.5rem] border border-slate-200 dark:border-slate-700 shadow-lg">
                 <label class="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-2">What should we
@@ -624,22 +649,21 @@
                         up AI...</p>
                 </div>
             </div>
-        </div>
+        </template>
     </div>
 
     <!-- MODAL: Image Type Selection -->
-    <div id="image-type-modal" class="fixed inset-0 z-[100] hidden" aria-modal="true">
+    <div id="image-type-modal" class="fixed inset-0 z-[100] hidden" role="dialog" aria-modal="true" aria-labelledby="image-options-title">
         <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm transition-opacity"></div>
         <div
-            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-slate-900 rounded-[2rem] shadow-2xl p-8 w-full max-w-md m-4 transform transition-all border border-slate-100 dark:border-slate-800">
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-slate-900 rounded-[2rem] shadow-2xl p-6 sm:p-8 w-[calc(100%-2rem)] max-w-md transform transition-all border border-slate-100 dark:border-slate-800">
             <div class="text-center mb-8">
                 <div
                     class="w-16 h-16 bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400 rounded-2xl flex items-center justify-center mx-auto mb-4 rotate-3">
                     <i class="fa-solid fa-layer-group text-3xl"></i>
                 </div>
-                <h3 class="text-2xl font-display font-bold text-slate-900 dark:text-white">One Quick Question</h3>
-                <p class="text-slate-500 dark:text-slate-400 mt-2 text-sm leading-relaxed">To give you the best
-                    dot-to-dot result, tell us about your image:</p>
+                <h3 id="image-options-title" class="text-2xl font-display font-bold text-slate-900 dark:text-white">How should we use this image?</h3>
+                <p class="text-slate-600 dark:text-slate-300 mt-2 text-sm leading-relaxed">Auto-trace and placing dots by hand keep the image in your browser. Background removal sends your selected photo to a processing service.</p>
             </div>
 
             <!-- Loader inside modal -->
@@ -650,14 +674,16 @@
             </div>
 
             <div id="modal-actions" class="space-y-3">
+                <button type="button" id="btn-select-manual" class="dot-primary w-full">Place dots myself</button>
                 <button id="btn-select-photo"
                     class="w-full py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-bold hover:bg-black dark:hover:bg-slate-200 transition-all flex items-center justify-center gap-3 shadow-lg hover:-translate-y-0.5">
-                    <i class="fa-solid fa-camera"></i> It's a Real Photo
+                    <i class="fa-solid fa-camera"></i> Try automatic background removal
                 </button>
                 <button id="btn-select-drawing"
                     class="w-full py-4 bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-xl font-bold hover:border-brand-500 hover:text-brand-600 dark:hover:border-brand-500 dark:hover:text-brand-400 transition-all flex items-center justify-center gap-3">
-                    <i class="fa-solid fa-pen-nib"></i> Line Drawing / Sketch
+                    <i class="fa-solid fa-pen-nib"></i> Auto-trace a drawing
                 </button>
+                <button type="button" id="cancel-image" class="w-full min-h-11 underline font-bold">Choose a different image</button>
             </div>
         </div>
     </div>
@@ -821,6 +847,35 @@
 
             const distance = (p1, p2) => Math.sqrt((p1.x - p2.x) ** 2 + (p1.y - p2.y) ** 2);
             const getLabel = (index) => state.config.type === 'ABC' ? String.fromCharCode(65 + index) : (index + 1).toString();
+            let undoStack = [];
+            let autoEnabled = false;
+            let showOrder = false;
+            let traceRevision = 0;
+            let useStrongTrace = false;
+            const undoButton = document.getElementById('undo-dot');
+            const orderButton = document.getElementById('show-order');
+            const retraceButton = document.getElementById('retrace-outline');
+            const editStatus = document.getElementById('edit-status');
+            const closeGaps = document.getElementById('close-gaps');
+            const howToEdit = 'Tap to add · drag to move · double-tap to delete';
+            function rememberDots() {
+                undoStack.push(state.dots.map(dot => ({ ...dot })));
+                if (undoStack.length > 30) undoStack.shift();
+            }
+            function pauseAuto() {
+                autoEnabled = false;
+                traceRevision += 1;
+                canvasLoader.classList.add('hidden');
+            }
+            function startAuto() {
+                if (!state.originalImage) return;
+                autoEnabled = true;
+                if (opencvScriptLoaded) runAutoDetect();
+                else {
+                    editStatus.textContent = 'Loading auto-trace. You can place dots while it loads.';
+                    loadOpenCv();
+                }
+            }
             const updateClearButton = () => { if (clearBtn) clearBtn.disabled = state.dots.length === 0; };
 
             // --- Drawing Logic ---
@@ -923,7 +978,7 @@
                 });
             };
 
-            const redrawDrawCanvas = () => {
+            const redrawDrawCanvas = (includeOrder = true) => {
                 const context = drawCtx;
                 drawTemplate(context);
 
@@ -941,6 +996,13 @@
                     }
                 }
 
+                if (includeOrder && showOrder && state.dots.length > 1) {
+                    context.beginPath();
+                    state.dots.forEach(({x, y}, index) => index ? context.lineTo(x, y) : context.moveTo(x, y));
+                    context.strokeStyle = '#168a9e';
+                    context.lineWidth = 10;
+                    context.stroke();
+                }
                 const centroid = calculateCentroid(state.dots);
                 drawDots(context, state.dots, { color: state.config.dotColor, radius: state.config.dotRadius });
                 drawNumbers(context, state.dots, centroid);
@@ -950,6 +1012,7 @@
                 downloadPngBtn.disabled = !canExport;
                 downloadPdfBtn.disabled = !canExport;
                 updateClearButton();
+                undoButton.disabled = undoStack.length === 0;
             };
 
             const updateConfigAndRedraw = () => {
@@ -1020,66 +1083,85 @@
                 }
             };
 
-            const loadImageToCanvas = (file) => {
-                const reader = new FileReader();
-                reader.onerror = () => alert('Error reading file.');
-                reader.onload = (event) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        state.originalImage = img;
-                        state.internalHintImage = null;
+            const openEditor = (img, filename, mode, initialPoints = [], notice = '') => {
+                pauseAuto();
+                undoStack = [];
+                showOrder = false;
+                orderButton.setAttribute('aria-pressed', 'false');
+                useStrongTrace = false;
+                closeGaps.checked = false;
+                retraceButton.hidden = !img;
+                editStatus.textContent = notice || howToEdit;
+                opencvStatus.textContent = mode === 'auto' ? 'Auto-trace' : 'Manual editing';
+                if (mode !== 'auto') {
+                    const hint = mode === 'manual' ? 'trace' : 'no';
+                    Array.from(hintTypeRadios).find(option => option.value === hint).checked = true;
+                }
+                state.originalImage = img;
+                state.internalHintImage = null;
 
-                        drawCanvas.width = CANVAS_WIDTH;
-                        drawCanvas.height = CANVAS_HEIGHT;
+                drawCanvas.width = CANVAS_WIDTH;
+                drawCanvas.height = CANVAS_HEIGHT;
 
-                        const p = TEMPLATE_CONFIG.padding;
-                        const safeX = p + 40;
-                        const safeY = p + TEMPLATE_CONFIG.headerHeight;
-                        const safeW = CANVAS_WIDTH - (safeX * 2);
-                        const safeH = CANVAS_HEIGHT - safeY - TEMPLATE_CONFIG.footerHeight - p;
+                const p = TEMPLATE_CONFIG.padding;
+                const safeX = p + 40;
+                const safeY = p + TEMPLATE_CONFIG.headerHeight;
+                const safeW = CANVAS_WIDTH - (safeX * 2);
+                const safeH = CANVAS_HEIGHT - safeY - TEMPLATE_CONFIG.footerHeight - p;
 
-                        const imgAspect = img.naturalWidth / img.naturalHeight;
-                        const safeAspect = safeW / safeH;
+                const imgAspect = img ? img.naturalWidth / img.naturalHeight : 1;
+                const safeAspect = safeW / safeH;
 
-                        let renderW, renderH;
+                let renderW, renderH;
 
-                        if (imgAspect > safeAspect) {
-                            renderW = safeW; renderH = safeW / imgAspect;
-                        } else {
-                            renderH = safeH; renderW = safeH * imgAspect;
-                        }
+                if (imgAspect > safeAspect) {
+                    renderW = safeW; renderH = safeW / imgAspect;
+                } else {
+                    renderH = safeH; renderW = safeH * imgAspect;
+                }
 
-                        const renderX = safeX + (safeW - renderW) / 2;
-                        const renderY = safeY + (safeH - renderH) / 2;
+                const renderX = safeX + (safeW - renderW) / 2;
+                const renderY = safeY + (safeH - renderH) / 2;
 
-                        state.imagePlacement = { x: renderX, y: renderY, w: renderW, h: renderH, scale: renderW / img.naturalWidth };
-                        state.dots = [];
+                state.imagePlacement = { x: renderX, y: renderY, w: renderW, h: renderH, scale: img ? renderW / img.naturalWidth : 1 };
+                state.dots = initialPoints.map(([x, y]) => ({ x: renderX + x * renderW, y: renderY + y * renderH }));
 
-                        step1ChoiceArea.classList.add('hidden');
-                        inspirationArea.classList.add('hidden');
-                        generatorMainArea.classList.remove('hidden');
+                step1ChoiceArea.classList.add('hidden');
+                inspirationArea.classList.add('hidden');
+                generatorMainArea.classList.remove('hidden');
 
-                        if (currentFilename) currentFilename.textContent = file.name;
-                        if (sourceImageInfo) sourceImageInfo.classList.remove('hidden');
+                if (currentFilename) currentFilename.textContent = filename;
+                if (sourceImageInfo) sourceImageInfo.classList.remove('hidden');
 
-                        canvasLoader.classList.remove('hidden');
-                        if (opencvScriptLoaded) runAutoDetect();
-                        else if (cvLoading && opencvStatus.textContent.startsWith('Manual')) canvasLoader.classList.add('hidden');
-                        else loadOpenCv();
-                        updateConfigAndRedraw();
-                    };
-                    img.src = event.target.result;
+                orderButton.focus({ preventScroll: true });
+                generatorMainArea.parentElement.scrollTop = 0;
+                if (mode === 'auto') startAuto();
+                updateConfigAndRedraw();
+            };
+
+            const loadImageToCanvas = (file, mode = 'auto', notice = '') => {
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    URL.revokeObjectURL(url);
+                    openEditor(img, file.name, mode, [], notice);
                 };
-                reader.readAsDataURL(file);
+                img.onerror = () => {
+                    URL.revokeObjectURL(url);
+                    document.getElementById('fish-status').textContent = 'Could not open this image. Choose a JPG, PNG or WebP.';
+                };
+                img.src = url;
             };
 
             const runAutoDetect = () => {
-                if (!state.originalImage || !opencvScriptLoaded) return;
-
+                if (!autoEnabled || !state.originalImage || !opencvScriptLoaded) return;
+                const revision = ++traceRevision;
+                canvasLoader.classList.remove('hidden');
                 setTimeout(() => {
-                    const procW = 800;
-                    const procScale = procW / state.originalImage.naturalWidth;
-                    const procH = state.originalImage.naturalHeight * procScale;
+                    if (revision !== traceRevision) return;
+                    const procScale = 800 / Math.max(state.originalImage.naturalWidth, state.originalImage.naturalHeight);
+                    const procW = Math.max(1, Math.round(state.originalImage.naturalWidth * procScale));
+                    const procH = Math.max(1, Math.round(state.originalImage.naturalHeight * procScale));
 
                     const tempCanvas = document.createElement('canvas');
                     tempCanvas.width = procW; tempCanvas.height = procH;
@@ -1104,7 +1186,14 @@
                             cv.threshold(alpha, binary, 10, 255, cv.THRESH_BINARY);
                         } else {
                             cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY, 0);
-                            cv.threshold(gray, binary, 127, 255, cv.THRESH_BINARY_INV | cv.THRESH_OTSU);
+                            if (useStrongTrace) {
+                                cv.threshold(gray, binary, 220, 255, cv.THRESH_BINARY_INV);
+                                const kernel = cv.Mat.ones(7, 7, cv.CV_8U);
+                                try { cv.morphologyEx(binary, binary, cv.MORPH_CLOSE, kernel); }
+                                finally { kernel.delete(); }
+                            } else {
+                                cv.threshold(gray, binary, 127, 255, cv.THRESH_BINARY_INV | cv.THRESH_OTSU);
+                            }
                         }
 
                         cv.findContours(binary, contours, hierarchy, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE);
@@ -1156,12 +1245,18 @@
                             allDots = allDots.filter((_, i) => i % step === 0).slice(0, targetTotalPoints);
                         }
 
-                        state.dots = allDots;
+                        if (allDots.length >= 2) {
+                            if (state.dots.length) rememberDots();
+                            state.dots = allDots;
+                            editStatus.textContent = allDots.length + ' points traced. ' + howToEdit;
+                        } else {
+                            editStatus.textContent = 'No clear outline found. Try strengthening faint lines in Settings, or place points by hand.';
+                        }
                         redrawDrawCanvas();
 
                     } catch (error) {
                         console.error("AutoDetect Error", error);
-                        state.dots = [];
+                        editStatus.textContent = 'Auto-trace is unavailable. You can still place points by hand.';
                         redrawDrawCanvas();
                     } finally {
                         for (const contour of acquiredContours) contour.delete();
@@ -1182,20 +1277,39 @@
                 } else {
                     state.pendingFile = file;
                     imageTypeModal.classList.remove('hidden');
+                    document.getElementById('btn-select-manual').focus();
                 }
             };
 
             const removeBackgroundWithApi = async (file) => {
                 const API_ENDPOINT = 'https://ytdlp.vistaflyer.com/api/remove-background';
-                try {
-                    const formData = new FormData();
-                    formData.append('file', file);
-                    const response = await fetch(API_ENDPOINT, { method: 'POST', body: formData });
-                    if (!response.ok) throw new Error(`API Error`);
-                    return await response.blob();
-                } catch (e) { throw e; }
+                const formData = new FormData();
+                formData.append('file', file);
+                const response = await fetch(API_ENDPOINT, {
+                    method: 'POST', body: formData, signal: AbortSignal.timeout(18000)
+                });
+                if (!response.ok || !response.headers.get('Content-Type')?.startsWith('image/')) {
+                    throw new Error('Background removal did not return an image');
+                }
+                return response.blob();
             };
 
+            document.getElementById('cancel-image').addEventListener('click', () => {
+                state.pendingFile = null;
+                imageLoader.value = '';
+                imageTypeModal.classList.add('hidden');
+                document.getElementById('pick-image').focus();
+            });
+            imageTypeModal.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && !modalActions.classList.contains('hidden')) {
+                    document.getElementById('cancel-image').click();
+                }
+            });
+            document.getElementById('btn-select-manual').addEventListener('click', () => {
+                imageTypeModal.classList.add('hidden');
+                if (state.pendingFile) loadImageToCanvas(state.pendingFile, 'manual');
+                state.pendingFile = null;
+            });
             btnSelectDrawing.addEventListener('click', () => {
                 imageTypeModal.classList.add('hidden');
                 if (state.pendingFile) { loadImageToCanvas(state.pendingFile); state.pendingFile = null; }
@@ -1211,9 +1325,9 @@
                     imageTypeModal.classList.add('hidden');
                     loadImageToCanvas(processedFile);
                 } catch (error) {
-                    alert("Background removal failed. Using original.");
                     imageTypeModal.classList.add('hidden');
-                    loadImageToCanvas(state.pendingFile);
+                    loadImageToCanvas(state.pendingFile, 'manual',
+                        'Background removal is unavailable. Place dots by hand over the original photo.');
                 } finally {
                     modalActions.classList.remove('hidden');
                     rmbgLoader.classList.add('hidden');
@@ -1251,11 +1365,11 @@
             function setupActionUI(type) {
                 actionUiContainer.innerHTML = '';
                 if (type === 'upload') {
-                    actionUiContainer.appendChild(uploadTemplate.firstElementChild.cloneNode(true));
+                    actionUiContainer.appendChild(uploadTemplate.content.firstElementChild.cloneNode(true));
                     imageLoader = document.getElementById('image-loader');
                     dropZone = document.getElementById('drop-zone');
                     imageLoader.addEventListener('change', (e) => handleFile(e.target.files[0]));
-                    dropZone.addEventListener('click', () => imageLoader.click());
+                    dropZone.addEventListener('click', event => { if (event.target !== imageLoader) imageLoader.click(); });
                     dropZone.addEventListener('keydown', e => {
                         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); imageLoader.click(); }
                     });
@@ -1263,7 +1377,7 @@
                     dropZone.addEventListener('dragleave', (e) => { e.preventDefault(); dropZone.classList.remove('border-brand-500'); dropZone.classList.remove('bg-brand-50'); });
                     dropZone.addEventListener('drop', (e) => { e.preventDefault(); handleFile(e.dataTransfer.files[0]); });
                 } else if (type === 'ai') {
-                    actionUiContainer.appendChild(aiGenerateTemplate.firstElementChild.cloneNode(true));
+                    actionUiContainer.appendChild(aiGenerateTemplate.content.firstElementChild.cloneNode(true));
                     aiPromptInput = document.getElementById('ai-prompt-input');
                     generateAiImageBtn = document.getElementById('generate-ai-image-btn');
                     aiStatusArea = document.getElementById('ai-status-area');
@@ -1284,6 +1398,14 @@
                 uploadChoiceCard.classList.remove('border-brand-500'); uploadChoiceCard.classList.remove('ring-4'); uploadChoiceCard.classList.remove('ring-brand-100'); uploadChoiceCard.classList.add('border-slate-100');
                 setupActionUI('ai');
             });
+
+            [uploadChoiceCard, aiChoiceCard].forEach(card => card.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    card.click();
+                    (card === uploadChoiceCard ? dropZone : aiPromptInput).focus();
+                }
+            }));
 
             const fishButton = document.getElementById('try-fish');
             fishButton.addEventListener('click', async () => {
@@ -1315,82 +1437,132 @@
                 });
             }
 
-            // Interactions
-            let lastTapTime = 0, aDotWasJustDeleted = false;
-
-            const handleDrawStart = (e) => {
-                if (!state.originalImage) return;
-                aDotWasJustDeleted = false;
-                const currentTime = new Date().getTime();
-                const pos = getEventPos(drawCanvas, e);
-                const hitRadius = (state.config.dotRadius * 3.5) + 30;
-
-                if (currentTime - lastTapTime < 300) {
-                    const dotIndexToDelete = state.dots.findIndex(dot => distance(dot, pos) < hitRadius);
-                    if (dotIndexToDelete !== -1) {
-                        state.dots.splice(dotIndexToDelete, 1);
-                        redrawDrawCanvas();
-                        aDotWasJustDeleted = true;
-                    }
-                    lastTapTime = 0; return;
+            document.getElementById('pick-image').addEventListener('click', () => {
+                if (!imageLoader?.isConnected) uploadChoiceCard.click();
+                imageLoader.click();
+            });
+            document.getElementById('blank-sheet').addEventListener('click', () => openEditor(null, 'Blank worksheet', 'blank'));
+            document.getElementById('try-kite').addEventListener('click', async event => {
+                const button = event.currentTarget;
+                button.disabled = true;
+                const status = document.getElementById('fish-status');
+                try {
+                    const response = await fetch('/images/kite-outline.svg');
+                    if (!response.ok) throw new Error('Sample unavailable');
+                    const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
+                    const points = svg.dataset.points.split(' ').map(pair => pair.split(',').map(Number))
+                        .map(([x,y]) => [x / 300, y / 200]);
+                    const img = new Image();
+                    img.src = '/images/kite-outline.svg';
+                    await img.decode();
+                    openEditor(img, 'Paper kite', 'sample', points);
+                    status.textContent = '';
+                } catch {
+                    status.textContent = 'Could not open the kite. Try again or start with a blank sheet.';
+                } finally {
+                    button.disabled = false;
                 }
-                lastTapTime = currentTime;
-
-                state.draggedDotIndex = state.dots.findIndex(dot => distance(dot, pos) < hitRadius);
-                if (state.draggedDotIndex !== -1) {
-                    drawCanvas.style.cursor = 'grabbing';
-                    e.preventDefault();
-                }
-            };
-
-            const handleDrawMove = (e) => {
-                if (state.draggedDotIndex === -1) return;
-                e.preventDefault();
-                state.dots[state.draggedDotIndex] = getEventPos(drawCanvas, e);
+            });
+            document.getElementById('editor-reset').addEventListener('click', () => {
+                if (confirm('Start over and leave this worksheet?')) location.reload();
+            });
+            undoButton.addEventListener('click', () => {
+                if (!undoStack.length) return;
+                pauseAuto();
+                state.dots = undoStack.pop();
                 redrawDrawCanvas();
-            };
+            });
+            orderButton.addEventListener('click', () => {
+                showOrder = !showOrder;
+                orderButton.setAttribute('aria-pressed', String(showOrder));
+                orderButton.textContent = showOrder ? 'Hide dot order' : 'Show dot order';
+                redrawDrawCanvas();
+            });
+            retraceButton.addEventListener('click', startAuto);
+            closeGaps.addEventListener('change', () => {
+                useStrongTrace = closeGaps.checked;
+                if (state.originalImage) startAuto();
+            });
 
-            const handleDrawEnd = (e) => {
-                if (state.draggedDotIndex === -1 && state.originalImage && !aDotWasJustDeleted) {
-                    const pos = getEventPos(drawCanvas, e);
-                    if (state.dots.findIndex(dot => distance(dot, pos) < 20) === -1) {
-                        state.dots.push(pos);
-                    }
+            let pointer = null;
+            let previousTap = null;
+            let moved = false;
+            drawCanvas.addEventListener('pointerdown', event => {
+                if (!event.isPrimary || event.button !== 0) return;
+                pauseAuto();
+                drawCanvas.setPointerCapture(event.pointerId);
+                pointer = getEventPos(drawCanvas, event);
+                moved = false;
+                const radius = state.config.dotRadius * 3.5 + 36;
+                state.draggedDotIndex = state.dots.reduce((nearest, dot, index) =>
+                    distance(dot, pointer) < (nearest < 0 ? radius : distance(state.dots[nearest], pointer)) ? index : nearest, -1);
+            });
+            drawCanvas.addEventListener('pointermove', event => {
+                if (!pointer || !event.isPrimary || state.draggedDotIndex < 0) return;
+                const pos = getEventPos(drawCanvas, event);
+                if (!moved && distance(pointer, pos) < 15) return;
+                if (!moved) rememberDots();
+                moved = true;
+                state.dots[state.draggedDotIndex] = {
+                    x: Math.max(160, Math.min(CANVAS_WIDTH - 160, pos.x)),
+                    y: Math.max(540, Math.min(CANVAS_HEIGHT - 250, pos.y))
+                };
+                redrawDrawCanvas();
+            });
+            drawCanvas.addEventListener('pointerup', event => {
+                if (!pointer || !event.isPrimary) return;
+                const pos = getEventPos(drawCanvas, event);
+                if (!moved && state.draggedDotIndex >= 0 && previousTap?.index === state.draggedDotIndex &&
+                    event.timeStamp - previousTap.time < 380) {
+                    rememberDots();
+                    state.dots.splice(state.draggedDotIndex, 1);
+                    previousTap = null;
+                } else if (!moved && state.draggedDotIndex < 0 && distance(pointer, pos) < 75 &&
+                    pos.x >= 160 && pos.x <= CANVAS_WIDTH - 160 && pos.y >= 540 && pos.y <= CANVAS_HEIGHT - 250) {
+                    rememberDots();
+                    state.dots.push(pos);
+                    previousTap = { index: state.dots.length - 1, time: event.timeStamp };
+                } else {
+                    previousTap = moved ? null : { index: state.draggedDotIndex, time: event.timeStamp };
                 }
+                pointer = null;
                 state.draggedDotIndex = -1;
-                drawCanvas.style.cursor = 'crosshair';
                 redrawDrawCanvas();
-            };
-
-            drawCanvas.addEventListener('mousedown', handleDrawStart);
-            drawCanvas.addEventListener('mousemove', handleDrawMove);
-            drawCanvas.addEventListener('mouseup', handleDrawEnd);
-            drawCanvas.addEventListener('touchstart', handleDrawStart, { passive: false });
-            drawCanvas.addEventListener('touchmove', handleDrawMove, { passive: false });
-            drawCanvas.addEventListener('touchend', handleDrawEnd);
+            });
+            drawCanvas.addEventListener('pointercancel', () => {
+                pointer = null;
+                previousTap = null;
+                state.draggedDotIndex = -1;
+            });
 
             const handleDownload = (format) => {
                 if (state.dots.length < 2) return;
                 const filename = `connect-dots.${format}`;
+                redrawDrawCanvas(false);
                 if (format === 'png') {
                     const link = document.createElement('a');
                     link.download = filename;
                     link.href = drawCanvas.toDataURL('image/png');
                     link.click();
                 } else if (format === 'pdf') {
-                    if (typeof window.jspdf === 'undefined') return alert('PDF lib missing');
+                    if (!window.jspdf) {
+                        redrawDrawCanvas();
+                        return alert('The PDF exporter could not load. Try reloading or choose PNG.');
+                    }
                     const { jsPDF } = window.jspdf;
                     const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
                     doc.addImage(drawCanvas.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297);
                     doc.save(filename);
                 }
+                redrawDrawCanvas();
             };
             if (downloadPngBtn) downloadPngBtn.addEventListener('click', () => handleDownload('png'));
             if (downloadPdfBtn) downloadPdfBtn.addEventListener('click', () => handleDownload('pdf'));
 
             const updatePointsValue = (val) => {
-                dotCountSlider.value = val; pointsNumberInput.value = val;
-                if (state.originalImage) debouncedAutoDetect();
+                const count = Math.max(10, Math.min(150, Number(val) || 25));
+                dotCountSlider.value = count; pointsNumberInput.value = count;
+                if (autoEnabled) debouncedAutoDetect();
             };
             pointsMinusBtn.addEventListener('click', () => updatePointsValue(parseInt(pointsNumberInput.value) - 5));
             pointsPlusBtn.addEventListener('click', () => updatePointsValue(parseInt(pointsNumberInput.value) + 5));
@@ -1398,12 +1570,22 @@
 
             [fontSizeSlider, dotSizeSlider, dotColorPicker, thicknessSlider].forEach(el => el.addEventListener('input', updateConfigAndRedraw));
             Array.from(hintTypeRadios).forEach(el => el.addEventListener('change', updateConfigAndRedraw));
-            if (clearBtn) clearBtn.addEventListener('click', () => { state.dots = []; redrawDrawCanvas(); });
+            if (clearBtn) clearBtn.addEventListener('click', () => {
+                pauseAuto();
+                rememberDots();
+                state.dots = [];
+                redrawDrawCanvas();
+            });
 
             let opencvScriptLoaded = false;
             let cvLoading = false;
+            let cvFailed = false;
             function loadOpenCv() {
                 if (opencvScriptLoaded || cvLoading) return;
+                if (cvFailed) {
+                    editStatus.textContent = 'Auto-trace is unavailable. Place points by hand or reload to try again.';
+                    return;
+                }
                 cvLoading = true;
                 const script = document.createElement('script');
                 script.src = 'https://pub-476193f3c5084ebaabd517e2c8788715.r2.dev/opencv.js';
@@ -1411,7 +1593,10 @@
                 const manualMode = () => {
                     if (finished) return;
                     finished = true;
+                    cvLoading = false;
+                    cvFailed = true;
                     opencvStatus.textContent = 'Manual mode: tap to add points';
+                    if (autoEnabled) editStatus.textContent = 'Auto-trace is unavailable. You can still place points by hand.';
                     statusIndicator.classList.remove('animate-pulse');
                     canvasLoader.classList.add('hidden');
                 };
@@ -1428,13 +1613,12 @@
                     opencvStatus.textContent = 'Ready';
                     statusIndicator.classList.remove('bg-slate-300', 'animate-pulse');
                     statusIndicator.classList.add('bg-green-500');
-                    if (state.originalImage) runAutoDetect();
+                    if (autoEnabled && state.originalImage) runAutoDetect();
                 };
                 script.onload = ready;
                 script.onerror = manualMode;
                 document.body.appendChild(script);
             }
-            ['click', 'touchstart'].forEach(evt => document.addEventListener(evt, loadOpenCv, { once: true }));
 
             resetGeneratorState();
 

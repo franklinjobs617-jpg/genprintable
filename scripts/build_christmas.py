@@ -149,8 +149,14 @@ def large_word_search(c, width, height):
                7, [(1, 0), (0, 1)], 4046, max_font=32)
 
 
+def winter_word_search(c, width, height):
+    word_sheet(c, 'Winter Weather', ['FROST', 'ICE', 'MITTEN', 'SKATE', 'SLED', 'SNOW'],
+               7, [(1, 0), (0, 1)], 6062, max_font=32, theme='winter', page_size=(width, height))
+
+
 if __name__ == '__main__':
     for name, size in (('a4', A4), ('letter', letter)):
         save(f'advent-countdown-{name}', size, advent, preview=name=='a4')
         save(f'christmas-mazes-{name}', size, draw_mazes, preview=name=='a4')
+        save(f'winter-weather-word-search-{name}', size, winter_word_search, preview=name=='a4')
     save('christmas-word-search-large-print', A4, large_word_search, preview=True)

@@ -4,9 +4,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Word Search Generator | GenPrintable</title>
-    <meta name="description" content="Turn a word list into a printable letter grid.">
+    <meta name="description" content="Make a printable word search from your own word list. Choose easy directions or large letters and download the worksheet and answer key on A4 or US Letter.">
 
     <!-- Core Tech Stack -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -18,8 +18,10 @@
         rel="stylesheet">
 
     <!-- PDF & Capture Libraries -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="/script/vendor/jspdf-2.5.1.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script defer src="/script/word-search-print.js"></script>
 
     <!-- Tailwind Config -->
     <script>
@@ -182,6 +184,28 @@
             text-align: center;
         }
     </style>
+    <style>
+        .word-controls { background:#eaf5ec; border-bottom:1px solid #c9dbd0; color:#14362b; }
+        .dark .word-controls { background:#122620; border-color:#365548; color:#e3f4e9; }
+        .word-controls-inner { max-width:64rem; margin:auto; padding:1rem clamp(1rem,3vw,2rem); display:grid; gap:.65rem; }
+        .word-intro { display:grid; gap:.1rem; }
+        .word-intro strong { font:700 clamp(1.2rem,2.5vw,1.7rem)/1.1 Outfit,sans-serif; }
+        .word-intro span,.word-export label,.word-controls p { font-size:.82rem; }
+        .word-presets,.word-export { display:flex; gap:.5rem; flex-wrap:wrap; align-items:end; }
+        .word-presets button,.word-export select,.word-download { min-height:2.75rem; padding:.45rem .6rem; border:1px solid #80a497; border-radius:.65rem; font-size:.8rem; }
+        .word-presets button,.word-export select { color:#16382c; background:#fff; }
+        .word-export select { appearance:auto; }
+        .word-presets button:hover { background:#d5eddf; }
+        .word-export label { display:grid; gap:.2rem; font-weight:700; }
+        .word-download { color:white; background:#18563e; font-weight:700; }
+        .word-download:disabled { opacity:.55; }
+        .word-sheet-preview { height:clamp(390px,67vh,720px); }
+        #omitted-words:empty,#print-summary:empty { display:none; }
+        #omitted-words { color:#7b3214; overflow-wrap:anywhere; }
+        .dark #omitted-words { color:#ffd2a3; }
+        .word-controls :focus-visible { outline:3px solid #578855; outline-offset:2px; }
+        @media(max-width:480px) { .word-sheet-preview { height:480px; } }
+    </style>
     <link rel="canonical" href="https://genprintable.com/tools/word-search-generator.html">
     <link rel="stylesheet" href="/styles/worksheets.css">
 </head>
@@ -202,11 +226,11 @@
                     class="text-lg lg:text-xl font-display font-bold tracking-tight text-paper-900 dark:text-white">GenPrintable</span>
             </a>
             <div class="h-6 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block"></div>
-            <h1 class="text-sm font-semibold text-slate-500 dark:text-slate-400">Word Search Studio</h1>
+            <h1 class="text-sm font-semibold text-slate-500 dark:text-slate-400">Word Search Generator</h1>
         </div>
 
         <div class="flex items-center gap-2 lg:gap-3">
-            <button id="theme-toggle"
+            <button id="theme-toggle" aria-label="Toggle dark mode"
                 class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center hover:bg-slate-200 transition-colors">
                 <i class="fa-solid fa-moon dark:hidden"></i>
                 <i class="fa-solid fa-sun hidden dark:block"></i>
@@ -244,12 +268,12 @@
                 <div class="space-y-4">
                     <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Worksheet Info</h3>
                     <div class="space-y-2">
-                        <label class="text-xs font-semibold text-slate-500 dark:text-slate-400">Title</label>
-                        <input type="text" id="input-title" value="Word Search" oninput="updatePreviewText()"
+                        <label for="input-title" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Title</label>
+                        <input type="text" id="input-title" maxlength="80" value="Word Search" oninput="updatePreviewText()"
                             class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500">
                     </div>
                     <div class="space-y-2">
-                        <label class="text-xs font-semibold text-slate-500 dark:text-slate-400">Words (One per
+                        <label for="input-words" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Words (One per
                             line)</label>
                         <textarea id="input-words" rows="8" oninput="debouncedGenerate()"
                             class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 font-mono text-sm leading-relaxed">APPLE
@@ -267,19 +291,19 @@ LEMON</textarea>
                     <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Grid Settings</h3>
                     <div class="grid grid-cols-2 gap-4">
                         <div class="space-y-2">
-                            <label class="text-xs font-semibold text-slate-500 dark:text-slate-400">Columns</label>
-                            <input id="input-cols" type="number" value="12" min="5" max="25"
+                            <label for="input-cols" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Columns</label>
+                            <input id="input-cols" type="number" value="12" min="5" max="25" onchange="generatePuzzle()"
                                 class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
                         </div>
                         <div class="space-y-2">
-                            <label class="text-xs font-semibold text-slate-500 dark:text-slate-400">Rows</label>
-                            <input id="input-rows" type="number" value="12" min="5" max="25"
+                            <label for="input-rows" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Rows</label>
+                            <input id="input-rows" type="number" value="12" min="5" max="25" onchange="generatePuzzle()"
                                 class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div class="space-y-2">
-                            <label class="text-xs font-semibold text-slate-500 dark:text-slate-400">Case</label>
+                            <label for="input-case" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Case</label>
                             <select id="input-case" onchange="generatePuzzle()"
                                 class="w-full appearance-none bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
                                 <option value="uppercase" selected>UPPERCASE</option>
@@ -296,24 +320,23 @@ LEMON</textarea>
                         </div>
                     </div>
                 </div>
+                <label class="flex items-center gap-2 text-sm font-medium">
+                    <input type="checkbox" id="input-backwards" checked class="w-5 h-5" onchange="generatePuzzle()">
+                    Backwards words
+                </label>
                 <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
                     <button onclick="generatePuzzle()"
                         class="w-full py-3.5 bg-gradient-to-r from-brand-600 to-brand-500 text-white rounded-xl text-sm font-bold hover:shadow-lg hover:shadow-brand-500/25 transition-all flex items-center justify-center gap-2 active:scale-[0.98]">
                         <i class="fa-solid fa-rotate-right"></i> Scramble / Generate
                     </button>
-                    <div class="grid grid-cols-3 gap-3">
-                        <p id="omitted-words" role="status" class="text-sm text-amber-800 dark:text-amber-300"></p>
-                        <button id="btn-solve" onclick="toggleSolution()"
+                    <div class="grid grid-cols-2 gap-3">
+                        <button id="btn-solve" aria-pressed="false" onclick="toggleSolution()"
                             class="w-full py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-all active:scale-[0.98]">
                             <i class="fa-regular fa-eye text-red-500 mr-1"></i> Answer
                         </button>
                         <button onclick="downloadPNG()" id="btn-png-sidebar"
                             class="w-full py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-all active:scale-[0.98]">
                             <i class="fa-solid fa-download mr-1 text-brand-500"></i> PNG
-                        </button>
-                        <button onclick="downloadPDF()" id="btn-pdf-sidebar"
-                            class="w-full py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-all active:scale-[0.98] lg:hidden">
-                            <i class="fa-solid fa-file-pdf mr-1 text-red-500"></i> PDF
                         </button>
                     </div>
                 </div>
@@ -323,18 +346,26 @@ LEMON</textarea>
         <!-- RIGHT MAIN -->
         <main class="flex-1 h-full overflow-y-auto custom-scrollbar bg-slate-50 dark:bg-slate-950 scroll-smooth">
 
-            <!-- SECTION 1: THE APP TOOL (FIXED HEIGHT FIRST SCREEN) -->
-            <!-- h-[calc(100vh-64px)] ensures perfect full screen usage below header -->
-            <div
-                class="w-full h-[calc(100vh-64px)] hero-bg flex flex-col relative flex-shrink-0 border-b border-slate-200 dark:border-slate-800 overflow-hidden">
-
-                <div class="absolute top-6 left-0 right-0 text-center z-20 pointer-events-none">
-                    <span
-                        class="inline-block bg-white/80 dark:bg-slate-800/80 backdrop-blur px-4 py-1.5 rounded-full text-[12px] font-bold text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <i class="fa-solid fa-eye mr-1"></i> A4 Print Preview (Fit to Screen)
-                    </span>
+            <div class="word-controls">
+                <div class="word-controls-inner">
+                    <div class="word-intro">
+                        <strong>Turn your words into a puzzle</strong>
+                        <span>Start with a word list, or load an example.</span>
+                    </div>
+                    <div class="word-presets" aria-label="Example puzzles">
+                        <button type="button" onclick="loadPreset('spelling')">First spelling words</button>
+                        <button type="button" onclick="loadPreset('winter')">Winter · 32 pt</button>
+                    </div>
+                    <div class="word-export">
+                        <label>Paper <select id="paper-format" onchange="updatePrintSummary()"><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
+                        <label>PDF pages <select id="pdf-contents"><option value="pack">Puzzle + answer key</option><option value="puzzle">Puzzle only</option><option value="key">Answer key only</option></select></label>
+                        <button type="button" class="word-download" onclick="downloadPDF()">Download PDF</button>
+                    </div>
+                    <p id="print-summary" role="status"></p>
+                    <p id="omitted-words" role="status"></p>
                 </div>
-
+            </div>
+            <div class="word-sheet-preview hero-bg relative overflow-hidden border-b border-slate-200 dark:border-slate-800">
                 <!-- Preview Scaler: Parent for Absolute Centering -->
                 <div class="preview-scaler">
                     <!-- A4 Wrapper: Absolute Center -->
@@ -342,10 +373,10 @@ LEMON</textarea>
                         <!-- HEADER -->
                         <div class="flex justify-between items-start mb-6">
                             <div class="max-w-[70%]">
-                                <h1 id="preview-title"
+                                <p id="preview-title"
                                     class="font-display font-bold text-slate-900 leading-none text-4xl tracking-tight mb-2">
                                     Word Search
-                                </h1>
+                                </p>
                                 <p class="font-sans font-medium text-slate-500 text-sm">
                                     Find and circle all the words hidden in the grid.
                                 </p>
@@ -389,7 +420,7 @@ LEMON</textarea>
             </div>
 
             <!-- SECTION 1: SEO Article -->
-            <article class="tool-notes"><h2>Word Search Generator guide</h2><p>Type one word per line and give the puzzle a title. Choose a grid big enough for your longest word. Use Scramble / Generate for another arrangement and Answer to inspect the placement before exporting.</p><p>For a classroom activity with a separate answer page, <a href="/word-search/theme/christmas-printable.html">download one of four Christmas word searches</a>. Choose Snow Day for 32-point letters, Christmas Lights for short words, or a larger grid for diagonals and backwards words.</p><p><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p></article>
+            <article class="tool-notes"><h2>Word Search Generator guide</h2><p>Type one word per line and give the puzzle a title. Choose a grid big enough for your longest word. Use Scramble / Generate for another arrangement and Answer to inspect the placement before exporting. For a first puzzle, switch off Diagonals and Backwards words so the answers run left to right or top to bottom. The 7 × 7 winter example prints in 32-point type on either paper size.</p><p>For a classroom activity with a separate answer page, <a href="/word-search/theme/christmas-printable.html">download one of four Christmas word searches</a>. Choose Snow Day for 32-point letters, Christmas Lights for short words, or a larger grid for diagonals and backwards words.</p><p><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p></article>
 
             <!-- SECTION 3: FAQs -->
             <section class="py-16 max-w-3xl mx-auto px-6 lg:px-8">
@@ -438,9 +469,7 @@ LEMON</textarea>
                             </span>
                         </summary>
                         <p class="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-                            Absolutely. In the generator sidebar, simply toggle the "Answer" button to reveal the
-                            solution. When you click "Download PDF", the current view (puzzle or solution) will be
-                            saved.
+                            Absolutely. Choose Puzzle + answer key for two pages, or download either page on its own. All options use the current letter grid and the same word list. The Answer button changes the preview without changing your download selection.
                         </p>
                     </details>
 
@@ -470,8 +499,8 @@ LEMON</textarea>
         </main>
 
         <!-- Mobile FAB -->
-        <button aria-controls="sidebar-drawer" onclick="toggleDrawer()"
-            class="lg:hidden fixed bottom-6 right-6 px-4 h-12 bg-slate-900 dark:bg-brand-600 text-white rounded-full shadow-xl shadow-slate-900/30 flex items-center justify-center z-50 hover:scale-105 active:scale-95 transition-all">Settings</button>
+        <button id="settings-toggle" aria-expanded="false" aria-controls="sidebar-drawer" onclick="toggleDrawer()"
+            class="lg:hidden fixed bottom-6 right-6 px-4 h-12 bg-slate-900 dark:bg-brand-600 text-white rounded-full shadow-xl shadow-slate-900/30 flex items-center justify-center z-50 hover:scale-105 active:scale-95 transition-all">Edit words</button>
     </div>
 
     <!-- Scripts -->
@@ -501,62 +530,12 @@ LEMON</textarea>
 
         window.addEventListener('resize', fitPreview);
 
-        // --- EXPORT LOGIC (Must Reset Absolute Positioning for Capture) ---
-        async function downloadPDF() {
-            const el = document.getElementById('printable-area');
-            const btn = document.getElementById('btn-pdf-header');
-            const originalText = btn.innerHTML;
-
-            // 1. Temporarily reset styles so html2canvas sees the flat element
-            // We strip absolute positioning so it renders naturally in memory
-            const wrapper = document.querySelector('.a4-wrapper');
-            const oldTransform = wrapper.style.transform;
-            const oldPos = wrapper.style.position;
-            const oldTop = wrapper.style.top;
-            const oldLeft = wrapper.style.left;
-
-            wrapper.style.position = 'static';
-            wrapper.style.transform = 'none';
-            wrapper.style.margin = '0 auto'; // Center it for the snapshot
-
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
-            btn.disabled = true;
-
-            try {
-                // Force window scroll to top to avoid offset bugs
-                window.scrollTo(0, 0);
-
-                const canvas = await html2canvas(el, {
-                    scale: 2,
-                    useCORS: true,
-                    backgroundColor: '#ffffff',
-                    logging: false,
-                    // Fix scrolling issues in html2canvas
-                    scrollY: -window.scrollY,
-                    windowWidth: document.documentElement.offsetWidth,
-                    windowHeight: document.documentElement.offsetHeight
-                });
-
-                const imgData = canvas.toDataURL('image/jpeg', 0.95);
-                const { jsPDF } = window.jspdf;
-                const pdf = new jsPDF('p', 'mm', 'a4');
-                pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
-                pdf.save(`${document.getElementById('input-title').value.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.pdf`);
-            } catch (e) {
-                console.error(e);
-                alert('Error generating PDF');
-            } finally {
-                // 2. Restore Absolute Positioning
-                wrapper.style.position = oldPos;
-                wrapper.style.top = oldTop;
-                wrapper.style.left = oldLeft;
-                wrapper.style.transform = oldTransform;
-                wrapper.style.margin = '0';
-
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-                fitPreview(); // Re-calc just in case
-            }
+        function downloadPDF() {
+            if (debounceTimer) generatePuzzle();
+            if (!currentPuzzle?.words.length) return;
+            const format = document.getElementById('paper-format').value;
+            const contents = document.getElementById('pdf-contents').value;
+            saveWordSearchPdf(currentPuzzle, format, contents);
         }
 
         async function downloadPNG() {
@@ -607,15 +586,38 @@ LEMON</textarea>
         function toggleDrawer() {
             const drawer = document.getElementById('sidebar-drawer');
             const backdrop = document.getElementById('backdrop');
+            const toggle = document.getElementById('settings-toggle');
             if (drawer.classList.contains('mobile-drawer-closed')) {
+                toggle.setAttribute('aria-expanded', 'true');
                 drawer.classList.remove('mobile-drawer-closed'); drawer.classList.add('mobile-drawer-open'); backdrop.classList.remove('hidden'); document.body.style.overflow = 'hidden';
             } else {
+                toggle.setAttribute('aria-expanded', 'false');
                 drawer.classList.remove('mobile-drawer-open'); drawer.classList.add('mobile-drawer-closed'); backdrop.classList.add('hidden'); document.body.style.overflow = '';
             }
         }
-        function updatePreviewText() { document.getElementById('preview-title').innerText = document.getElementById('input-title').value || 'Word Search'; }
+        function updatePreviewText() { const title = document.getElementById('input-title').value.trim() || 'Word Search';
+            document.getElementById('preview-title').textContent = title;
+            if (currentPuzzle) currentPuzzle.title = title.normalize('NFKC').replace(/[^\x20-\x7E\xA0-\xFF]/g, ' ').trim() || 'Word Search'; }
 
-        let currentGrid = []; let solutionMode = false; let debounceTimer;
+        let currentPuzzle;
+        let solutionMode = false;
+        let debounceTimer;
+        const presets = {
+            spelling: { title: 'Short A Word Search', words: 'CAT MAP FAN BAG JAM BAT CAN HAT', size: 9 },
+            winter: { title: 'Winter Word Search', words: 'SNOW FROST SKATE MITTEN SLED ICE', size: 7 }
+        };
+
+        function loadPreset(key) {
+            const preset = presets[key];
+            document.getElementById('input-title').value = preset.title;
+            document.getElementById('input-words').value = preset.words.split(' ').join('\n');
+            document.getElementById('input-rows').value = preset.size;
+            document.getElementById('input-cols').value = preset.size;
+            document.getElementById('input-case').value = 'uppercase';
+            document.getElementById('input-diagonals').checked = false;
+            document.getElementById('input-backwards').checked = false;
+            generatePuzzle();
+        }
         function debouncedGenerate() { clearTimeout(debounceTimer); debounceTimer = setTimeout(generatePuzzle, 800); }
         function getRandomLetter() { const a = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'; return a.charAt(Math.floor(Math.random() * a.length)); }
         function canPlaceWord(word, grid, startR, startC, dr, dc, rows, cols) {
@@ -629,46 +631,89 @@ LEMON</textarea>
         function placeWord(word, grid, startR, startC, dr, dc) {
             for (let i = 0; i < word.length; i++) { grid[startR + i * dr][startC + i * dc] = { letter: word[i], isWord: true }; }
         }
-        function generateGrid(words, rows, cols, useDiagonals) {
-            let grid = Array(rows).fill(null).map(() => Array(cols).fill(null).map(() => null));
-            const dirs = [{ dr: 0, dc: 1 }, { dr: 0, dc: -1 }, { dr: 1, dc: 0 }, { dr: -1, dc: 0 }];
-            if (useDiagonals) dirs.push({ dr: 1, dc: 1 }, { dr: 1, dc: -1 }, { dr: -1, dc: 1 }, { dr: -1, dc: -1 });
+        function generateGrid(words, rows, cols, useDiagonals, useBackwards) {
+            const grid = Array.from({ length: rows }, () => Array(cols).fill(null));
+            const directions = [[0, 1], [1, 0]];
+            if (useDiagonals) directions.push([1, 1], [1, -1]);
+            if (useBackwards) directions.push(...directions.map(([dr, dc]) => [-dr, -dc]));
             const placedWords = new Set();
-            const shuffled = [...words].sort(() => Math.random() - 0.5);
-            for (const word of shuffled) {
-                let placed = false; let attempts = 0;
-                while (!placed && attempts < 100) {
-                    attempts++;
-                    const r = Math.floor(Math.random() * rows); const c = Math.floor(Math.random() * cols);
-                    const d = dirs[Math.floor(Math.random() * dirs.length)];
-                    if (canPlaceWord(word, grid, r, c, d.dr, d.dc, rows, cols)) { placeWord(word, grid, r, c, d.dr, d.dc); placed = true; placedWords.add(word); }
+            const paths = [];
+            for (const { label, letters } of [...words].sort((a, b) => b.letters.length - a.letters.length)) {
+                const placements = [];
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        for (const [dr, dc] of directions) {
+                            const endR = r + (letters.length - 1) * dr;
+                            const endC = c + (letters.length - 1) * dc;
+                            if (endR < 0 || endR >= rows || endC < 0 || endC >= cols) continue;
+                            if (canPlaceWord(letters, grid, r, c, dr, dc, rows, cols)) {
+                                placements.push({ r, c, dr, dc, endR, endC });
+                            }
+                        }
+                    }
                 }
+                if (!placements.length) continue;
+                const path = placements[Math.floor(Math.random() * placements.length)];
+                placeWord(letters, grid, path.r, path.c, path.dr, path.dc);
+                placedWords.add(label);
+                paths.push(path);
             }
             for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (!grid[r][c]) grid[r][c] = { letter: getRandomLetter(), isWord: false };
-            return { grid, placedWords };
+            return { grid, placedWords, paths };
         }
+
+        function updatePrintSummary() {
+            if (!currentPuzzle) return;
+            const { grid, words, directions } = currentPuzzle;
+            const paper = document.getElementById('paper-format').value === 'a4' ? 'A4' : 'US Letter';
+            document.getElementById('print-summary').textContent =
+                `${grid[0].length} × ${grid.length} grid · ${words.length} words · ${paper}. ${directions}`;
+        }
+
         function generatePuzzle() {
-            const rows = parseInt(document.getElementById('input-rows').value);
-            const cols = parseInt(document.getElementById('input-cols').value);
+            clearTimeout(debounceTimer);
+            debounceTimer = undefined;
+            const getSize = id => {
+                const field = document.getElementById(id);
+                const size = Math.max(5, Math.min(25, Number.parseInt(field.value, 10) || 12));
+                field.value = size;
+                return size;
+            };
+            const rows = getSize('input-rows');
+            const cols = getSize('input-cols');
             const rawText = document.getElementById('input-words').value;
             const useDiagonals = document.getElementById('input-diagonals').checked;
+            const useBackwards = document.getElementById('input-backwards').checked;
             const caseType = document.getElementById('input-case').value;
-            let words = rawText.split('\n').map(w => w.trim()).filter(w => w.length > 0).map(w => w.toUpperCase());
-            const result = generateGrid(words, rows, cols, useDiagonals);
-            currentGrid = result.grid;
-            const missing = words.filter(word => !result.placedWords.has(word));
-            document.getElementById('omitted-words').textContent = missing.length
-                ? 'Could not fit: ' + missing.join(', ') + '. Enlarge the grid or shorten the list.'
-                : '';
-            render(currentGrid, rows, cols, caseType, words.filter(word => result.placedWords.has(word)));
-            solutionMode = false; updateSolutionButton();
+            const labels = [...new Set(rawText.split('\n').map(word => word.trim().toUpperCase()).filter(Boolean))];
+            const words = labels.map(label => ({ label, letters: label.normalize('NFD').replace(/[\u0300-\u036f\s'-]/g, '') }));
+            const valid = words.filter(({ label, letters }) => /^[A-Z0-9À-ÖØ-Þ '-]+$/.test(label) && /^[A-Z0-9]+$/.test(letters) && label.length <= 38);
+            const invalidCount = words.length - valid.length;
+            const result = generateGrid(valid.slice(0, 40), rows, cols, useDiagonals, useBackwards);
+            const missing = valid.filter(({ label }) => !result.placedWords.has(label)).map(({ label }) => label);
+            const messages = invalidCount ? ['Use letters A–Z (accents are ignored in the grid), digits, spaces, apostrophes or hyphens. Shorten any entries over 38 characters.'] : [];
+            if (valid.length > 40) messages.push('Use up to 40 entries per worksheet.');
+            if (missing.length) messages.push('Not in this grid: ' + missing.slice(0, 8).join(', ') +
+                (missing.length > 8 ? ` and ${missing.length - 8} more` : '') + '. Enlarge the grid or shorten your list.');
+            document.getElementById('omitted-words').textContent = messages.join(' ');
+            const placed = labels.filter(word => result.placedWords.has(word));
+            const directions = !useDiagonals && !useBackwards ? 'Find words left to right or top to bottom.'
+                : 'Find words across and down' + (useDiagonals ? ', including diagonals' : '') +
+                    (useBackwards ? '. Some words run backwards.' : '.');
+            currentPuzzle = { grid: result.grid, words: placed, caseType, directions, paths: result.paths };
+            updatePreviewText();
+            updatePrintSummary();
+            document.querySelectorAll('#btn-pdf-header, .word-download').forEach(button => { button.disabled = !placed.length; });
+            render(result.grid, rows, cols, caseType, placed);
+            solutionMode = false;
+            updateSolutionButton();
         }
         function render(grid, rows, cols, caseType, words) {
             const container = document.getElementById('grid-container-wrapper');
             const wordBank = document.getElementById('word-bank');
             container.innerHTML = ''; wordBank.innerHTML = '';
 
-            const MAX_WIDTH = 650; const cellSize = Math.floor(MAX_WIDTH / cols); const fontSize = Math.floor(cellSize * 0.60);
+            const MAX_WIDTH = 650; const cellSize = Math.floor(Math.min(MAX_WIDTH / cols, Math.max(300, 715 - Math.ceil(words.length / 4) * 23) / rows, 137)); const fontSize = Math.floor(cellSize * 0.60);
             const table = document.createElement('table'); table.className = 'print-table'; table.style.width = `${cols * cellSize}px`;
 
             grid.forEach(row => {
@@ -693,11 +738,15 @@ LEMON</textarea>
         }
         function updateSolutionButton() {
             const btn = document.getElementById('btn-solve');
+            btn.setAttribute('aria-pressed', solutionMode);
             if (solutionMode) { btn.innerHTML = '<i class="fa-regular fa-eye-slash text-slate-500 mr-1"></i> Hide'; btn.classList.add('bg-red-50', 'border-red-200', 'text-red-700'); }
             else { btn.innerHTML = '<i class="fa-regular fa-eye text-red-500 mr-1"></i> Answer'; btn.classList.remove('bg-red-50', 'border-red-200', 'text-red-700'); }
         }
 
-        window.addEventListener('load', () => { generatePuzzle(); });
+        generatePuzzle();
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && document.getElementById('settings-toggle').getAttribute('aria-expanded') === 'true') toggleDrawer();
+        });
     </script>
 </body>
 

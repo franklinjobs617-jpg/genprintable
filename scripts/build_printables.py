@@ -24,21 +24,22 @@ GREEN = HexColor('#255b53')
 PALE = HexColor('#c0cfcc')
 
 
-def heading(c, name, help_text, footer):
+def heading(c, name, help_text, footer, page_size=A4):
+    width, height = page_size
     c.setFillColor(GREEN)
     c.setFont('Helvetica-Bold', 11)
-    c.drawString(40, H-42, 'GenPrintable')
+    c.drawString(40, height-42, 'GenPrintable')
     c.setFillColor(INK)
     c.setFont('Helvetica-Bold', 24)
-    c.drawString(40, H-82, name)
+    c.drawString(40, height-82, name)
     c.setFont('Helvetica', 11)
     for i, line in enumerate(help_text):
-        c.drawString(40, H-106-i*16, line)
+        c.drawString(40, height-106-i*16, line)
     c.setStrokeColor(PALE)
-    c.line(40, 53, W-40, 53)
+    c.line(40, 53, width-40, 53)
     c.setFont('Helvetica', 9)
     c.drawString(40, 36, footer)
-    c.drawRightString(W-40, 36, 'GenPrintable.com')
+    c.drawRightString(width-40, 36, 'GenPrintable.com')
 
 
 def save(slug, draw):
@@ -227,7 +228,7 @@ def maze_pack(c,theme,num,seed):
             c.showPage()
 
 
-def word_sheet(c,name,words,n,directions,seed,max_font=24):
+def word_sheet(c,name,words,n,directions,seed,max_font=24, theme="Christmas", page_size=A4):
     rng=random.Random(seed);grid={};placed=[]
     for word in sorted(words,key=len,reverse=True):
         options=[]
@@ -242,10 +243,11 @@ def word_sheet(c,name,words,n,directions,seed,max_font=24):
         grid.update(zip(cells,word));placed.append((word,cells))
     for y in range(n):
         for x in range(n):grid.setdefault((x,y),rng.choice(string.ascii_uppercase))
-    cell=450/n;left=(W-450)/2;top=660
+    width, height = page_size
+    cell=450/n;left=(width-450)/2;top=660+(height-H)
     for key in (False,True):
         directions_text='across and down' if len(directions)==2 else ('across, down and diagonally' if len(directions)==3 else 'in all eight directions')
-        heading(c,name+(' | Key' if key else ''),[f'Find {len(words)} Christmas words {directions_text}.','Circle each word and cross it off the list.'],f'{n} x {n} grid   /   '+('Answer key' if key else 'Word search'))
+        heading(c,name+(' | Key' if key else ''),[f'Find {len(words)} {theme} words {directions_text}.','Circle each word and cross it off the list.'],f'{n} x {n} grid   /   '+('Answer key' if key else 'Word search'),page_size=page_size)
         if key:
             c.setStrokeColor(PALE);c.setLineWidth(cell*.58);c.setLineCap(1)
             for _, cells in placed:
@@ -254,7 +256,7 @@ def word_sheet(c,name,words,n,directions,seed,max_font=24):
         c.setFont('Courier-Bold',min(cell*.63,max_font));c.setFillColor(INK)
         for (x,y),ch in grid.items():c.drawCentredString(left+(x+.5)*cell,top-(y+.5)*cell-cell*.2,ch)
         c.setFont('Helvetica-Bold',13)
-        for i,word in enumerate(words):c.drawString(left+(i%3)*150,170-(i//3)*23,word)
+        for i,word in enumerate(words):c.drawString(left+(i%3)*150,170+(height-H)-(i//3)*23,word)
         c.showPage()
 
 
