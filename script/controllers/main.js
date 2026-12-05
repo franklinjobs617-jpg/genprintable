@@ -25,36 +25,50 @@ angular.module('pbnApp')
 		$scope.palette = [];
 		$scope.colorInfoVisible = false;
 
-		$scope.imageLoaded = function (imgSrc) {
-			var img = new Image();
-			img.src = imgSrc;
+		var samplePoints = {
+			simple: [[26, 12], [71, 21], [30, 57], [42, 97]],
+			detailed: [[26, 12], [71, 21], [31, 32], [29, 54], [46, 82], [10, 80], [42, 97]]
+		};
+		var currentImage;
+
+		$scope.imageLoaded = function (imgSrc, sample) {
+			var img = currentImage = new Image();
+			$scope.error = '';
 			img.onload = function () {
-				console.log("MainCtrl: 图片对象加载完成 (onload triggered)"); // 用于调试
-				var c = document.getElementById("img-canvas");
+				if (img !== currentImage) return;
+				var canvas = document.getElementById('img-canvas');
+				canvas.width = Number(document.getElementById('widthSlider').value) || 800;
+				canvas.height = Math.max(1, Math.round(canvas.width * img.naturalHeight / img.naturalWidth));
+				document.getElementById('canvases').style.height = (canvas.height + 20) + 'px';
 
-				// 【建议修改】确保获取的是数字类型
-				var widthVal = document.getElementById("widthSlider").value;
-				c.width = parseInt(widthVal, 10) || 800;
+				$scope.c = canvas;
+				$scope.ctx = canvas.getContext('2d');
+				$scope.ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+				$scope.palette = [];
+				$scope.step = 'select';
 
-				var scale = c.width / img.naturalWidth;
-				c.height = img.naturalHeight * scale;
-				document.getElementById("canvases").style.height = (c.height + 20) + "px";
-
-				$scope.c = c;
-				$scope.ctx = c.getContext("2d");
-				$scope.ctx.drawImage(img, 0, 0, c.width, c.height);
-
-				// 切换步骤
-				$scope.step = "select";
-				console.log("MainCtrl: 步骤已更新为 select"); // 用于调试
-
-				// 使用 $timeout 或者是安全的 apply
-				if (!$scope.$$phase) {
-					$scope.$apply();
+				if (sample) {
+					$scope.palette = samplePoints[sample].map(function (point) {
+						var x = point[0], y = point[1];
+						var rgb = $scope.ctx.getImageData(Math.floor(canvas.width * x / 100), Math.floor(canvas.height * y / 100), 1, 1).data;
+						return { x: x, y: y, r: rgb[0], g: rgb[1], b: rgb[2] };
+					});
+					$scope.pbnify();
 				}
+				$scope.$apply();
 			};
-		}
+			img.onerror = function () {
+				if (img !== currentImage) return;
+				$scope.$apply(function () {
+					$scope.error = 'This image could not open. Try a different JPG, PNG or WebP.';
+				});
+			};
+			img.src = imgSrc;
+		};
 
+		$scope.trySample = function (level) {
+			$scope.imageLoaded('/images/color-by-number/ridge-lake.svg', level);
+		};
 
 		$scope.addColor = function (color) {
 			$scope.palette.push(color);
@@ -137,11 +151,12 @@ angular.module('pbnApp')
 			ctx3.putImageData(imgData, 0, 0);
 
 			// draw numbers
-			ctx3.font = "12px Georgia";
+			ctx3.font = "600 14px sans-serif";
+			ctx3.textAlign = "center";
 			ctx3.fillStyle = "rgb(" + gray + ", " + gray + ", " + gray + ")";
 			for (var i = 0; i < labelLocs.length; i++) {
 				ctx3.fillText(labelLocs[i].value + 1,
-					labelLocs[i].x - 3,
+					labelLocs[i].x,
 					labelLocs[i].y + 4);
 			}
 
@@ -248,6 +263,9 @@ angular.module('pbnApp')
 		};
 
 		$scope.pbnify = function () {
+			if ($scope.palette.length < 2 || $scope.step !== 'select') return;
+			$scope.error = '';
+			$scope.status = 'Creating numbered regions…';
 			$scope.step = "process";
 			var width = $scope.c.width;
 			var height = $scope.c.height;
@@ -272,10 +290,20 @@ angular.module('pbnApp')
 					$scope.$apply();
 				}
 			}, false);
+			worker.addEventListener('error', function () {
+				worker.terminate();
+				$scope.$apply(function () {
+					$scope.step = 'select';
+					$scope.error = 'The outline could not be generated. Try again with your current colors.';
+				});
+			});
 			worker.postMessage({ mat: mat });
 		};
 
 		$scope.newImage = function () {
+			currentImage = null;
+			$scope.error = '';
+			document.getElementById('fileBrowser').value = '';
 			$scope.palette = [];
 			document.getElementById("canvases").style.height = "0px";
 			$scope.step = "load";
