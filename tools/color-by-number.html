@@ -6,473 +6,75 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Color by Number Generator | GenPrintable</title>
 
-    <!-- Core Tech Stack -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <meta name="google-adsense-account" content="ca-pub-3383070348689557">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L157KWFB78"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'G-L157KWFB78');
-    </script>
-
-    <!-- Tailwind Config -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['Outfit', 'sans-serif'],
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: { 50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0', 400: '#34d399', 500: '#10b981', 600: '#059669', 700: '#047857', 900: '#064e3b' },
-                        accent: { 50: '#f5f3ff', 100: '#ede9fe', 500: '#8b5cf6', 600: '#7c3aed' },
-                        paper: { 50: '#fafaf9', 100: '#f5f5f4', 200: '#e7e5e4', 800: '#292524', 900: '#1c1917' }
-                    },
-                    boxShadow: {
-                        'paper': '0 20px 60px -12px rgba(0, 0, 0, 0.25)',
-                        'drawer': '0 -10px 40px -10px rgba(0,0,0,0.1)'
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Custom Scrollbar */
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background-color: #cbd5e1;
-            border-radius: 20px;
-        }
-
-        .dark .custom-scrollbar::-webkit-scrollbar-thumb {
-            background-color: #475569;
-        }
-
-        /* Dot Background Pattern */
-        .hero-bg {
-            background-color: #f8fafc;
-            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
-            background-size: 24px 24px;
-        }
-
-        .dark .hero-bg {
-            background-color: #020617;
-            background-image: radial-gradient(#1e293b 1.5px, transparent 1.5px);
-        }
-
-        /* Range Slider Customization */
-        input[type=range] {
-            -webkit-appearance: none;
-            background: transparent;
-        }
-
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            height: 18px;
-            width: 18px;
-            border-radius: 50%;
-            background: #059669;
-            cursor: pointer;
-            margin-top: -7px;
-            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
-            transition: transform 0.1s;
-        }
-
-        input[type=range]::-webkit-slider-thumb:hover {
-            transform: scale(1.1);
-        }
-
-        input[type=range]::-webkit-slider-runnable-track {
-            width: 100%;
-            height: 4px;
-            cursor: pointer;
-            background: #e2e8f0;
-            border-radius: 2px;
-        }
-
-        .dark input[type=range]::-webkit-slider-runnable-track {
-            background: #334155;
-        }
-
-        /* PBNify Specific Styles */
-        .sample-point {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            border: 2px solid white;
-            border-radius: 50%;
-            background-color: transparent;
-            box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            z-index: 10;
-        }
-
-        canvas {
-            display: block;
-            max-width: 100%;
-            height: auto;
-        }
-
-
-        [ng-cloak] {
-            display: none !important;
-        }
-    </style>
-<meta name="description" content="Create a printable outline and palette from an image in your browser.">
+    <meta name="description" content="Create a printable outline and palette from an image in your browser.">
     <link rel="canonical" href="https://genprintable.com/tools/color-by-number.html">
     <link rel="stylesheet" href="/styles/worksheets.css">
     <link rel="stylesheet" href="/styles/color-by-number-studio.css">
+    <script src="/script/color-studio.js" defer></script>
 </head>
-
-<body
-    class="bg-paper-50 text-paper-800 font-sans h-[100dvh] flex flex-col overflow-hidden dark:bg-slate-950 dark:text-slate-100 selection:bg-brand-100 selection:text-brand-900">
-
-    <!-- Initialize AngularJS App Here -->
-    <div id="pbnify-wrapper" ng-app="pbnApp" class="flex-1 flex flex-col h-full overflow-hidden">
-
-        <!-- Main Controller -->
-        <div ng-controller="MainCtrl" class="flex-1 flex flex-col h-full overflow-hidden">
-
-            <header
-                class="h-16 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-paper-200 dark:border-slate-800 flex items-center justify-between px-4 lg:px-8 flex-shrink-0 z-30">
-                <div class="flex items-center gap-4">
-                    <a href="/" class="flex items-center gap-2 group">
-                        <div
-                            class="w-8 h-8 lg:w-9 lg:h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white shadow-lg shadow-brand-500/20 group-hover:rotate-12 transition-transform duration-300">
-                            <i class="fa-solid fa-shapes text-xs lg:text-sm"></i>
-                        </div>
-                        <span
-                            class="text-lg lg:text-xl font-display font-bold tracking-tight text-paper-900 dark:text-white">GenPrintable</span>
-                    </a>
-                    <div class="h-6 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block"></div>
-                    <span class="hidden sm:inline text-sm font-semibold text-slate-500 dark:text-slate-400">Paint by Number Studio</span>
-                </div>
-
-                <div class="flex items-center gap-2 lg:gap-3">
-                    <button id="theme-toggle"
-                        class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center hover:bg-slate-200 transition-colors">
-                        <i class="fa-solid fa-moon dark:hidden"></i>
-                        <i class="fa-solid fa-sun hidden dark:block"></i>
-                    </button>
-
-                    <!-- Top Actions -->
-                    <button aria-label="New image" ng-click="newImage()" ng-show="step == 'select' || step == 'result'"
-                        class="inline-flex items-center gap-2 px-3 py-2 text-sm font-bold text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-xl transition-colors dark:text-slate-300 dark:hover:bg-slate-800">
-                        <i class="fa-solid fa-rotate-left"></i> <span class="hidden xl:inline">New Image</span>
-                    </button>
-                </div>
-            </header>
-
-            <!-- 2. Main Layout -->
-            <div class="flex-1 flex overflow-hidden relative">
-
-                <!-- Mobile Backdrop -->
-                <div id="backdrop" onclick="toggleDrawer()"
-                    class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity">
-                </div>
-
-                <!-- LEFT SIDEBAR -->
-                <aside id="sidebar-drawer"
-                    class="fixed inset-x-0 bottom-0 z-50 w-full h-[85vh] bg-white dark:bg-slate-900 rounded-t-[2rem] shadow-drawer flex flex-col transition-transform duration-300 transform translate-y-full lg:translate-y-0 lg:relative lg:inset-auto lg:h-auto lg:w-[380px] xl:w-[420px] lg:border-r lg:border-slate-200 lg:dark:border-slate-800 lg:shadow-none lg:rounded-none">
-
-                    <!-- Mobile Sidebar Toggle Handle -->
-                    <div
-                        class="p-5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center lg:hidden">
-                        <h2
-                            class="text-lg font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                            <i class="fa-solid fa-sliders text-brand-600"></i> Settings
-                        </h2>
-                        <button onclick="toggleDrawer()"
-                            class="w-8 h-8 flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-full text-slate-500 hover:bg-slate-200 transition-colors">
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-                    </div>
-
-                    <!-- Sidebar Content -->
-                    <div class="flex-1 overflow-y-auto p-6 space-y-8 pb-32 lg:pb-8 custom-scrollbar">
-                        <!-- Status & Instructions -->
-                        <div
-                            class="bg-brand-50 dark:bg-brand-900/20 rounded-xl p-4 border border-brand-100 dark:border-brand-800/50">
-                            <h3
-                                class="text-xs font-bold text-brand-700 dark:text-brand-300 uppercase tracking-widest mb-2">
-                                Instructions</h3>
-                            <div class="text-sm text-brand-800 dark:text-brand-200 space-y-1">
-                                <p ng-class="{ 'opacity-100 font-bold': step == 'load', 'opacity-50': step != 'load' }">
-                                    1. Upload an image.</p>
-                                <p
-                                    ng-class="{ 'opacity-100 font-bold': step == 'select', 'opacity-50': step != 'select' }">
-                                    2. Click image to pick colors.</p>
-                                <p
-                                    ng-class="{ 'opacity-100 font-bold': step == 'result', 'opacity-50': step != 'result' }">
-                                    3. Process & Download.</p>
-                            </div>
-                        </div>
-
-                        <!-- SECTION 1: Configuration (Shown during Load) -->
-                        <div ng-show="step == 'load'" class="space-y-6">
-                            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Configuration
-                            </h3>
-                            <div>
-                                <div
-                                    class="flex justify-between text-sm text-slate-600 dark:text-slate-400 mb-2 font-medium">
-                                    <label for="widthSlider">Image Width</label>
-                                    <span class="font-bold text-slate-900 dark:text-white"><span
-                                            id="widthSliderNumber">800</span>px</span>
-                                </div>
-                                <input type="range" min="400" max="2000" step="10" value="800" id="widthSlider"
-                                    oninput="document.getElementById('widthSliderNumber').innerHTML = this.value;"
-                                    class="w-full">
-                            </div>
-                            <div>
-                                <div
-                                    class="flex justify-between text-sm text-slate-600 dark:text-slate-400 mb-2 font-medium">
-                                    <label for="darknessSlider">Outline Darkness</label>
-                                    <span class="font-bold text-slate-900 dark:text-white"><span
-                                            id="darknessSliderNumber">72</span>%</span>
-                                </div>
-                                <input type="range" min="1" max="100" step="1" value="72" id="darknessSlider"
-                                    oninput="document.getElementById('darknessSliderNumber').innerHTML = this.value;"
-                                    class="w-full">
-                            </div>
-                        </div>
-
-                        <!-- SECTION 2: Palette (Shown during Select & Result) -->
-                        <div ng-show="step == 'select' || step == 'result'" class="space-y-4">
-                            <div class="flex justify-between items-center">
-                                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Palette
-                                    ({{palette.length}})</h3>
-                                <button ng-click="clearPalette()" ng-show="step == 'select' && palette.length > 0"
-                                    class="text-xs font-bold text-red-500 hover:text-red-600 dark:text-red-400">Clear
-                                    All</button>
-                            </div>
-                            <div class="grid grid-cols-5 gap-3">
-                                <div ng-repeat="color in palette"
-                                    class="relative group w-full aspect-square rounded-full shadow-sm border border-slate-200 dark:border-slate-700 transition-transform hover:scale-110"
-                                    ng-style="{ 'background-color': 'rgb(' + color.r + ',' + color.g + ',' + color.b + ')' }">
-                                    <div ng-show="step == 'result'"
-                                        class="absolute inset-0 flex items-center justify-center text-xs font-bold text-white drop-shadow-md">
-                                        {{ $index + 1 }}</div>
-                                    <button ng-click="removeColor(color)" ng-show="step == 'select'"
-                                        class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-md">
-                                        <i class="fa-solid fa-xmark text-[10px]"></i>
-                                    </button>
-                                </div>
-                                <div ng-if="palette.length === 0"
-                                    class="col-span-5 py-4 text-center text-sm text-slate-400 italic border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl">
-                                    Click on the image to add colors</div>
-                            </div>
-                        </div>
-
-                        <!-- SECTION 3: Action Buttons -->
-                        <div class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-                            <button ng-click="pbnify()" ng-show="step == 'select'" ng-disabled="palette.length < 2"
-                                class="w-full py-4 bg-gradient-to-r from-brand-600 to-brand-500 text-white rounded-xl text-base font-bold hover:shadow-lg hover:shadow-brand-500/25 transition-all flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i> PBNify It!
-                            </button>
-                            <div ng-show="step == 'result'" class="grid grid-cols-2 gap-3">
-                                <button ng-click="viewFilled()"
-                                    ng-class="{'bg-slate-200 dark:bg-slate-700': view == 'filled', 'bg-white dark:bg-slate-800': view != 'filled'}"
-                                    class="py-3 rounded-xl font-bold text-sm border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-all">Filled
-                                    View</button>
-                                <button ng-click="viewOutline()"
-                                    ng-class="{'bg-slate-200 dark:bg-slate-700': view == 'outline', 'bg-white dark:bg-slate-800': view != 'outline'}"
-                                    class="py-3 rounded-xl font-bold text-sm border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-all">Outline
-                                    View</button>
-                            </div>
-                            <div ng-show="step == 'result'" class="space-y-2">
-                                <button ng-click="saveOutline()"
-                                    class="w-full py-3 bg-slate-900 dark:bg-brand-600 text-white rounded-xl font-bold text-sm hover:shadow-lg transition-all flex items-center justify-center gap-2"><i
-                                        class="fa-solid fa-download"></i> Save Outline</button>
-                                <div class="flex gap-2">
-                                    <button ng-click="saveFilled()"
-                                        class="flex-1 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl font-bold text-xs hover:bg-slate-50 dark:hover:bg-slate-700 transition-all">Save
-                                        Filled</button>
-                                    <button ng-click="savePalette()"
-                                        class="flex-1 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl font-bold text-xs hover:bg-slate-50 dark:hover:bg-slate-700 transition-all">Save
-                                        Palette</button>
-                                </div>
-                                <button ng-click="recolor()"
-                                    class="w-full py-2 text-brand-600 dark:text-brand-400 font-bold text-xs hover:underline"><i
-                                        class="fa-solid fa-arrow-left"></i> Back to Coloring</button>
-                            </div>
-                        </div>
-                    </div>
-                </aside>
-
-                <!-- RIGHT MAIN: WORKSPACE -->
-                <main class="flex-1 flex flex-col relative w-full h-full hero-bg">
-
-                    <!-- 🟢 CHANGED: Updated overflow to auto to allow scrolling for the article -->
-                    <div
-                        class="flex-1 overflow-y-auto overflow-x-hidden flex flex-col items-center relative p-4 lg:p-8 custom-scrollbar">
-
-                        <!-- STATE 1: UPLOAD & LANDING -->
-                        <div ng-show="step == 'load'" class="w-full pbn-landing">
-                            <section class="pbn-hero" aria-labelledby="pbn-heading">
-                                <div class="pbn-intro">
-                                    <h1 id="pbn-heading">Color by Number Generator</h1>
-                                    <p>Turn a photo into a numbered outline and a color key to print. Use the Ridge Lake illustration below to see what you can make before choosing a photo.</p>
-                                    <div load-file image-loaded="imageLoaded(img)" image-error="error = message" id="loader" class="pbn-upload">
-                                        <label for="fileBrowser" class="pbn-action">
-                                            <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Choose an image
-                                        </label>
-                                        <input type="file" id="fileBrowser" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/svg+xml">
-                                        <p>JPG, PNG or WebP · stays in your browser</p>
-                                    </div>
-                                    <p class="pbn-error" ng-cloak ng-if="error" role="alert">{{ error }}</p>
-                                </div>
-                                <div class="pbn-examples">
-                                    <div class="pbn-example-views">
-                                        <figure><img src="/images/color-by-number/ridge-lake.svg" alt="Original Ridge Lake illustration of a sunset and mountain reflections" width="800" height="530"><figcaption>Original</figcaption></figure>
-                                        <figure><img src="/images/color-by-number/ridge-lake-outline.webp" alt="Actual seven-color numbered outline the tool generated from the Ridge Lake illustration" width="800" height="530"><figcaption>Printable outline · 7 colors</figcaption></figure>
-                                    </div>
-                                    <div class="pbn-try">
-                                        <button type="button" class="pbn-action" ng-click="trySample('simple')">Try 4 colors</button>
-                                        <button type="button" class="pbn-action pbn-secondary" ng-click="trySample('detailed')">Try 7 colors</button>
-                                    </div>
-                                    <p class="pbn-note">4 colors for larger areas. 7 colors keep more of the hills and shoreline.</p>
-                                </div>
-                            </section>
-                            <article class="tool-notes">
-                                <h2>Get a clean paint-by-number print</h2>
-                                <h3>Start with a clear subject.</h3>
-                                <p>Try a landscape with distinct layers, a close-up of a toy against a plain wall, or a simple illustration. For a photo with a busy background, crop around the subject before uploading.</p>
-                                <h3>Sample colors you can tell apart.</h3>
-                                <p>Tap the image to pick colors from larger areas. If tiny regions make the result hard to paint, return to the palette and remove similar colors. Use a few more colors when you want to keep distinct details.</p>
-                                <h3>Print the outline and keep the key beside it.</h3>
-                                <p>Check the numbered outline, then save it and the numbered palette as separate PNGs. Print the outline, and keep the palette on screen or print it too. The filled preview shows where each color goes.</p>
-                                <p><a href="/tools/cut-and-paste-crafts.html">Try the printable owl</a> for an activity without a photo.</p>
-                                <p><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
-                            </article>
-                        </div>
-
-                        <!-- STATE 2: LOADING / PROCESSING -->
-                        <div ng-show="step == 'process'"
-                            class="text-center absolute inset-0 flex flex-col items-center justify-center bg-white/80 dark:bg-slate-900/80 z-20 backdrop-blur-sm">
-                            <div
-                                class="w-16 h-16 border-4 border-brand-100 border-t-brand-600 rounded-full animate-spin mb-4">
-                            </div>
-                            <p class="text-xl font-bold text-slate-700 dark:text-white">{{ status }}</p>
-                        </div>
-
-                        <!-- STATE 3: CANVAS WORKSPACE (Select & Result) -->
-                        <div ng-hide="step == 'load' || step == 'process'"
-                            class="pbn-workspace">
-
-                            <!-- Canvas Container -->
-                            <div id="canvases"
-                                class="relative shadow-2xl dark:shadow-black/60 bg-white transition-all origin-center overflow-auto custom-scrollbar"
-                                >
-                                <div class="canvas-container relative" ng-show="step == 'select' || step == 'process'">
-                                    <canvas id="img-canvas" stage></canvas>
-                                    <div class="sample-point border-2 border-white shadow-sm rounded-full"
-                                        ng-repeat="color in palette"
-                                        ng-style="{ left: color.x + '%', top: color.y + '%', backgroundColor: 'rgb(' + color.r + ',' + color.g + ',' + color.b + ')' }">
-                                    </div>
-                                </div>
-                                <div class="canvas-container" ng-show="step == 'result' && view == 'filled'">
-                                    <canvas id="filled-canvas" result></canvas>
-                                </div>
-                                <div class="canvas-container" ng-show="step == 'result' && view == 'outline'">
-                                    <canvas id="outline-canvas" result></canvas>
-                                </div>
-                            </div>
-
-                            <section class="pbn-controls" ng-cloak>
-                                <p class="pbn-error" ng-if="error" role="alert">{{ error }}</p>
-                                <div class="pbn-inline" ng-show="step == 'select'">
-                                    <p role="status">{{ palette.length }} colors selected · tap the image to sample</p>
-                                    <button type="button" class="pbn-action" ng-click="pbnify()" ng-disabled="palette.length < 2">Generate outline</button>
-                                </div>
-                                <div ng-show="step == 'result'">
-                                    <p role="status">{{ palette.length }} colors · {{ view == 'outline' ? 'Numbered outline' : 'Filled preview' }}</p>
-                                    <div class="pbn-inline" role="group" aria-label="Preview type">
-                                        <button type="button" class="pbn-action pbn-secondary" ng-attr-aria-pressed="{{view == 'filled'}}" ng-click="viewFilled()">Filled preview</button>
-                                        <button type="button" class="pbn-action pbn-secondary" ng-attr-aria-pressed="{{view == 'outline'}}" ng-click="viewOutline()">Numbered outline</button>
-                                    </div>
-                                    <div class="pbn-inline" role="group" aria-label="Download images">
-                                        <button type="button" class="pbn-action" ng-click="saveOutline()">Download outline</button>
-                                        <button type="button" class="pbn-action pbn-secondary" ng-click="savePalette()">Download color key</button>
-                                        <button type="button" class="pbn-action pbn-secondary" ng-click="saveFilled()">Download filled</button>
-                                    </div>
-                                    <div class="pbn-inline pbn-return">
-                                        <button type="button" ng-click="recolor()">Edit colors</button>
-                                        <button type="button" ng-click="newImage()">Start over</button>
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-
-                    </div>
-                </main>
-
-                <!-- Mobile FAB -->
-                <button aria-controls="sidebar-drawer" onclick="toggleDrawer()"
-                    class="lg:hidden fixed bottom-6 right-6 px-4 h-12 bg-slate-900 dark:bg-brand-600 text-white rounded-full shadow-xl shadow-slate-900/30 flex items-center justify-center z-50 hover:scale-105 active:scale-95 transition-all">Settings</button>
-            </div>
-
+<body>
+<header><a href="/" class="logo">GenPrintable</a><button id="theme" aria-label="Toggle dark theme">Light / dark</button></header>
+<main>
+    <div class="intro">
+        <div><p class="overline">Art studio &nbsp; / &nbsp; Printable PNG</p>
+        <h1>Color by Number Generator</h1>
+        <p>Turn your own picture into a numbered coloring sheet. Try the sunset over Ridge Lake, then print the outline and keep the color key beside you.</p></div>
+        <div id="drop">
+            <button class="primary" id="choose">Choose an image</button>
+            <input type="file" id="fileBrowser" hidden accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/svg+xml">
+            <small>Or drop a picture here. JPG, PNG or WebP works best. Images stay in this browser.</small>
         </div>
     </div>
-
-    <!-- UI Logic -->
-    <script>
-        function toggleDrawer() {
-            const drawer = document.getElementById('sidebar-drawer');
-            const backdrop = document.getElementById('backdrop');
-            if (drawer.classList.contains('translate-y-full')) {
-                drawer.classList.remove('translate-y-full'); // Open
-                backdrop.classList.remove('hidden');
-            } else {
-                drawer.classList.add('translate-y-full'); // Close
-                backdrop.classList.add('hidden');
-            }
-        }
-        // Theme Toggle
-        const themeBtn = document.getElementById('theme-toggle');
-        const html = document.documentElement;
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            html.classList.add('dark');
-        } else {
-            html.classList.remove('dark');
-        }
-        themeBtn.addEventListener('click', () => {
-            if (html.classList.contains('dark')) {
-                html.classList.remove('dark');
-                localStorage.theme = 'light';
-            } else {
-                html.classList.add('dark');
-                localStorage.theme = 'dark';
-            }
-        });
-    </script>
-
-    <!-- PBNify Scripts -->
-    <script src="/script/angular.min.js"></script>
-    <script src="/script/lodash.js"></script>
-    <script src="/script/app.js"></script>
-    <script src="/script/controllers/main.js"></script>
-    <script src="/script/directives/stage.js"></script>
-    <script src="/script/directives/loadfile.js"></script>
+    <div class="studio">
+        <section id="picture">
+            <div class="bar" role="group" aria-label="Preview">
+                <button data-view="img">Pick colors</button><button data-view="outline">Outline</button><button data-view="filled">Filled</button>
+            </div>
+            <div class="paper">
+                <canvas id="img-canvas" hidden aria-label="Original. Select a point to add its color."></canvas>
+                <canvas id="outline-canvas" hidden aria-label="Printable numbered outline"></canvas>
+                <canvas id="filled-canvas" hidden aria-label="Filled shapes without numbers"></canvas>
+                <img id="initial" alt="Ridge Lake with mountains, two pines and the setting sun" src="/images/color-by-number/ridge-lake.svg" width="800" height="530">
+            </div>
+            <p id="feedback" role="status">Preparing the studio. Enable JavaScript to edit or save a picture.</p>
+            <div class="bar">
+                <button class="primary" data-save="outline" disabled>Download outline</button>
+                <button data-save="key" disabled>Download color key</button>
+                <button data-save="filled" disabled>Download filled</button>
+            </div>
+        </section>
+        <aside>
+            <section>
+                <h2>Try Ridge Lake</h2>
+                <div class="bar"><button data-preset="4">Try 4 colors</button><button data-preset="7">Try 7 colors</button></div>
+                <p>Four colors join the distant ridges. Seven separate the hills and the lake.</p>
+            </section>
+            <section>
+                <h2>Mix your palette</h2>
+                <div id="swatches"></div>
+                <div class="bar">
+                    <input type="color" id="paint" value="#40998d" aria-label="Custom color">
+                    <button id="add">Add</button><button id="clear">Clear</button>
+                </div>
+                <p>Tap a swatch to remove it. Choose Pick colors to sample your image.</p>
+                <label for="widthSlider">Output width <output id="pixels">800 px</output></label>
+                <input type="range" id="widthSlider" min="400" max="2000" step="10" value="800">
+                <label for="darknessSlider">Line darkness <output id="ink">72%</output></label>
+                <input type="range" id="darknessSlider" min="1" max="100" value="72">
+                <div class="bar"><button class="primary" id="generate">Generate outline</button><button id="reset">Start over</button></div>
+            </section>
+        </aside>
+    </div>
+    <canvas id="key-canvas" hidden></canvas>
+    <section class="notes">
+        <h2>How to get a sheet you can paint</h2><p>Prefer a ready-made sheet? <a href="/images/paint-by-numbers-a3.pdf">Download Ridge Lake as a two-page A3 PDF</a>. Page 1 is the seven-color outline. Keep page 2 for the key or fit it to a smaller sheet.</p>
+        <p><strong>Start with one clear subject.</strong> Try a landscape with distinct layers or a toy against a plain wall. Crop busy backgrounds first. Use your own artwork and leave out private photos.</p>
+        <p><strong>Check the numbered areas.</strong> The generator combines small patches until a number fits. If a detail disappears, try stronger contrast between colors or crop closer to it. The preview and printed key use the same numbers. Colors without a printable region are left off the key.</p>
+        <p><strong>Save and print.</strong> Set the width to 1600 px or more for a full sheet, generate again and download the outline and key separately. Print the outline using Fit to page. Save the filled picture as your reference.</p>
+        <p>Prefer scissors and glue? <a href="/tools/cut-and-paste-crafts.html">Print a paper owl</a>.</p>
+    </section>
+</main>
+<footer><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></footer>
 </body>
-
 </html>

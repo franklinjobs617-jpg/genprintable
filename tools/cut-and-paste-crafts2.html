@@ -8,24 +8,9 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
     <meta name="google-adsense-account" content="ca-pub-3383070348689557">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L157KWFB78"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
+    <script src="/script/vendor/jspdf-2.5.1.umd.min.js"></script>
+    
 
-        gtag('config', 'G-L157KWFB78');
-    </script>
-    <script type="text/javascript">
-        (function (c, l, a, r, i, t, y) {
-            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "ui3yobacy1");
-    </script>
     <style>
         .cursor-picker {
             cursor: crosshair;
@@ -82,15 +67,34 @@
             display: none !important;
         }
     </style>
+<style>
+        #canvasWrapper{flex-shrink:0;touch-action:none}
+        main{min-width:0;min-height:0}
+        @media(max-width:820px){
+          body{height:100dvh}
+          body>div.flex-1{flex-direction:column}
+          header{padding:10px!important}
+          header h1{font-size:18px!important;line-height:1.35!important}
+          header nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+          header button{margin:0!important;padding:8px!important;font-size:14px}
+          aside{width:100%!important;max-height:26vh;display:grid!important;grid-template-columns:1fr 1fr;gap:6px;padding:8px!important}
+          aside>div{padding:4px!important;margin:0!important}
+          aside h2,aside h3{display:none}
+          #configPanel{grid-column:1/-1}
+          #configPanel:not(.hidden){display:flex;align-items:center;gap:16px}
+          #configPanel div{margin:0;display:flex;align-items:center}
+          #configPanel label{white-space:nowrap}
+        }
+    </style>
 </head>
 
 <body class="flex flex-col h-screen bg-gray-100">
 
-    <header class="bg-blue-600 text-white p-4 shadow-md flex justify-between items-center z-10">
+    <header class="bg-blue-600 text-white p-4 shadow-md flex flex-wrap gap-2 justify-between items-center z-10">
         <h1 class="text-2xl font-bold">GenPrintable.com - 🤖 智能剪切</h1>
         <nav class="space-x-4">
             <button id="uploadBtn" class="bg-blue-700 hover:bg-blue-800 font-bold py-2 px-4 rounded transition">⬆️
-                上传图片</button>
+                选择图片</button>
             <button id="pickerTool"
                 class="bg-indigo-600 hover:bg-indigo-700 font-bold py-2 px-4 rounded transition shadow-lg ring-2 ring-white">🖱️
                 拾取模式</button>
@@ -100,6 +104,7 @@
                 class="bg-purple-600 hover:bg-purple-700 font-bold py-2 px-4 rounded transition">📥 生成 PDF</button>
         </nav>
     </header>
+    <p class="text-sm bg-white p-3">选择自己的画作，点按轮廓内的区域提取部件。每张 A4 最多打印两个部件，图片在本机处理。请勿使用含有儿童个人信息的照片。 <a class="underline" href="/">首页</a> · <a class="underline" href="/tools/cut-and-paste-crafts.html">下载纸艺练习</a> · <a class="underline" href="/privacy.html">隐私政策</a> · <a class="underline" href="/contact.html">反馈</a></p>
 
     <div class="flex-1 flex overflow-hidden relative">
         <aside class="w-72 bg-white p-4 shadow-lg overflow-y-auto z-10 flex flex-col">
@@ -170,6 +175,12 @@
         let cv = null;
         let originalImage = null;
         let workW = 800, workH = 600;
+        function fitArtboard() {
+            const area = els.canvasWrapper.parentElement;
+            const k = Math.max(.05,Math.min(1,(area.clientWidth-36)/workW,(area.clientHeight-36)/workH));
+            els.canvasWrapper.style.transform = 'scale(' + k + ')';
+        }
+        new ResizeObserver(fitArtboard).observe(els.canvasWrapper.parentElement);
         let parts = [];
         let allContours = [];
         let activeTool = 'picker';
@@ -197,15 +208,22 @@
             script.id = 'opencv-script';
             script.src = 'https://pub-476193f3c5084ebaabd517e2c8788715.r2.dev/opencv.js';
             script.async = true;
+            let ticks = 0;
             script.onload = () => {
                 const checkCv = setInterval(() => {
+                    if (++ticks > 180) {
+                        clearInterval(checkCv);
+                        script.onerror();
+                        return;
+                    }
                     if (window.cv && window.cv.Mat) {
                         clearInterval(checkCv);
                         cv = window.cv;
-                        els.statusMessage.innerHTML = '✅ <b>引擎就绪</b><br>请上传图片';
+                        els.statusMessage.innerHTML = '✅ <b>引擎就绪</b><br>请选择图片';
                     }
                 }, 100);
             };
+            script.onerror = () => { els.statusMessage.textContent = '加载失败，请刷新重试或下载纸艺练习。'; };
             document.body.appendChild(script);
         }
 
@@ -252,6 +270,7 @@
 
                     // 清理
                     parts = [];
+                    allContours.forEach(c => c.mat.delete());
                     allContours = [];
                     document.querySelectorAll('.svg-part-wrapper').forEach(e => e.remove());
                     els.svgLayer.innerHTML = '';
@@ -310,8 +329,9 @@
                             p.setAttribute('class', 'preview-contour');
                             els.svgLayer.appendChild(p);
                         }
+                        if (!pathData) cnt.delete();
                         approx.delete();
-                    }
+                    } else cnt.delete();
                 }
                 els.statusMessage.innerHTML = `✅ 识别到 ${allContours.length} 个部件`;
 
@@ -329,7 +349,7 @@
         }
 
         // --- Interaction ---
-        els.mainCanvas.addEventListener('mousedown', (e) => {
+        els.mainCanvas.addEventListener('pointerdown', (e) => {
             if (activeTool !== 'picker') return;
             const pos = getPos(e);
 
@@ -374,7 +394,7 @@
             // 3. Object
             const part = {
                 id: 'p' + Date.now(),
-                x: c.bbox.x, y: c.bbox.y,
+                x: c.bbox.x, y: c.bbox.y, originX: c.bbox.x, originY: c.bbox.y,
                 w: c.bbox.width, h: c.bbox.height,
                 path: c.pathData,
                 img: crop.toDataURL(),
@@ -402,7 +422,7 @@
                 </svg>
             `;
 
-            div.addEventListener('mousedown', (e) => startDrag(e, div, part));
+            div.addEventListener('pointerdown', (e) => startDrag(e, div, part));
             els.canvasWrapper.appendChild(div);
             selectPart(div);
         }
@@ -413,20 +433,23 @@
             selectPart(el);
 
             const startX = e.clientX, startY = e.clientY;
+            const ratio = workW / els.mainCanvas.getBoundingClientRect().width;
             const origX = part.x, origY = part.y;
 
             function move(ev) {
-                part.x = origX + (ev.clientX - startX);
-                part.y = origY + (ev.clientY - startY);
+                part.x = origX + (ev.clientX - startX)*ratio;
+                part.y = origY + (ev.clientY - startY)*ratio;
                 el.style.left = part.x + 'px';
                 el.style.top = part.y + 'px';
             }
             function up() {
-                window.removeEventListener('mousemove', move);
-                window.removeEventListener('mouseup', up);
+                window.removeEventListener('pointermove', move);
+                window.removeEventListener('pointerup', up);
+                window.removeEventListener('pointercancel', up);
             }
-            window.addEventListener('mousemove', move);
-            window.addEventListener('mouseup', up);
+            window.addEventListener('pointermove', move);
+            window.addEventListener('pointerup', up);
+            window.addEventListener('pointercancel', up);
         }
 
         // --- Helpers ---
@@ -434,10 +457,11 @@
             els.mainCanvas.width = w; els.mainCanvas.height = h;
             els.svgLayer.setAttribute('width', w); els.svgLayer.setAttribute('height', h);
             els.canvasWrapper.style.width = w + 'px'; els.canvasWrapper.style.height = h + 'px';
+            fitArtboard();
         }
         function getPos(e) {
             const r = els.mainCanvas.getBoundingClientRect();
-            return { x: e.clientX - r.left, y: e.clientY - r.top };
+            return { x: (e.clientX - r.left)*workW/r.width, y: (e.clientY - r.top)*workH/r.height };
         }
         function flashHighlight(d) {
             const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -471,7 +495,7 @@
         // --- Other Buttons ---
         els.clearAllBtn.addEventListener('click', () => {
             if (confirm("重置?")) {
-                parts = []; allContours = [];
+                parts = []; allContours.forEach(c => c.mat.delete()); allContours = []; selectPart(null);
                 originalImage = null;
                 ctx.clearRect(0, 0, workW, workH);
                 els.svgLayer.innerHTML = '';
@@ -503,14 +527,27 @@
         els.exportPdfBtn.addEventListener('click', () => {
             if (parts.length === 0) return alert("没有部件");
 
-            // 简单的 PDF 导出逻辑
-            const doc = new jspdf.jsPDF();
+            if (!window.jspdf) return alert('导出组件尚未就绪，请刷新重试。');
+            const doc = new window.jspdf.jsPDF();
             parts.forEach((p, i) => {
-                // 这里为了演示简单，直接添加图片
-                // 实际应该按排版逻辑处理
-                if (i > 0 && i % 2 === 0) doc.addPage();
-                doc.addImage(p.img, 'PNG', 20, 20 + (i % 2) * 120, p.w / 4, p.h / 4);
-                doc.text("Cut here", 20, 15 + (i % 2) * 120);
+                if (i && i % 2 === 0) doc.addPage();
+                const k = Math.min(170 / p.w, 109 / p.h, .44);
+                const y = 23 + (i % 2) * 136;
+                doc.setFontSize(10);
+                doc.text('GenPrintable   /   Cut out part ' + (i+1), 20, y-6);
+                let image = p.img;
+                if (p.color) {
+                    const piece = document.createElement('canvas');
+                    piece.width = p.w; piece.height = p.h;
+                    const brush = piece.getContext('2d');
+                    const shape = new Path2D(p.path);
+                    brush.translate(-p.originX,-p.originY);
+                    brush.fillStyle = p.color;
+                    brush.fill(shape);
+                    brush.stroke(shape);
+                    image = piece.toDataURL();
+                }
+                doc.addImage(image, 'PNG', (210-p.w*k)/2, y, p.w*k, p.h*k);
             });
             doc.save('craft.pdf');
         });

@@ -1,0 +1,37 @@
+{
+  "robots.txt": "0aa3d049d56ff6019574a48a876398dbdf54ad840bf83eaa8b4eb72fe43e71a9",
+  "ads.txt": "7f5d8074b109db9a58b5d5f83b5656026cf879c29b6544b4757cf38765cdef57",
+  "sitemap.xml": "67dcf6598df7d0bfa9f0409e39865b38e84f289763aac9544c2fb7717538c9dd",
+  "indexed": {
+    "about.html": "747e2f77ab48c71306301d4feb2dc72a3f32e00a83757883aa9ff41ec843182e",
+    "christmas/advent-calendar-printable.html": "d12bd496488d063aaa567e0d0748115f8e37088d4f1326c8586aacd3de2daa43",
+    "contact.html": "fae303cf0e8b65eae5ee2ff3a976428bab33c2eff8dddd7955484c406991f333",
+    "dots/adults/for-adults-printable.html": "56b54d3175a5916ab7236739a5fb0b49944c56286c10bcb6537959f71c3273d0",
+    "dots/adults/free-printable.html": "55244c6f8a7c4cc63373914a95944d6ffc57401b0ac6b70e233727bac087e1a9",
+    "dots/adults/printable.html": "60f35cf0043473b31c18a8e7e5e9fa98b677901ac9151d9bcdcb347d7933c9a5",
+    "dots/difficulty/extreme-printable.html": "67110ccd34ca71379035b38b380f25bd9cba4a652381e97a25ff530bb73afbdd",
+    "dots/difficulty/hard-printable.html": "4b67bdb23922f2af8c5f5c4c4261ae7c06a3a363156933f381fc3fd222be78a6",
+    "dots/theme/halloween-printable.html": "895d24138158c963577126f0d6999e7f2b4e454e1422dc9fb5fecd7b1fc619ef",
+    "dots/topic/alphabet-printable.html": "b9a05f04950c659eda70fce14833ec6e5ef20e2ad9fa6dc22ce3e15f671eb81e",
+    "index.html": "56abaed54e7b1fb92d3baf56b606edbbd1bbe7130437e4018867b5ec7f668dda",
+    "maze/theme/christmas-printable.html": "85fa30b5a07e1f05b5f5e2789d15ce818340807f3f821e4b2de6938f4e0bcfe1",
+    "maze/theme/halloween-printable.html": "920ffc2942ecc8924eda97a8216380f15de0da3abcbadad706639d1d51328490",
+    "maze/theme/valentine-printable.html": "1b54d78f3556f1611a9d44b00394dbc452f54a413d4e94825a23591bde613d10",
+    "pricing.html": "7b38cb6cf095a8761540e3e820265266f27e0a3eb89ab6225ae2ce9db2e7052d",
+    "privacy.html": "22cd1fd62c4bbb470b63d31989a29ae2d53cef3a2a0938d11d0cdec481608510",
+    "terms.html": "9025d85069012876020e6786655ae67c48d6f9b24d25cade9ef7f3f164db3019",
+    "tools/color-by-number.html": "9ce5aab4516ed00d2ad9bc369b8a93a87ad60378e96fc66ac5b3c33ab9e81aee",
+    "tools/connect-the-dots.html": "c1f7b7adfb77053c266612d5065baf4d0f71924a6e2ac4ed0fdf10a490653a9d",
+    "tools/cut-and-paste-crafts.html": "02af983cdfec51111f61bee9fc03a5820efecc17dfb0cfe116bde68377f538ef",
+    "tools/maze-generator.html": "9459e140d7bb422f430f5cd98b0bd20d83aa68969cb422c03292c0ef04191fe4",
+    "tools/tracing-generator.html": "b0f863353dbc89e03fe973c1456bb50f53ee99b584faff4abaed4865a8d24f54",
+    "tools/word-search-generator.html": "f2fa3adbcc1df0c93af2b062bd77e893ce01d49df8c34c7dddaffd6fdf4cb9fa",
+    "tracing/preschool/name-tracing.html": "3f34c8554c031106f2082d31acf4e2c8cbcd1e5143f8d24efa17c0e2056d59c3",
+    "word-search/theme/christmas-printable.html": "90574f294c0f299c9000853d06074e546e15195eb18ee609b93c7b8c52bf9ab4"
+  },
+  "recovered": {
+    "/tools/word-search.html": "/tools/word-search-generator.html",
+    "/tools/genprintable-connect-dots.html": "/tools/connect-the-dots.html",
+    "/dots/adults/difficulty/extreme-printable.html": "/dots/difficulty/extreme-printable.html"
+  }
+}

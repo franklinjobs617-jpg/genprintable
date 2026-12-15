@@ -12,23 +12,78 @@
     },
     {
       "source": "/downloads/hard-connect-dots-500-1000-abstract-preview.pdf",
-      "destination": "/printable-pdf/worksheets/aster.pdf",
+      "destination": "/printable-pdf/worksheets/stained-glass-courtyard-a4.pdf",
       "permanent": true
     },
     {
-      "source": "/downloads/hardest-dot-to-dot-completion-time-statistics-chart.pdf",
+      "source": "/tools/word-search.html",
+      "destination": "/tools/word-search-generator.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/genprintable-connect-dots.html",
+      "destination": "/tools/connect-the-dots.html",
+      "permanent": true
+    },
+    {
+      "source": "/dots/adults/difficulty/extreme-printable.html",
       "destination": "/dots/difficulty/extreme-printable.html",
       "permanent": true
     },
     {
-      "source": "/downloads/printable-vintage-car-dot-to-dot-750-hard.pdf",
-      "destination": "/dots/difficulty/hard-printable.html",
+      "source": "/images/AI_Tracing_Worksheet.pdf",
+      "destination": "/printable-pdf/worksheets/trace-words.pdf",
       "permanent": true
     },
     {
-      "source": "/downloads/detailed-animal-connect-the-dots-600-adults.pdf",
-      "destination": "/dots/difficulty/hard-printable.html",
+      "source": "/images/Maze_Worksheet.pdf",
+      "destination": "/printable-pdf/maze_challenge.pdf",
       "permanent": true
+    },
+    {
+      "source": "/images/Tracing_Worksheet.pdf",
+      "destination": "/printable-pdf/worksheets/trace-names.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/images/ZenTrace_Worksheet.pdf",
+      "destination": "/printable-pdf/worksheets/avery-dotted-name-a4.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/images/ZenTrace_Worksheet:variant(%20.{3,7}).pdf",
+      "destination": "/printable-pdf/worksheets/avery-dotted-name-letter.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/images/connect-dots.pdf",
+      "destination": "/printable-pdf/worksheets/lamp-dot-study-a4.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/images/connect-dots:variant(%20.{3,7}).pdf",
+      "destination": "/printable-pdf/worksheets/coffee-dot-study-a4.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/images/maze_challenge.pdf",
+      "destination": "/printable-pdf/maze_challenge.pdf",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
     }
   ]
 }

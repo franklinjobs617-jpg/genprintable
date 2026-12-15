@@ -1,0 +1,732 @@
+{
+  "downloads/detailed-animal-connect-the-dots-600-adults.pdf": {
+    "sha256": "234b6192016788ad0c45066a2aad80c89258949c8982b7ef4188888ec37a673d",
+    "source": "scripts/build_poster_studies.py",
+    "pages": 2,
+    "points": 600
+  },
+  "downloads/hardest-dot-to-dot-completion-time-statistics-chart.pdf": {
+    "sha256": "72ff7192d518c1d7e61ae4e1fb81dc65e4c9e199f2b97be9a54a27448a1e226f",
+    "source": "scripts/build_poster_studies.py",
+    "pages": 1
+  },
+  "downloads/printable-vintage-car-dot-to-dot-750-hard.pdf": {
+    "sha256": "89ca545fa9307017f737d9fa082b80eb2dff8bc728f130f6ee52a54feb7f5a9b",
+    "source": "scripts/build_poster_studies.py",
+    "pages": 2,
+    "points": 750
+  },
+  "favicon.ico": {
+    "sha256": "cb8696cc88620dc551e9761287800e0733adf84d4b0a0e7ae607b478eda91371",
+    "source": "Site identity or seasonal artwork, see ORIGINS.md"
+  },
+  "images/ai-dot-to-dot-generator-workflow-example.jpg": {
+    "sha256": "7ec861a38e9adf4e95fa7937a37daeadf4cfcaf0d1e7980be9d1f3b6e3943443",
+    "source": "Fish outline and exported fish PDF from tools/connect-the-dots.html"
+  },
+  "images/circle-maze-easy-3.pdf": {
+    "sha256": "4682d8d2935a6b16c0aa31929c969d6cc0e63e2c3f18b70cc59473be44d19b36",
+    "source": "scripts/build_studio.py",
+    "pages": 2
+  },
+  "images/color-by-number/ridge-lake.svg": {
+    "sha256": "4dc9d116f55e80b38dbbc5996142ae9e0d7e8e19ea48b0389281b57ebc83d426",
+    "source": "images/color-by-number/ridge-lake.svg + script/color-studio.js, seven-color setting"
+  },
+  "images/connect-dots.png": {
+    "sha256": "6c3062400d738d45b7be09503e8dfa068096a71b3be9460d516457d1ca0a9d38",
+    "source": "scripts/build_studio.py"
+  },
+  "images/detailed-animal-connect-the-dots-600-adults.jpg": {
+    "sha256": "fd0cc533980323502ea7fb54dd9b63f43b913e895c4e09c3ce9891e96837ecc3",
+    "source": "scripts/build_poster_studies.py"
+  },
+  "images/dot-studies/cup-puzzle.png": {
+    "sha256": "c6829892e3884c7c46fb090df6803c8809242651ac5d8d4a2bc8794f331dc770",
+    "source": "scripts/build_studio.py"
+  },
+  "images/dot-studies/cup-scene.png": {
+    "sha256": "7651245d050e7fa59dc94fcab32af5aa9e84131a0d783689a2fc95d5ce352e48",
+    "source": "scripts/build_studio.py"
+  },
+  "images/dot-studies/fir.png": {
+    "sha256": "d342631ecd43f01422eed836e35fc0bba8fd30cf814232d3586b6ba0c7d8abe9",
+    "source": "scripts/build_studio.py"
+  },
+  "images/dot-studies/lamp-order.png": {
+    "sha256": "f03bc8e54000a044e4135fe1e29acc6484c016dd9458edaaa793b1a9a65c1b43",
+    "source": "scripts/build_studio.py"
+  },
+  "images/dot-studies/lamp-puzzle.png": {
+    "sha256": "628188a6154fdeae65254bd372d1f8e0ee3891e52eaa28e59a2d82eca6f917ee",
+    "source": "scripts/build_studio.py"
+  },
+  "images/dot-studies/pumpkin.png": {
+    "sha256": "df1a7af93d28542ab760990ab68f4d3178a3f43373aebc26e8e40657924a7240",
+    "source": "scripts/build_studio.py"
+  },
+  "images/dot-studies/tulip.png": {
+    "sha256": "a9bccbeb8ec016b9c83bdac2dadc245d5d1663838c3f92ba14fe78005da1c6ba",
+    "source": "scripts/build_studio.py"
+  },
+  "images/dot-studies/whale.png": {
+    "sha256": "40a5f53280de6ae9855c219a04a9deaaa8ccd3941c1f1429feff4cb70b6b3104",
+    "source": "scripts/build_studio.py"
+  },
+  "images/eiffel-tower-connect-the-dots-adults-1800-dots.png": {
+    "sha256": "f0e2f3906b37bf758088a41a15cf62ba9456fd9eed3d487e5b0595646bb5a35e",
+    "source": "scripts/build_poster_studies.py"
+  },
+  "images/fish-outline.png": {
+    "sha256": "97b4507a4f5b275321336eac1bb062a39b738d17ed21bd1a1b4c6150000af38c",
+    "source": "scripts/build_studio.py"
+  },
+  "images/hard-connect-dots-500-1000-abstract-preview.jpg": {
+    "sha256": "d6673fc79718cf73410dc0b52035d03b26a30fe1b6248050a315bc0c78fb5934",
+    "source": "Page 1 of stained-glass-courtyard-a4.pdf"
+  },
+  "images/hardest-dot-to-dot-completion-time-statistics-chart.jpg": {
+    "sha256": "37d6dda3b151da090605c7b8efdb9f1d4ac68087b43b58cabdb035d9b449d77e",
+    "source": "scripts/build_poster_studies.py"
+  },
+  "images/iconic-portrait-connect-the-dots-advanced-1500-dots.pdf": {
+    "sha256": "f3168d2ccf4d93b1c832b2d74ed1879ae558ae0d6113ff15f0da823f7ac3e6c8",
+    "source": "scripts/build_poster_studies.py",
+    "pages": 2,
+    "points": 1500
+  },
+  "images/iconic-portrait-connect-the-dots-advanced-1500-dots.png": {
+    "sha256": "0f9e76b29463a91cd1a1b49c659590ec77e88eeaed6aea5c6a04e72e899638d2",
+    "source": "scripts/build_poster_studies.py"
+  },
+  "images/kite-outline.svg": {
+    "sha256": "ffeca6747bb3eadfd0a6904718109e68a0e7e2ba510514f74d0e3ca99e08fad3",
+    "source": "Kite study, editable vertices in images/kite-outline.svg and tools/connect-the-dots.html"
+  },
+  "images/kite-worksheet-preview.webp": {
+    "sha256": "4d21bb0b62f2504bd9932cf4783c56eeaf34bfb585a98cd0dcc913872cc62e42",
+    "source": "Kite study, editable vertices in images/kite-outline.svg and tools/connect-the-dots.html"
+  },
+  "images/maze_challenge.png": {
+    "sha256": "a3dacb7e1fc4d628cd7bab86c3f2d2df9111b7adc23c821b0bc7f5abf3649187",
+    "source": "scripts/build_studio.py"
+  },
+  "images/orbit-preview.png": {
+    "sha256": "3cb7aba8a1ec32879f77be8a695fac4370b1cf36e71292211d9d1f34ca4761bc",
+    "source": "scripts/build_studio.py"
+  },
+  "images/owl-guide.svg": {
+    "sha256": "701a1e4c9ab9517da97df72ca1aa348e758dbf8e2f1d93f8ec8f501800f6c16a",
+    "source": "Inline vector paths based on owl_craft in scripts/build_printables.py"
+  },
+  "images/paint-by-numbers-a3.pdf": {
+    "sha256": "dd45140eb0fbd19577200f707bc52dc63935e3240fd618538d9fe6ea4b0de017",
+    "source": "images/color-by-number/ridge-lake.svg + script/color-studio.js, seven-color setting",
+    "pages": 2
+  },
+  "images/printable-vintage-car-dot-to-dot-750-hard.jpg": {
+    "sha256": "8b093a6dbcf2fd91ad7e0b68fbafa14a39e31ebf8a16d41431d89f5de5eaeb1f",
+    "source": "scripts/build_poster_studies.py"
+  },
+  "images/santa-sleigh.webp": {
+    "sha256": "8eff9f61cf496a75846472919cd2c6d64eb6bf0fe7e6ccf4ac0cdf2dd0034b6a",
+    "source": "Site identity or seasonal artwork, see ORIGINS.md"
+  },
+  "logo.png": {
+    "sha256": "c676863464178f90541824d665827c4535b5c44fd6ca78c6a588b9a7f382bebe",
+    "source": "Site identity or seasonal artwork, see ORIGINS.md"
+  },
+  "printable-pdf/eiffel-tower-connect-the-dots-adults-1800-dots.pdf": {
+    "sha256": "9008bc670727c791bdd8e3d9d651adb603051dbcf5580137c212a1b489183b57",
+    "source": "scripts/build_poster_studies.py",
+    "pages": 2,
+    "points": 1800
+  },
+  "printable-pdf/maze_challenge.pdf": {
+    "sha256": "52830968dd8fccc8d481d14eb0e3c1baa3cec34010dc7e3c9eae76c84aa276f2",
+    "source": "scripts/build_studio.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/adult-dot-to-dot-art-pack-a4.pdf": {
+    "sha256": "9e137462be18f38e7d5cd7b88ce7c7de664a97d17497d16f239ea261690332d0",
+    "source": "scripts/build_printable_collections.py",
+    "pages": 6
+  },
+  "printable-pdf/worksheets/adult-dot-to-dot-art-pack-letter.pdf": {
+    "sha256": "4eedc556774111d3643dcad9dfb70e8417f1e7e1d5630a40fb5b1e862e8094ce",
+    "source": "scripts/build_printable_collections.py",
+    "pages": 6
+  },
+  "printable-pdf/worksheets/adult-dot-to-dot-pack-a4.pdf": {
+    "sha256": "298c6d5e84325f224bd9e12cc07eb74031901240d8d870af8462293f762c5ccd",
+    "source": "scripts/build_adult_dot_packs.py",
+    "pages": 6
+  },
+  "printable-pdf/worksheets/adult-dot-to-dot-pack-letter.pdf": {
+    "sha256": "3a50d7d697be05e0a14623e528eba765e035fe470ac829e2e0d87f18e2b50fe6",
+    "source": "scripts/build_adult_dot_packs.py",
+    "pages": 6
+  },
+  "printable-pdf/worksheets/adult-dot-to-dot-worksheets-a4.pdf": {
+    "sha256": "2ac4adfb0ca45b4ff182c009b39ce9275350903c34f086b131acc9af307f7436",
+    "source": "scripts/build_pilot_printable_previews.py",
+    "pages": 3
+  },
+  "printable-pdf/worksheets/adult-dot-to-dot-worksheets-letter.pdf": {
+    "sha256": "6e9fc9e86d791684adce5e3fbf09094c12ef29af96549bf799cecc6a8493560c",
+    "source": "scripts/build_pilot_printable_previews.py",
+    "pages": 3
+  },
+  "printable-pdf/worksheets/advent-countdown-a4.pdf": {
+    "sha256": "5cf6b44ce66d4f4a34c425ad5c41835d213c075bd2a6f0f65d54818a5b71ac47",
+    "source": "scripts/build_christmas.py",
+    "pages": 5
+  },
+  "printable-pdf/worksheets/advent-countdown-a4.webp": {
+    "sha256": "986f7f957ec8bab368533fa468a8339b6f178a3bde4cea1527310b15dff82acd",
+    "source": "scripts/build_christmas.py"
+  },
+  "printable-pdf/worksheets/advent-countdown-letter.pdf": {
+    "sha256": "80cec8a2ffca1a5ae7b8b3de03bf6f1366a348e96a2085b8b5fd558edcb0c0ba",
+    "source": "scripts/build_christmas.py",
+    "pages": 5
+  },
+  "printable-pdf/worksheets/alphabet-dot-to-dot-pack-a4.pdf": {
+    "sha256": "58cdd40c2237b5ad2964cbd2f3ebfebebb3bc1ae05df3dec8dff72e53c84d4e4",
+    "source": "scripts/build_printable_collections.py",
+    "pages": 6
+  },
+  "printable-pdf/worksheets/alphabet-dot-to-dot-pack-letter.pdf": {
+    "sha256": "f0f3e5bd6bd6c7dc0962ebb9432b68fedf1a379465aa68c6b4e686329462cfe6",
+    "source": "scripts/build_printable_collections.py",
+    "pages": 6
+  },
+  "printable-pdf/worksheets/alphabet-sailboat-answer.webp": {
+    "sha256": "7a6400e8b62f24bf70c80f5d6fef75133153b74860d3754831875a68affae640",
+    "source": "scripts/build_printable_collections.py"
+  },
+  "printable-pdf/worksheets/alphabet-sailboat-detail.webp": {
+    "sha256": "c0c5ea99c29305e2d753a6092d24140e8debeae9b0f93f32f0ef8b7b00381455",
+    "source": "scripts/build_printable_collections.py"
+  },
+  "printable-pdf/worksheets/alphabet-sailboat.pdf": {
+    "sha256": "98264c2c70d180d07ebd940f6d97e3a58c27155132fd8e74d57729b6d3c65b6a",
+    "source": "scripts/build_printable_collections.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/alphabet-sailboat.webp": {
+    "sha256": "96c91be1f5585c2595c7fb5be0fdeed18dd4f9111156f1e1ea668524d8b64759",
+    "source": "scripts/build_printable_collections.py"
+  },
+  "printable-pdf/worksheets/alphabet-star.pdf": {
+    "sha256": "5b1df7d23eca2e55b70fbf7196f82b2e33a95c4c29cef7a03d0982c7da367c76",
+    "source": "scripts/build_printables.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/alphabet-star.webp": {
+    "sha256": "baa20f137a3440285d2d6ae7208462480d02a149f81ff9ad16cb2010967a952e",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/alphabet-tree.pdf": {
+    "sha256": "c698134364fe2c88f787a5f933b281f62859af9ff651f5638c42895335b46ce4",
+    "source": "scripts/build_printables.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/alphabet-tree.webp": {
+    "sha256": "fdc1e8fd86792247a521bc0b7d98ef5851e618c64cf8af5923442deb1ac80556",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/aster.pdf": {
+    "sha256": "c0e9dd02254cc4190246d7f45a691dfb43b6646e63ba7efabb05f1d6f8fac122",
+    "source": "scripts/build_printables.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/aster.webp": {
+    "sha256": "3f7f0aeec5562fc94b4c8aa93d750f2136f797e9efd474a7f1be93f313d8da08",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/avery-dotted-name-a4.pdf": {
+    "sha256": "b9ddaaa3edbab1e630a07264fade596d72ba99296951c496129afc7c043b73b4",
+    "source": "script/name-tracing-studio.js, Avery, 92, dots, 3 copies and one empty row",
+    "pages": 1
+  },
+  "printable-pdf/worksheets/avery-dotted-name-letter.pdf": {
+    "sha256": "d94dd4522a988943148c94bfb3a39c5612e6768eba109f30b171259b71657c3f",
+    "source": "script/name-tracing-studio.js, Avery, 92, dots, 3 copies and one empty row",
+    "pages": 1
+  },
+  "printable-pdf/worksheets/avery-dotted-name.webp": {
+    "sha256": "90d45e1289b6a8a708d7f54f6831861cf3f4fdbbb7f2f58d7c76fdca8adf1f6a",
+    "source": "script/name-tracing-studio.js, Avery, 92, dots, 3 copies and one empty row"
+  },
+  "printable-pdf/worksheets/bat.pdf": {
+    "sha256": "275646140669fdca28087b2a807700c8944f9fc11b3bc49e6bb45e5638049b51",
+    "source": "scripts/build_printables.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/bat.webp": {
+    "sha256": "cb4f8014008c4821e5cf01be5e4b00898577cdc0c1088a07fa98d255558ed5ac",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/bridge.pdf": {
+    "sha256": "09440c2a42609390215762e6f7d2878c2d1bc92ee78899cd08e456bd08cd6a71",
+    "source": "scripts/build_printables.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/bridge.webp": {
+    "sha256": "cb017d423fe1c0f3561fc80fd5263f1d6ebcfe992b0982c6a76b68ef3ceafe8a",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/christmas-easy.pdf": {
+    "sha256": "15b9f6e988e2bc9088f77eb93cbb64773819ae6a2c81ad1c722f94d6dd6b4415",
+    "source": "scripts/build_printables.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/christmas-easy.webp": {
+    "sha256": "0cc1908088f4196ebb507c64de22502bbf5f65be40cee8d748f70c4a38fe7e4d",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/christmas-hard.pdf": {
+    "sha256": "16b83f671842b32864f138b3996aa2a747631ecc351d63bed82ba6a0de9e9d7f",
+    "source": "scripts/build_printables.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/christmas-hard.webp": {
+    "sha256": "7ed3c4d174371e6844e8ef50b3f2509324d6cf9d52c45cb8a6c398574c6df593",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/christmas-mazes-a4.pdf": {
+    "sha256": "face0f4d36a0216dfbaa67c184a16b822ccc6f3437cb4b54817d0a15128e1a94",
+    "source": "scripts/build_christmas.py",
+    "pages": 6
+  },
+  "printable-pdf/worksheets/christmas-mazes-a4.webp": {
+    "sha256": "4b890354e98f0dedca17d271b09a767822c96b397b810820f250ea5624ce670c",
+    "source": "scripts/build_christmas.py"
+  },
+  "printable-pdf/worksheets/christmas-mazes-letter.pdf": {
+    "sha256": "3181885869798cf394b73b3345635b393869ee6c6b023f0a750d3d4e933daa01",
+    "source": "scripts/build_christmas.py",
+    "pages": 6
+  },
+  "printable-pdf/worksheets/christmas-medium.pdf": {
+    "sha256": "cffca7a6db778c1fc65f2953a6d93059d99dd5553522858014c583dd9cdf3f86",
+    "source": "scripts/build_printables.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/christmas-medium.webp": {
+    "sha256": "ac5d6672bfb5ced47741e9503a7eb450c339662403885672e99232165bc38693",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/christmas-word-search-large-print.pdf": {
+    "sha256": "0e1910cf36713666841c99f071040c8d1185e0dd3d66f43973b7f256a84ab973",
+    "source": "scripts/build_christmas.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/christmas-word-search-large-print.webp": {
+    "sha256": "8ed303160b7d8550d7c5fd3fa6624943e786f04373c83543e0618995084d759a",
+    "source": "scripts/build_christmas.py"
+  },
+  "printable-pdf/worksheets/coffee-dot-study-a4.pdf": {
+    "sha256": "f29bdd6b4f1c3e2e75cdf8ae07238cd7c464f635fe4e22ef7d821159cfcd9ec5",
+    "source": "scripts/build_studio.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/compass.pdf": {
+    "sha256": "f9d734f905454bc9c7aa6f4a8d3506fe498baa0475133eb4fb8098f1d6634bbc",
+    "source": "scripts/build_printables.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/compass.webp": {
+    "sha256": "b613571f2bb81ee54753a3db5d22225a94c32a8079cbfdb314ba2bd2ff962f49",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/deco-theatre-a4.pdf": {
+    "sha256": "71f52a2ef6eb70deab2ed60c0ef3639111ffddb7b9e6a646a17707378ade148a",
+    "source": "scripts/build_adult_dot_packs.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/deco-theatre-answer.webp": {
+    "sha256": "c4206e0961adb889d0ca87d7b0d94f2c3d17ab809d6490d8c5716d5cf5ce3b92",
+    "source": "scripts/build_adult_dot_packs.py"
+  },
+  "printable-pdf/worksheets/deco-theatre-art.webp": {
+    "sha256": "de929395a750f812fb101486a5f3e64a38b7c7352f1ab4c1d1a6ae126d6e55aa",
+    "source": "scripts/build_pilot_printable_previews.py"
+  },
+  "printable-pdf/worksheets/deco-theatre-letter.pdf": {
+    "sha256": "830cbd6b7b7b9af2722bea8873e2b92ea928ddcaedf274976fc625042c65214c",
+    "source": "scripts/build_adult_dot_packs.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/deco-theatre.webp": {
+    "sha256": "2663cf5e51086ed01e6241d1d6a9643b2d1ad0377e7e4d2b5edb69836408d6e1",
+    "source": "scripts/build_adult_dot_packs.py"
+  },
+  "printable-pdf/worksheets/first-heart-maze-preview.webp": {
+    "sha256": "d5c84bf48879416d54c9938348b4e2f410029f88543c9ea30c507a048054996d",
+    "source": "scripts/build_heart_mazes.py"
+  },
+  "printable-pdf/worksheets/ghost.pdf": {
+    "sha256": "e9e038398b07379f06ee8dd613a5303d05f10e849b061b982e2e66bba2129bce",
+    "source": "scripts/build_printables.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/ghost.webp": {
+    "sha256": "99f6bc695e098d77fc8fd71f2d7e11927591a8edf9689ceb0549d207cad6bf66",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/ginkgo-fan-a4.pdf": {
+    "sha256": "72b707e47324a541786b79cb94e0c0258781a6833c6e6e825538a26a71961014",
+    "source": "scripts/build_adult_dot_packs.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/ginkgo-fan-answer.webp": {
+    "sha256": "4caae7fc57b7e741c56529ee8733db00fcfdd3d6152480443a9719d799260429",
+    "source": "scripts/build_adult_dot_packs.py"
+  },
+  "printable-pdf/worksheets/ginkgo-fan-art.webp": {
+    "sha256": "07820dffd768ad8f918d8e4b5db1c28efb6e1c2063c2fc7d9c3a1d54f2e640f0",
+    "source": "scripts/build_pilot_printable_previews.py"
+  },
+  "printable-pdf/worksheets/ginkgo-fan-letter.pdf": {
+    "sha256": "5991ee0854858431c2a0e3269f3c3e4a58d30cab5d489222ba0cbedf4e93e2ad",
+    "source": "scripts/build_adult_dot_packs.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/ginkgo-fan.webp": {
+    "sha256": "a76b2b8663e419fc1271eef57c555c2840e8804297fb449708b743dfcc9b3b95",
+    "source": "scripts/build_adult_dot_packs.py"
+  },
+  "printable-pdf/worksheets/halloween-dot-to-dot-pack-a4.pdf": {
+    "sha256": "149e9c2781a53e3b5f64a803f8a3aed79e6699ec6bdfeb11d08f085e0fc82723",
+    "source": "scripts/build_printable_collections.py",
+    "pages": 6
+  },
+  "printable-pdf/worksheets/halloween-dot-to-dot-pack-letter.pdf": {
+    "sha256": "fd563cc9785d3418cda29abad636b1ba8d59a6af49c34d78dac7fee38c21d1c8",
+    "source": "scripts/build_printable_collections.py",
+    "pages": 6
+  },
+  "printable-pdf/worksheets/halloween-maze-owl-detail.webp": {
+    "sha256": "490e7b721e2753277d4624e45db3705bc09fa1a9dd77ebd6e76bb57e39608980",
+    "source": "scripts/build_printable_collections.py"
+  },
+  "printable-pdf/worksheets/halloween-maze-pumpkin-detail.webp": {
+    "sha256": "4afc83a6b6e274949e742cf46234cf8a823bb484dc3d07023892d2390657cc9f",
+    "source": "scripts/build_printable_collections.py"
+  },
+  "printable-pdf/worksheets/halloween-maze-starter-and-challenge-a4.pdf": {
+    "sha256": "d28d3115005c60f29696fafb572f60ad7da9b85f7ca1b06f38771b9f6c2cc8f0",
+    "source": "scripts/build_printable_collections.py",
+    "pages": 4
+  },
+  "printable-pdf/worksheets/halloween-maze-starter-and-challenge-letter.pdf": {
+    "sha256": "d3b750b29a1abb0514b52ecac7a5b8b1ab4321f7dac6becd33ff747bb018c201",
+    "source": "scripts/build_printable_collections.py",
+    "pages": 4
+  },
+  "printable-pdf/worksheets/halloween-mazes.pdf": {
+    "sha256": "a33db0a65bebca7660c74d8084de96e06afebd2e093ed1ddb59d74d8f6a1def1",
+    "source": "scripts/build_printables.py",
+    "pages": 24
+  },
+  "printable-pdf/worksheets/halloween-mazes.webp": {
+    "sha256": "16b49ee5ef11ed46af5bb37144eaae21e26a8d428adb26d29c17739358e3d55d",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/lamp-dot-study-a4.pdf": {
+    "sha256": "19718830605dc3f4aff4d1ad2f7a54cb9b3d7c9b6025b90036d190eef5bea206",
+    "source": "scripts/build_studio.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/landmark-bridge-detail-answer.webp": {
+    "sha256": "87896e05d5e7d038e240a2f2f58338afe2a8da4ac5672b8c064970b0ed364993",
+    "source": "Tower or Bridge from scripts/build_printables.py and scripts/build_pilot_printable_previews.py"
+  },
+  "printable-pdf/worksheets/landmark-bridge-detail-puzzle.webp": {
+    "sha256": "974320b74bb72762ce12a444007dedae23f4ca64929032b153806919cdf4ea50",
+    "source": "Tower or Bridge from scripts/build_printables.py and scripts/build_pilot_printable_previews.py"
+  },
+  "printable-pdf/worksheets/landmark-bridge-worksheet.webp": {
+    "sha256": "243f6002a13ed5adedcc52d2ad68d79259062442fff7eba411b158db2f08181f",
+    "source": "Tower or Bridge from scripts/build_printables.py and scripts/build_pilot_printable_previews.py"
+  },
+  "printable-pdf/worksheets/landmark-tower-detail-answer.webp": {
+    "sha256": "1cd69f4c00d571c0c313b9730894dd6c50d3f654528e61130703872bf969a050",
+    "source": "Tower or Bridge from scripts/build_printables.py and scripts/build_pilot_printable_previews.py"
+  },
+  "printable-pdf/worksheets/landmark-tower-detail-puzzle.webp": {
+    "sha256": "0cabcfa1494cb0685571f91382981e36c7a4f0fbb3a55c6316a5214ad5c4ae04",
+    "source": "Tower or Bridge from scripts/build_printables.py and scripts/build_pilot_printable_previews.py"
+  },
+  "printable-pdf/worksheets/landmark-tower-worksheet.webp": {
+    "sha256": "b5f1da4725cc06724bb2c3dffe4753e60e94ca75d5dc55e514868e4e238cf36c",
+    "source": "Tower or Bridge from scripts/build_printables.py and scripts/build_pilot_printable_previews.py"
+  },
+  "printable-pdf/worksheets/lantern-moth-a4.pdf": {
+    "sha256": "6acf0e4c97dc4ddb389fc6296e5072f2f3e183d7915e881cad05c4d7cc4a7265",
+    "source": "scripts/build_adult_dot_packs.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/lantern-moth-answer.webp": {
+    "sha256": "cc37385a2e732ce4ad822aac3dccc6661079503e9c2ab2fa9ebaf8fcff27c7c7",
+    "source": "scripts/build_adult_dot_packs.py"
+  },
+  "printable-pdf/worksheets/lantern-moth-art.webp": {
+    "sha256": "617991c5d07254715fa1cb46435f445b40874ee191468eb7263de9a50ff1c459",
+    "source": "scripts/build_pilot_printable_previews.py"
+  },
+  "printable-pdf/worksheets/lantern-moth-letter.pdf": {
+    "sha256": "8ac5f4c89b7161d0b70778a0ba92059d5151876eb7c550c0483befb4a81b8694",
+    "source": "scripts/build_adult_dot_packs.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/lantern-moth.webp": {
+    "sha256": "90a52412fe35dcff1996129b8e893374cc3a7bc096cf9894698854be50ae5657",
+    "source": "scripts/build_adult_dot_packs.py"
+  },
+  "printable-pdf/worksheets/midnight-lantern-answer.webp": {
+    "sha256": "de8d22d40322ecee69e1353bf1c8a26289ecd47b3e2aa39f158cea78ceca610e",
+    "source": "scripts/build_printable_collections.py"
+  },
+  "printable-pdf/worksheets/midnight-lantern-detail.webp": {
+    "sha256": "1c298051a06037340093c882d23904ac14b155068a7bf7111a562816cebfdf1e",
+    "source": "scripts/build_printable_collections.py"
+  },
+  "printable-pdf/worksheets/midnight-lantern.pdf": {
+    "sha256": "c3c315e1a291a3d42714d945df19526ba4877a03a67d6a0cf22026cdd9c6170f",
+    "source": "scripts/build_printable_collections.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/midnight-lantern.webp": {
+    "sha256": "cd029d55702cfbb878563342a300d292512534ce2e8e3b0fcca671732028fad3",
+    "source": "scripts/build_printable_collections.py"
+  },
+  "printable-pdf/worksheets/moon-gate-answer.webp": {
+    "sha256": "c4871915049870e2401c0b53faf27f1de92b50ff8bff721a49526dbeeb096d5e",
+    "source": "scripts/build_printable_collections.py"
+  },
+  "printable-pdf/worksheets/moon-gate-detail.webp": {
+    "sha256": "1e6646d41b7efbe4a7b4c21352c6bfd952c95a9dee0dbe2c401d524118f9b88d",
+    "source": "scripts/build_printable_collections.py"
+  },
+  "printable-pdf/worksheets/moon-gate.pdf": {
+    "sha256": "42d67b4cc1102294decdd6b6486cf44145084414952a1274707555c18bfa55a5",
+    "source": "scripts/build_printable_collections.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/moon-gate.webp": {
+    "sha256": "dc55437d6ba0f488a4fa7c6856efea94501c4803b6d84cea653fd04dda5a9b99",
+    "source": "scripts/build_printable_collections.py"
+  },
+  "printable-pdf/worksheets/paper-owl.pdf": {
+    "sha256": "da5a4a48ac35ffa6adb0596d100a0bdc0c89dee7463ccf78310106ae66fbdbfd",
+    "source": "scripts/build_printables.py",
+    "pages": 1
+  },
+  "printable-pdf/worksheets/paper-owl.webp": {
+    "sha256": "062eba64821a0645bd9de998ed97a6fa6417e57149272a05f5010309f3f597c2",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/pine.pdf": {
+    "sha256": "8a23a067ffaa76746d5537f6acaf17ac2187c56ee638fbc2c7c4082daaf48107",
+    "source": "scripts/build_printables.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/pine.webp": {
+    "sha256": "1341e4dfec30fb7c5a6778061e248b09bf5858dfbd128214aedd74cd876e1f63",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/pinwheel.pdf": {
+    "sha256": "50e86b55d66b68523aab64a169ec9e9e494277f0890b00b71a92561e507f5c5f",
+    "source": "scripts/build_printables.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/pinwheel.webp": {
+    "sha256": "6734ed793ecb19904ca5048f4870ad4f32c228027eb7d8481f78e0e45d939580",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/quilt.pdf": {
+    "sha256": "a0ff1b7e0e03fb918561bac79fae1e4bf6eb5c634b097661af02b50b962d3cf3",
+    "source": "scripts/build_printables.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/quilt.webp": {
+    "sha256": "5263bf24adc7cc23b3ad5ff78bcc25e40298df61f78ed54d52e3abf79716682a",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/ripple.pdf": {
+    "sha256": "56cf34f068e4a0e97a1abb209db569ffaaee81843bc363e929a03951208e4f8a",
+    "source": "scripts/build_printables.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/ripple.webp": {
+    "sha256": "1eb09932f86f88b4c6137a15e0e200a78b5a1b191391e3de957f08dfec2a2397",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/rosette.pdf": {
+    "sha256": "e1e96e2e3c30fecc29afc4410600ec4b3549b10f17efb7a5bf1caec0a8db2623",
+    "source": "scripts/build_printables.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/rosette.webp": {
+    "sha256": "1682d65122f7dd2dbc72b51643ae4fb8b8e2edb3a4d205425ffe5a6151da39f0",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/stained-glass-courtyard-a4.pdf": {
+    "sha256": "a9a29a5f3733b810675a930b89780fb78aa7d013b7cb622a628a7ac4e38a28d0",
+    "source": "scripts/build_stained_glass.py",
+    "pages": 8
+  },
+  "printable-pdf/worksheets/stained-glass-courtyard-detail.webp": {
+    "sha256": "a892eec309a3893399c6ad7d519b311751f720b3b46c7fd18de5cc8e2307b10e",
+    "source": "scripts/build_stained_glass.py"
+  },
+  "printable-pdf/worksheets/stained-glass-courtyard-finished.webp": {
+    "sha256": "96e4f2146dc793090273a21377564c9e4e3b2bcd956c4122bf3d12ee03894576",
+    "source": "scripts/build_stained_glass.py"
+  },
+  "printable-pdf/worksheets/stained-glass-courtyard-letter.pdf": {
+    "sha256": "7989f90b5d5dfe25ca320d009261801312f2176447a435c05af4d88fc278fdf5",
+    "source": "scripts/build_stained_glass.py",
+    "pages": 8
+  },
+  "printable-pdf/worksheets/tidal-rose-2000-a4.pdf": {
+    "sha256": "fb8e01bd588613e3e483fd23c87bae60e1b3e947376058e516181836fb451290",
+    "source": "scripts/build_tidal_rose.py",
+    "pages": 13
+  },
+  "printable-pdf/worksheets/tidal-rose-2000-a4.webp": {
+    "sha256": "0161f1565e2e73358f0dad0cc9f66136ceb724be850e7088b89d676ee3d639fe",
+    "source": "scripts/build_tidal_rose.py"
+  },
+  "printable-pdf/worksheets/tidal-rose-2000-key.webp": {
+    "sha256": "8205bc42aca074f693e7afa6880bc51a5390710ede43ef94bb6dcacda24a91b7",
+    "source": "scripts/build_tidal_rose.py"
+  },
+  "printable-pdf/worksheets/tidal-rose-2000-poster.pdf": {
+    "sha256": "3e1d23a6d8a97b57344f67f7f1c7e2488e28c39003fe631c1c03edbf58045319",
+    "source": "scripts/build_tidal_rose.py",
+    "pages": 1
+  },
+  "printable-pdf/worksheets/tide.pdf": {
+    "sha256": "dd3f81ed341688916703add86303981565ed1fbdec7716f2bfd2efaccdedf1e3",
+    "source": "scripts/build_printables.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/tide.webp": {
+    "sha256": "458df2043fffe999d248cb807c81f11e139d0c83863906b7765c9c880a48dd41",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/tidewatch-guide-close.webp": {
+    "sha256": "ae9b377e35a9f039c4006ce09435dffecf00bd909a8c995a9e354b70f4028a31",
+    "source": "scripts/build_pilot_printable_previews.py"
+  },
+  "printable-pdf/worksheets/tidewatch-guide-stop.webp": {
+    "sha256": "dc6d17558d5cdff1c78457d455f7d3dcbbb04aab525c1be7caf8f916e2b76af7",
+    "source": "scripts/build_pilot_printable_previews.py"
+  },
+  "printable-pdf/worksheets/tidewatch-lighthouse-a4.pdf": {
+    "sha256": "28574defd132870023381ade05a4859998f789e1d173e2ca2ed9dcf7506e5039",
+    "source": "scripts/build_adult_dot_packs.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/tidewatch-lighthouse-answer.webp": {
+    "sha256": "97cd7e895117e0f32456d421e9c33834a3632a192cd5474afaba4c97d7abef47",
+    "source": "scripts/build_adult_dot_packs.py"
+  },
+  "printable-pdf/worksheets/tidewatch-lighthouse-letter.pdf": {
+    "sha256": "384551143714e99a9ecc1d791dbf0476e48fedce1310fb93705d367330a4f4bc",
+    "source": "scripts/build_adult_dot_packs.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/tidewatch-lighthouse.webp": {
+    "sha256": "1f7c45407969f54a9d02ef25a56b8eab6b9ba1228ee9b099c9408fc96e0cae45",
+    "source": "scripts/build_adult_dot_packs.py"
+  },
+  "printable-pdf/worksheets/tidewatch-view-dots.webp": {
+    "sha256": "69ca671c0b6b692e75530c7b91ac05f4e64fe7c861e083440d2ec5049842189d",
+    "source": "scripts/build_pilot_printable_previews.py"
+  },
+  "printable-pdf/worksheets/tidewatch-view-finished.webp": {
+    "sha256": "1cf5463bc926207decad0f3009f4abdd676cc4d44a216c873b1161cda801a917",
+    "source": "scripts/build_pilot_printable_previews.py"
+  },
+  "printable-pdf/worksheets/tower.pdf": {
+    "sha256": "09b2f297d8aa237da53a4fa5feacc04d7d09771d0e9b892a87f650aafa0648a3",
+    "source": "scripts/build_printables.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/tower.webp": {
+    "sha256": "44315dfc6cfaaf7c752a85c36c2d65444a111f891fa962ea29dd89152b79b454",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/trace-names.pdf": {
+    "sha256": "e70638bdd6592eb2cf951fc84cd472c9878c1bec522283bcd1e4e3fa9624678e",
+    "source": "scripts/build_printables.py",
+    "pages": 1
+  },
+  "printable-pdf/worksheets/trace-names.webp": {
+    "sha256": "3daf34f575a7cccbefaa65958396f50843037286e09bf4ae58a52e7095b22d52",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/trace-words.pdf": {
+    "sha256": "d1764f8e8a1ad3f8178fdc36156167a98379a9cbff70a05637b64c37a967496a",
+    "source": "scripts/build_printables.py",
+    "pages": 1
+  },
+  "printable-pdf/worksheets/trace-words.webp": {
+    "sha256": "a902bc488dfc42b0b7b8fc148f5b16a3a655869f85577bb9e94e7fb080077b41",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/twisty-heart-maze-preview.webp": {
+    "sha256": "af025d7ef2704c3a6004e7db64ca8971a3ed09e382051dace758c306c8d1d07a",
+    "source": "scripts/build_heart_mazes.py"
+  },
+  "printable-pdf/worksheets/valentine-heart-mazes-a4.pdf": {
+    "sha256": "5a1aa9e16a68697682105cf4bb7d6afd8e6589871fb21908c1c74049f2f78680",
+    "source": "scripts/build_heart_mazes.py",
+    "pages": 4
+  },
+  "printable-pdf/worksheets/valentine-heart-mazes-letter.pdf": {
+    "sha256": "dae9cff40cc95c931fcb067b355fbd6f69289fa96713b979d4d7e0ddb9254bdd",
+    "source": "scripts/build_heart_mazes.py",
+    "pages": 4
+  },
+  "printable-pdf/worksheets/valentine-mazes.pdf": {
+    "sha256": "2edef882104cf4f0fd5c39a2b69a135d5a378962b98039e4668e3a2b08024d31",
+    "source": "scripts/build_printables.py",
+    "pages": 20
+  },
+  "printable-pdf/worksheets/valentine-mazes.webp": {
+    "sha256": "43d496f666466291e4590ded6d9fd3f3cefe812c589b8315f0792bb03c43f6da",
+    "source": "scripts/build_printables.py"
+  },
+  "printable-pdf/worksheets/winter-weather-word-search-a4.pdf": {
+    "sha256": "0b55dac0b675a7b27cba90ade5d979e495fbd06e02acda43519b469621630d61",
+    "source": "scripts/build_christmas.py",
+    "pages": 2
+  },
+  "printable-pdf/worksheets/winter-weather-word-search-a4.webp": {
+    "sha256": "760763556474e0c38e44ecc97838a0c5e33490c1e09b6d8b40dc7b633a8237ae",
+    "source": "scripts/build_christmas.py"
+  },
+  "printable-pdf/worksheets/winter-weather-word-search-letter.pdf": {
+    "sha256": "5e59d712800d4e6bfca55c576a0cdb1931b53c3212eab98f2c543f540ab57db4",
+    "source": "scripts/build_christmas.py",
+    "pages": 2
+  },
+  "styles/handwriting-fonts/andika.woff2": {
+    "sha256": "dd6bb7266c94cd2fc5d797886050e4bb17bf2375c26b3f28c8474018d8c81b73",
+    "source": "Font, see adjacent andika-OFL.txt"
+  },
+  "styles/handwriting-fonts/edusabeginner.woff2": {
+    "sha256": "6b6ab8f9b89c6d57dedd39f2b8c24806da7a77667a441b8adc1467f0cc456e26",
+    "source": "Font, see adjacent edusabeginner-OFL.txt"
+  },
+  "styles/handwriting-fonts/eduvicwantbeginner.woff2": {
+    "sha256": "31535a42f42be06c5b7a2beb5a8ea4b2a4676a4548dc17d4d156ea940562e955",
+    "source": "Font, see adjacent eduvicwantbeginner-OFL.txt"
+  }
+}

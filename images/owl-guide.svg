@@ -1,0 +1,13 @@
+<svg viewBox="0 0 740 326" width="740" height="326" xmlns="http://www.w3.org/2000/svg">
+<title>Place the eyes, add the beak, then glue the wings</title>
+<rect width="740" height="326" rx="24" fill="#e8f1eb"/>
+<defs>
+<path id="body" d="M-89 0 L-40 36 H43 L89 0 L85 173 L50 221 L0 239 L-51 221 L-87 171 Z" fill="#c88a58" stroke="#643d2e" stroke-width="2"/>
+<g id="eyes" stroke="#643d2e" stroke-width="2"><ellipse cx="-35" cy="88" rx="33" ry="43.5" fill="#fff8df"/><ellipse cx="35" cy="88" rx="33" ry="43.5" fill="#fff8df"/><circle cx="-35" cy="85" r="8"/><circle cx="35" cy="85" r="8"/></g>
+<path id="beak" d="M-33 128H34L0 170Z" fill="#f8bf43" stroke="#704337" stroke-width="2"/>
+<path id="wing" d="M-68 0C-70 -64 43 -65 61 -5C77 53 15 111 -54 144Q-76 63 -68 0Z" fill="#1d726c" stroke="#214a50" stroke-width="2"/>
+</defs>
+<g transform="translate(119 22)"><use href="#body"/><use href="#eyes"/></g>
+<g transform="translate(363 22)"><use href="#body"/><use href="#eyes"/><use href="#beak"/></g>
+<g transform="translate(608 22)"><use href="#body"/><use href="#wing" transform="translate(-55 133) rotate(16) scale(.67)"/><use href="#wing" transform="translate(55 133) scale(-.67 .67) rotate(16)"/><use href="#eyes"/><use href="#beak"/></g>
+<g text-anchor="middle" fill="#183348" font-family="sans-serif" font-size="19" font-weight="bold"><text x="119" y="301">1. Eyes</text><text x="363" y="301">2. Beak</text><text x="608" y="301">3. Wings</text></g></svg>

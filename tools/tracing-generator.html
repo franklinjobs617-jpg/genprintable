@@ -95,22 +95,7 @@
             display: block;
         }
     </style>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L157KWFB78"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
 
-        gtag('config', 'G-L157KWFB78');
-    </script>
-    <script type="text/javascript">
-        (function (c, l, a, r, i, t, y) {
-            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "ui3yobacy1");
-    </script>
 <meta name="description" content="Make free name tracing worksheets with dotted or gray letters, repeat rows and print in A4 or US Letter.">
     <link rel="canonical" href="https://genprintable.com/tools/tracing-generator.html">
     <link rel="stylesheet" href="/styles/worksheets.css">
@@ -182,10 +167,10 @@
                     </div>
 
                     <label class="block text-sm font-bold" for="inputText">Names or words, one per line</label>
-                    <textarea id="inputText" rows="3" maxlength="300" aria-describedby="trace-input-help"
+                    <textarea id="inputText" autocomplete="off" spellcheck="false" rows="3" maxlength="300" aria-describedby="trace-input-help"
                         class="w-full bg-slate-50 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-xl p-4 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 transition-all resize-none font-sans"
                         placeholder="Type a name or short phrase...">Avery</textarea>
-                    <p id="trace-input-help" class="text-sm">Your text stays in this browser. Up to 300 characters.</p>
+                    <p id="trace-input-help" class="text-sm">Try a nickname or an invented name. Text stays in this browser. Up to 300 characters.</p>
                     <div class="trace-options">
                         <label>Copies of each line <input id="lineCopies" type="number" min="1" max="10" value="3"></label>
                         <label>Letter marks <select id="letterMarks"><option value="dots">Dotted letters</option><option value="light">Light gray letters</option></select></label>
@@ -277,7 +262,7 @@
             <section class="trace-toolbar" aria-labelledby="trace-make">
                 <div>
                     <h1 id="trace-make">Name Tracing Generator</h1>
-                    <p>Try Avery, or enter your own name. The PDF includes every page you see here.</p>
+                    <p>Try Avery, a nickname or a made-up word. The PDF includes every page you see here.</p>
                 </div>
                 <div class="trace-output">
                     <button type="button" id="trace-edit" aria-controls="sidebar-drawer" aria-expanded="false" onclick="toggleDrawer()">Edit worksheet</button>

@@ -17,22 +17,7 @@
 
     <!-- PDF Library -->
     <script src="/script/vendor/jspdf-2.5.1.umd.min.js"></script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L157KWFB78"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
 
-        gtag('config', 'G-L157KWFB78');
-    </script>
-    <script type="text/javascript">
-        (function (c, l, a, r, i, t, y) {
-            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "ui3yobacy1");
-    </script>
     <!-- Tailwind Config (Copied from your Homepage) -->
     <script>
         tailwind.config = {
@@ -59,15 +44,7 @@
             }
         }
     </script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L157KWFB78"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
 
-        gtag('config', 'G-L157KWFB78');
-    </script>
     <style>
         /* Custom Scrollbar */
         .custom-scrollbar::-webkit-scrollbar {
@@ -207,6 +184,7 @@
     </style>
     <link rel="canonical" href="https://genprintable.com/tools/connect-the-dots.html">
     <link rel="stylesheet" href="/styles/worksheets.css">
+<script src="/script/dot-layout.js"></script>
 </head>
 
 <body
@@ -377,7 +355,7 @@
                         <!-- Option 1 -->
                         <label
                             class="relative flex items-center gap-4 p-4 border border-slate-200 dark:border-slate-700 rounded-2xl cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-all has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50/50 dark:has-[:checked]:bg-brand-900/10 has-[:checked]:shadow-sm group">
-                            <input type="radio" name="hint-type" value="original" checked class="peer sr-only">
+                            <input type="radio" name="hint-type" value="original" class="peer sr-only">
                             <div
                                 class="w-5 h-5 rounded-full border-2 border-slate-300 dark:border-slate-600 peer-checked:border-brand-500 peer-checked:bg-brand-500 relative flex items-center justify-center">
                                 <div class="w-2 h-2 bg-white rounded-full opacity-0 peer-checked:opacity-100"></div>
@@ -432,7 +410,7 @@
                         <!-- Option 4 -->
                         <label
                             class="relative flex items-center gap-4 p-4 border border-slate-200 dark:border-slate-700 rounded-2xl cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-all has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50/50 dark:has-[:checked]:bg-brand-900/10 has-[:checked]:shadow-sm group">
-                            <input type="radio" name="hint-type" value="no" class="peer sr-only">
+                            <input type="radio" name="hint-type" value="no" checked class="peer sr-only">
                             <div
                                 class="w-5 h-5 rounded-full border-2 border-slate-300 dark:border-slate-600 peer-checked:border-brand-500 peer-checked:bg-brand-500 relative flex items-center justify-center">
                                 <div class="w-2 h-2 bg-white rounded-full opacity-0 peer-checked:opacity-100"></div>
@@ -499,26 +477,26 @@
                         <div class="dot-study-grid">
                             <article class="dot-study">
                                 <div class="dot-sample-pair">
-                                    <figure><img src="/images/dot-studies/coffee-photo.webp" alt="A coffee cup on a red saucer with a spoon and visible wood grain" width="600" height="400" loading="lazy"><figcaption>Original photo</figcaption></figure>
-                                    <figure><img src="/images/dot-studies/coffee-dot-study.webp" alt="Detail from the printed cup puzzle with 24 numbered dots" width="600" height="470" loading="lazy"><figcaption>24-dot puzzle</figcaption></figure>
+                                    <figure><img src="/images/dot-studies/cup-scene.png" alt="A striped teal cup on a coral saucer with a brass spoon" width="600" height="400" loading="lazy"><figcaption>Original illustration</figcaption></figure>
+                                    <figure><img src="/images/dot-studies/cup-puzzle.png" alt="Detail from the printed cup puzzle with 24 numbered dots" width="555" height="470" loading="lazy"><figcaption>24-dot puzzle</figcaption></figure>
                                 </div>
                                 <div class="dot-study-copy">
-                                    <h3>Find the cup in a busy photo</h3>
-                                    <p>Choose <strong>Crop and place dots</strong>. On this photo, trim roughly a quarter from each side and a fifth from the bottom. Follow the outside of the cup and its handle. Skip the saucer, spoon, and wood grain.</p>
+                                    <h3>Find the cup in a busy scene</h3>
+                                    <p>Choose <strong>Crop and place dots</strong>. On this illustration, trim 15% from each side and 10% from the bottom. Follow the outside of the cup and its handle. Skip the saucer, spoon, and wood grain.</p>
                                     <p>Add more dots around the handle than along a gentle curve. Connect dot 24 back to 1 to finish the cup.</p>
                                     <div class="dot-start-actions">
-                                        <button type="button" class="dot-primary" id="crop-coffee">Try cropping the photo</button>
+                                        <button type="button" class="dot-primary" id="crop-coffee">Try cropping the scene</button>
                                         <button type="button" id="edit-coffee">Edit the 24-dot puzzle</button>
-                                        <a href="/printable-pdf/worksheets/coffee-dot-study-a4.pdf" download>Download cup PDF</a>
+                                        <a href="/printable-pdf/worksheets/coffee-dot-study-a4.pdf" download>Download cup PDF + key</a>
                                     </div>
-                                    <p class="dot-study-credit">Photo by Rachel Michetti · <a href="https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.coffee">CC0 via scikit-image</a></p>
+                                    <p class="dot-study-credit">GenPrintable studio drawing · The answer is on page 2.</p>
                                     <p class="dot-detail" id="coffee-study-status" role="status"></p>
                                 </div>
                             </article>
                             <article class="dot-study">
                                 <div class="dot-sample-pair">
-                                    <figure><img src="/images/dot-studies/lamp-dot-study.webp" alt="Detail from the printed lamp puzzle with 20 numbered dots" width="600" height="470" loading="lazy"><figcaption>20-dot puzzle</figcaption></figure>
-                                    <figure><img src="/images/dot-studies/lamp-order-study.webp" alt="The same 20 lamp dots linked by the editor's dot order guide" width="600" height="470" loading="lazy"><figcaption>Order check in the editor</figcaption></figure>
+                                    <figure><img src="/images/dot-studies/lamp-puzzle.png" alt="Detail from the printed lamp puzzle with 20 numbered dots" width="555" height="470" loading="lazy"><figcaption>20-dot puzzle</figcaption></figure>
+                                    <figure><img src="/images/dot-studies/lamp-order.png" alt="The 20 lamp dots joined on the answer page" width="555" height="470" loading="lazy"><figcaption>Order check in the editor</figcaption></figure>
                                 </div>
                                 <div class="dot-study-copy">
                                     <h3>Draw a lamp with 20 points</h3>
@@ -526,7 +504,7 @@
                                     <p>To draw your own, start blank and place the corners in order. The order guide stays out of the PDF. Join dot 20 back to 1 after printing to close the lampshade.</p>
                                     <div class="dot-start-actions">
                                         <button type="button" class="dot-primary" id="edit-lamp">Edit the 20-dot lamp</button>
-                                        <a href="/printable-pdf/worksheets/lamp-dot-study-a4.pdf" download>Download lamp PDF</a>
+                                        <a href="/printable-pdf/worksheets/lamp-dot-study-a4.pdf" download>Download lamp PDF + key</a>
                                     </div>
                                 </div>
                             </article>
@@ -574,13 +552,13 @@
                         <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6 text-center">Try an
                             example</p>
                         <div id="examples-content" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                            <img src="https://pub-476193f3c5084ebaabd517e2c8788715.r2.dev/image/connect-the-dots-baby-elephant-outline.webp"
+                            <img src="/images/dot-studies/tulip.png" alt="Trace a tulip outline" tabindex="0" role="button"
                                 class="w-full aspect-square object-contain bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 cursor-pointer transition-all p-4 hover:shadow-lg">
-                            <img src="https://pub-476193f3c5084ebaabd517e2c8788715.r2.dev/image/connect-the-dots-halloween-pumpkin.webp"
+                            <img src="/images/dot-studies/pumpkin.png" alt="Trace a pumpkin outline" tabindex="0" role="button"
                                 class="w-full aspect-square object-contain bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 cursor-pointer transition-all p-4 hover:shadow-lg">
-                            <img src="https://pub-476193f3c5084ebaabd517e2c8788715.r2.dev/image/connect-the-dots-cute-princess-drawing.webp"
+                            <img src="/images/dot-studies/whale.png" alt="Trace a whale outline" tabindex="0" role="button"
                                 class="w-full aspect-square object-contain bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 cursor-pointer transition-all p-4 hover:shadow-lg">
-                            <img src="https://pub-476193f3c5084ebaabd517e2c8788715.r2.dev/image/connect-the-dots-christmas-tree-gifts.webp"
+                            <img src="/images/dot-studies/fir.png" alt="Trace a fir outline" tabindex="0" role="button"
                                 class="w-full aspect-square object-contain bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 cursor-pointer transition-all p-4 hover:shadow-lg">
                         </div>
                     </div>
@@ -604,7 +582,7 @@
                 <article class="tool-notes" id="seo-article">
                     <h2>How to make a dot-to-dot worksheet</h2>
                     <h3>Trace a clean outline</h3>
-                    <p>Auto-trace the fish or upload a drawing with one dark outline. Use Settings to adjust the approximate number of points. On a faint drawing, try Strengthen faint lines and close small gaps, then check whether the points follow the right edge.</p>
+                    <p>Auto-trace the fish or upload a drawing with one dark outline. The tool follows the largest connected outline and spaces the numbers for printing. If two points are too close, drag the circled dots apart or reduce the type size. Use Settings to adjust the approximate number of points. On a faint drawing, try Strengthen faint lines and close small gaps, then check whether the points follow the right edge.</p>
                     <h3>Use a photo with a busy background</h3>
                     <p>Choose Crop and place dots, then trim distracting edges. Use the faint photo as a guide while you follow one object. Pick No Hint in Settings to print just the dots and numbers. Check the numbering around sharp turns with Show dot order before you save the PDF. To use the original framing, choose Place dots myself. The optional background-removal action sends the image to a processing service. Read the <a href="/privacy.html">privacy information</a> before using it.</p>
                     <h3>Make one from scratch</h3>
@@ -640,6 +618,7 @@
                         <button type="button" id="retrace-outline">Auto-trace</button>
                         <button type="button" id="editor-reset">Start over</button>
                     </div>
+                    <p role="alert" id="layout-warning" class="font-bold text-orange-700 dark:text-orange-300"></p>
                     <p id="edit-status" role="status">Tap to add · drag to move · double-tap to delete</p>
                 </div>
                 <div class="dot-editor-sheet">
@@ -693,9 +672,10 @@
                 class="mt-4 bg-white dark:bg-slate-800 p-6 rounded-[1.5rem] border border-slate-200 dark:border-slate-700 shadow-lg">
                 <label class="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-2">What should we
                     draw?</label>
-                <textarea id="ai-prompt-input" rows="3" placeholder="e.g. A happy cartoon robot holding a balloon"
+                <textarea autocomplete="off" spellcheck="false" id="ai-prompt-input" rows="3" placeholder="e.g. A happy cartoon robot holding a balloon"
                     class="w-full p-4 text-base border border-slate-200 dark:border-slate-600 dark:bg-slate-900 dark:text-white rounded-xl focus:ring-2 focus:ring-accent-500 focus:border-transparent outline-none resize-none transition-all mb-4"></textarea>
 
+                <label class="block text-sm mb-3"><input id="allow-prompt" type="checkbox" autocomplete="off"> I’m an adult and agree to send this prompt to connectthedotsprintable.online. Leave out personal details and names. <a href="/privacy.html" target="_blank" rel="noopener" class="underline">Privacy</a></label>
                 <button id="generate-ai-image-btn"
                     class="w-full py-4 bg-gradient-to-r from-accent-600 to-accent-500 text-white rounded-xl text-base font-bold hover:shadow-lg hover:shadow-accent-500/25 transition-all flex items-center justify-center gap-2 active:scale-[0.98]">
                     <i class="fa-solid fa-wand-magic-sparkles"></i> <span id="generate-button-text">Generate
@@ -740,6 +720,7 @@
                     <button type="button" id="btn-select-crop" class="dot-primary">Crop and place dots</button>
                     <button type="button" id="btn-select-manual">Place dots myself</button>
                 </div>
+                <label class="block text-sm"><input id="allow-photo" type="checkbox" autocomplete="off"> For automatic removal only, I’m an adult and agree to send this file, including any metadata, to ytdlp.vistaflyer.com. Never send children’s photos or personal details. Crop, manual placement and line tracing work locally.</label>
                 <button id="btn-select-photo"
                     class="w-full py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-bold hover:bg-black dark:hover:bg-slate-200 transition-all flex items-center justify-center gap-3 shadow-lg hover:-translate-y-0.5">
                     <i class="fa-solid fa-camera"></i> Try automatic background removal
@@ -848,7 +829,7 @@
             const DEFAULT_CONFIG = {
                 type: '123',
                 fontSize: 20,
-                hint: 'original',
+                hint: 'no',
                 eraseThickness: 5,
                 dotRadius: 5,
                 dotColor: '#000000'
@@ -1041,27 +1022,6 @@
                 return { x: total.x / dots.length, y: total.y / dots.length };
             };
 
-            const drawNumbers = (context, dots, centroid) => {
-                const displayScale = 3.5;
-                const fontSize = state.config.fontSize * displayScale;
-
-                context.fillStyle = 'black';
-                context.font = `bold ${fontSize}px "Plus Jakarta Sans", sans-serif`;
-                context.textAlign = 'center';
-                context.textBaseline = 'middle';
-
-                dots.forEach((dot, index) => {
-                    const dx = dot.x - centroid.x;
-                    const dy = dot.y - centroid.y;
-                    const magnitude = Math.sqrt(dx * dx + dy * dy);
-                    let nx = 0, ny = -1;
-                    if (magnitude > 0) { nx = dx / magnitude; ny = dy / magnitude; }
-
-                    const offset = (state.config.dotRadius * displayScale) + (fontSize * 0.8);
-                    context.fillText(getLabel(index), dot.x + nx * offset, dot.y + ny * offset);
-                });
-            };
-
             const redrawDrawCanvas = (includeOrder = true) => {
                 const context = drawCtx;
                 drawTemplate(context);
@@ -1089,10 +1049,17 @@
                 }
                 const centroid = calculateCentroid(state.dots);
                 drawDots(context, state.dots, { color: state.config.dotColor, radius: state.config.dotRadius });
-                drawNumbers(context, state.dots, centroid);
+                const blocked = DotLayout.place(context, state.dots, centroid,
+                    state.config.fontSize * 3.5, state.config.dotRadius * 3.5, getLabel);
+                const warning = document.getElementById('layout-warning');
+                const faint = state.config.dotColor.match(/[0-9a-f]{2}/gi)?.every(c => parseInt(c,16) > 208);
+                warning.textContent = blocked.length ? 'Move the circled dots (' +
+                    blocked.slice(0, 6).map(i => getLabel(i)).join(', ') +
+                    ') apart or reduce the type or dot size. Export paused to avoid overlapping labels.' :
+                    faint ? 'Choose a darker dot color for printing.' : '';
 
                 if (pointsCounter) pointsCounter.textContent = state.dots.length + " Pts";
-                const canExport = state.dots.length >= 2;
+                const canExport = state.dots.length >= 2 && !blocked.length && !faint;
                 downloadPngBtn.disabled = !canExport;
                 downloadPdfBtn.disabled = !canExport;
                 updateClearButton();
@@ -1104,7 +1071,7 @@
                 state.config.dotRadius = parseInt(dotSizeSlider.value, 10);
                 state.config.dotColor = dotColorPicker.value;
 
-                let checkedHint = 'original';
+                let checkedHint = 'no';
                 for (let r of hintTypeRadios) { if (r.checked) checkedHint = r.value; }
                 state.config.hint = checkedHint;
 
@@ -1177,7 +1144,7 @@
                 retraceButton.hidden = !img;
                 editStatus.textContent = notice || howToEdit;
                 opencvStatus.textContent = mode === 'auto' ? 'Auto-trace' : 'Manual editing';
-                if (mode !== 'auto') {
+                {
                     const hint = mode === 'manual' ? 'trace' : 'no';
                     Array.from(hintTypeRadios).find(option => option.value === hint).checked = true;
                 }
@@ -1291,9 +1258,13 @@
                         significantContours.sort((a, b) => cv.boundingRect(a).x - cv.boundingRect(b).x);
 
                         const targetTotalPoints = parseInt(pointsNumberInput.value, 10) || 25;
-                        const totalPerimeter = significantContours.reduce((sum, c) => sum + cv.arcLength(c, true), 0);
+                        // A worksheet has one continuous sequence. Avoid creating
+                        // artificial bridges between unrelated objects in a photograph.
+                        significantContours.sort((a,b) => cv.contourArea(b) - cv.contourArea(a));
+                        const outline = significantContours.slice(0,1);
+                        const totalPerimeter = outline.reduce((sum, c) => sum + cv.arcLength(c, true), 0);
 
-                        for (const contour of significantContours) {
+                        for (const contour of outline) {
                             const perimeter = cv.arcLength(contour, true);
                             if (perimeter === 0) continue;
 
@@ -1324,15 +1295,12 @@
                             simplifiedContour.delete();
                         }
 
-                        if (allDots.length > targetTotalPoints + 5) {
-                            const step = Math.floor(allDots.length / targetTotalPoints);
-                            allDots = allDots.filter((_, i) => i % step === 0).slice(0, targetTotalPoints);
-                        }
-
+                        allDots = DotLayout.spread(allDots, targetTotalPoints,
+                            Math.max(75, state.config.dotRadius * 7 + 18));
                         if (allDots.length >= 2) {
                             if (state.dots.length) rememberDots();
                             state.dots = allDots;
-                            editStatus.textContent = allDots.length + ' points traced. ' + howToEdit;
+                            editStatus.textContent = allDots.length + ' points on the largest outline. ' + howToEdit;
                         } else {
                             editStatus.textContent = 'No clear outline found. Try strengthening faint lines in Settings, or place points by hand.';
                         }
@@ -1359,18 +1327,30 @@
                 if (isFromAI) {
                     loadImageToCanvas(file);
                 } else {
+                    document.getElementById('allow-photo').checked = false;
                     state.pendingFile = file;
                     imageTypeModal.classList.remove('hidden');
                     document.getElementById('btn-select-crop').focus();
                 }
             };
 
+            function approveOnce(id) {
+                const box = document.getElementById(id);
+                box.required = true;
+                if (!box.reportValidity()) return false;
+                box.checked = false;
+                return true;
+            }
+            window.addEventListener('pageshow', () => {
+                for (const box of document.querySelectorAll('#allow-photo, #allow-prompt')) box.checked = false;
+            });
+
             const removeBackgroundWithApi = async (file) => {
                 const API_ENDPOINT = 'https://ytdlp.vistaflyer.com/api/remove-background';
                 const formData = new FormData();
-                formData.append('file', file);
+                formData.append('file', file, 'drawing');
                 const response = await fetch(API_ENDPOINT, {
-                    method: 'POST', body: formData, signal: AbortSignal.timeout(18000)
+                    method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', body: formData, signal: AbortSignal.timeout(18000)
                 });
                 if (!response.ok || !response.headers.get('Content-Type')?.startsWith('image/')) {
                     throw new Error('Background removal did not return an image');
@@ -1493,7 +1473,7 @@
             });
 
             btnSelectPhoto.addEventListener('click', async () => {
-                if (!state.pendingFile) return;
+                if (!state.pendingFile || !approveOnce('allow-photo')) return;
                 modalActions.classList.add('hidden');
                 rmbgLoader.classList.remove('hidden');
                 try {
@@ -1513,7 +1493,7 @@
             });
 
             async function generateAiImageFromLocalBackend(userPrompt) {
-                if (!aiStatusArea || !generateAiImageBtn) return;
+                if (!aiStatusArea || !generateAiImageBtn || !approveOnce('allow-prompt')) return;
                 aiStatusArea.classList.remove('hidden');
                 generateAiImageBtn.disabled = true;
 
@@ -1522,7 +1502,7 @@
 
                 try {
                     const res = await fetch(apiEndpoint, {
-                        method: 'POST',
+                        method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ prompt: finalPrompt, size: "1024x1024" })
                     });
@@ -1558,6 +1538,7 @@
                     aiPromptInput = document.getElementById('ai-prompt-input');
                     generateAiImageBtn = document.getElementById('generate-ai-image-btn');
                     aiStatusArea = document.getElementById('ai-status-area');
+                    aiPromptInput.addEventListener('input', () => { document.getElementById('allow-prompt').checked = false; });
                     generateAiImageBtn.addEventListener('click', () => {
                         const p = aiPromptInput.value.trim();
                         if (p.length > 2) generateAiImageFromLocalBackend(p);
@@ -1601,6 +1582,9 @@
                 }
             });
             document.querySelectorAll('#examples-content img').forEach(img => {
+                img.addEventListener('keydown', e => {
+                    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); img.click(); }
+                });
                 img.addEventListener('click', async () => {
                     const res = await fetch(img.src);
                     const blob = await res.blob();
@@ -1640,11 +1624,8 @@
                     button.disabled = false;
                 }
             });
-            const coffeePhoto = '/images/dot-studies/coffee-photo.webp';
-            const coffeeRim = [[185, 75], [208, 46], [236, 29], [267, 20], [299, 19], [330, 24],
-                [359, 36], [382, 54], [399, 80], [405, 114], [400, 150], [389, 187], [372, 218],
-                [346, 244], [316, 270], [281, 281], [253, 278], [233, 306], [205, 304], [196, 280],
-                [210, 247], [190, 217], [179, 179], [175, 125]];
+            const coffeePhoto = '/images/dot-studies/cup-scene.png';
+            const coffeeRim = [[141, 100], [187, 81], [246, 75], [308, 79], [359, 94], [381, 112], [382, 137], [415, 127], [446, 133], [465, 154], [469, 182], [458, 208], [430, 230], [397, 242], [363, 244], [344, 275], [316, 300], [268, 311], [216, 307], [180, 288], [158, 253], [144, 206], [137, 158], [132, 125]];
             const lampOutline = [[.33, .22], [.69, .22], [.72, .29], [.76, .37], [.82, .46], [.87, .55],
                 [.66, .55], [.54, .55], [.54, .72], [.67, .72], [.73, .79], [.73, .85], [.49, .85],
                 [.27, .85], [.27, .79], [.33, .72], [.45, .72], [.45, .55], [.13, .55], [.22, .4]];
@@ -1653,19 +1634,19 @@
                 document.getElementById(id).addEventListener('click', async event => {
                     const button = event.currentTarget;
                     button.disabled = true;
-                    coffeeStudyStatus.textContent = 'Opening the sample photo…';
+                    coffeeStudyStatus.textContent = 'Opening the sample scene…';
                     try {
                         if (id === 'crop-coffee') {
                             const response = await fetch(coffeePhoto);
                             if (!response.ok) throw new Error('Photo unavailable');
-                            handleFile(new File([await response.blob()], 'coffee-photo.webp', {type: 'image/webp'}));
+                            handleFile(new File([await response.blob()], 'cup-scene.png', {type: 'image/png'}));
                         } else {
                             const photo = new Image();
                             photo.src = coffeePhoto;
                             await photo.decode();
                             const points = coffeeRim.map(([x, y]) => [x / photo.naturalWidth, y / photo.naturalHeight]);
                             openEditor(photo, 'Coffee cup study', 'sample', points,
-                                'Move a dot or show the order. The sheet prints without the photo in No Hint mode.');
+                                'Move a dot or show the order. The sheet prints without the illustration in No Hint mode.');
                         }
                         coffeeStudyStatus.textContent = '';
                     } catch {
@@ -1754,6 +1735,7 @@
                 if (state.dots.length < 2) return;
                 const filename = `connect-dots.${format}`;
                 redrawDrawCanvas(false);
+                if (downloadPdfBtn.disabled) { redrawDrawCanvas(); return; }
                 if (format === 'png') {
                     const link = document.createElement('a');
                     link.download = filename;
