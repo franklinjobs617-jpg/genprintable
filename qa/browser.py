@@ -25,6 +25,7 @@ def run(browser,w):
         if cache and urlsplit(url).hostname!=urlsplit(site).hostname:
             key = 'tw' if 'cdn.tailwindcss.com' in url else 'cv' if 'opencv.js' in url else ''
             if key: return r.fulfill(path=str(Path(cache)/key),content_type='text/javascript')
+            if 'html2canvas' in url and (Path(cache)/'html2canvas').exists(): return r.fulfill(path=str(Path(cache)/'html2canvas'),content_type='text/javascript')
             if 'html2canvas' not in url: return r.abort()
         return r.continue_()
     page.route('**/*',request)
@@ -57,7 +58,12 @@ def run(browser,w):
         download('.maze-actions [data-export="pdf"]','first')
         download('[data-export="pdf-pair"]','pair',pages=2)
         page.click('#show-route')
-        download('.maze-actions [data-export="pdf"]','answer')
+        download('.maze-actions [data-export="pdf-key"]','answer')
+        download('#btn-pdf-header' if w>=1024 else '.maze-actions [data-export="pdf"]','student')
+        assert (out/f'{w}-student-0.png').read_bytes()==(out/f'{w}-first-0.png').read_bytes()
+        page.click('#easy-maze')
+        assert '8 × 8' in page.inner_text('#maze-status')
+        assert page.locator('#entry').input_value() == 'horizontal'
         assert (out/f'{w}-pair-0.png').read_bytes()==(out/f'{w}-first-0.png').read_bytes()
         assert (out/f'{w}-pair-1.png').read_bytes()==(out/f'{w}-answer-0.png').read_bytes()
         assert (out/f'{w}-pair-0.png').read_bytes()!=(out/f'{w}-answer-0.png').read_bytes()
@@ -77,6 +83,14 @@ def run(browser,w):
         print(w,page.inner_text('#edit-status'),flush=True)
         assert '25' in page.inner_text('#points-counter')
         shot('fish')
+        if w<1024:
+            page.click('#settings-toggle')
+            page.click('.sheet-done')
+            assert page.get_attribute('#settings-toggle','aria-expanded') == 'false'
+        download('#download-png-btn','fish-worksheet','png')
+        from PIL import Image
+        with Image.open(out/f'{w}-fish-worksheet.png') as image:
+            assert image.size == (2480,3508) and image.convert('L').getextrema()[0] < 90
         assert page.locator('[name="hint-type"]:checked').input_value()=='no'
         # Check actual ink bounds of the exported fish labels, not just the count.
         shapes=page.evaluate("""() => {
@@ -149,6 +163,29 @@ def run(browser,w):
         page.wait_for_timeout(700)
         if w<1024:page.click('[aria-label="Close worksheet settings"]')
         download('#downloadBtn','name')
+        if w<1024: page.click('#trace-edit')
+        page.fill('#inputText','Milo\n  \nAvery\nSam')
+        if w<1024:page.click('[aria-label="Close worksheet settings"]')
+        assert '3 learners' in page.inner_text('#export-status')
+        download('#downloadBtn','class',pages=3)
+        with fitz.open(out/f'{w}-class.pdf') as doc, fitz.open(out/f'{w}-avery-a4.pdf') as one:
+            # The footer page number changes, but the learner's rows must match the solo export.
+            area = fitz.Rect(0,0,595,775)
+            assert doc[1].get_pixmap(clip=area).samples == one[0].get_pixmap(clip=area).samples
+        page.click('#pageNext')
+        assert 'Avery' in page.inner_text('#learnerPreview')
+        if w<1024: page.click('#trace-edit')
+        page.fill('#inputText','Avery\n' * 13)
+        assert page.is_disabled('#downloadBtn')
+        page.fill('#inputText','   ')
+        assert page.is_disabled('#downloadBtn')
+        page.fill('#inputText','Milo\nAvery\nSam')
+        assert not page.is_disabled('#downloadBtn')
+        page.check('#together')
+        page.fill('#lineCopies','1')
+        page.uncheck('#addCopyLine')
+        if w<1024: page.keyboard.press('Escape')
+        download('#downloadBtn','together',pages=1)
     def words():
         go('word-search-generator')
         download('.word-download','words',pages=2)
@@ -161,6 +198,7 @@ def run(browser,w):
         if w<1024: page.keyboard.press('Escape')
         for choice in ['puzzle','key']:
             page.select_option('#pdf-contents',choice)
+            assert '1 page' in page.inner_text('#print-summary')
             download('.word-download','words-'+choice)
             with fitz.open(out/f'{w}-words-{choice}.pdf') as doc:
                 txt=doc[0].get_text()
@@ -168,13 +206,27 @@ def run(browser,w):
                 assert 'TOOLONGFORTHISWORKSHEET' not in txt
     def craft():
         go('cut-and-paste-crafts2')
-        page.wait_for_function("document.querySelector('#statusMessage').innerText.includes('就绪')",timeout=30000)
+        page.wait_for_selector('#uploadBtn:enabled',timeout=35000)
+        if page.locator('html').get_attribute('lang')=='en':page.click('#language')
+        assert '就绪' in page.inner_text('#statusMessage')
         page.set_input_files('#fileInput',str(root/'images/fish-outline.png'))
         page.wait_for_function("document.querySelector('#statusMessage').innerText.includes('识别到')")
         page.locator('#mainCanvas').click()
         page.locator('.part-preview').first.wait_for()
         page.locator('#partColor').fill('#156453')
+        page.click('#language')
+        assert '1 piece' in page.inner_text('#statusMessage')
         download('#exportPdfBtn','craft')
+        page.click('#deletePartBtn')
+        assert page.is_disabled('#exportPdfBtn')
+        # Removing a piece leaves the source drawing on the canvas.
+        assert page.is_hidden('#fishStart') and page.is_enabled('#sampleBtn')
+        page.once('dialog', lambda dialog: dialog.accept())
+        page.click('#clearAllBtn')
+        page.click('#fishStart')
+        page.wait_for_function("document.querySelector('#statusMessage').innerText.includes('inside an outline')")
+        page.locator('#mainCanvas').click()
+        download('#exportPdfBtn','craft-example')
     def color():
         go('color-by-number')
         page.wait_for_selector('#outline-canvas:visible')

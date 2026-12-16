@@ -208,6 +208,17 @@
     </style>
     <link rel="canonical" href="https://genprintable.com/tools/word-search-generator.html">
     <link rel="stylesheet" href="/styles/worksheets.css">
+    <link rel="stylesheet" href="/styles/worksheet-actions.css">
+    <script defer src="/script/worksheet-drawer.js"></script>
+    <style>
+    @media(max-width:550px){
+        .word-presets{display:grid;grid-template-columns:1fr 1fr}
+        .word-presets #settings-toggle{grid-column:1/-1}
+        .word-export{display:grid;grid-template-columns:auto 1fr}
+        .word-export select{max-width:100%;width:100%}
+        .word-download{grid-column:1/-1}
+    }
+    </style>
 </head>
 
 <body
@@ -256,12 +267,9 @@
             <div
                 class="p-5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center lg:hidden">
                 <h2 class="text-lg font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <i class="fa-solid fa-sliders text-brand-600"></i> Settings
+                    <i class="fa-solid fa-sliders text-brand-600"></i> Edit words
                 </h2>
-                <button onclick="toggleDrawer()"
-                    class="w-8 h-8 flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-full text-slate-500 hover:bg-slate-200 transition-colors">
-                    <i class="fa-solid fa-chevron-down"></i>
-                </button>
+                <button type="button" onclick="toggleDrawer()" class="sheet-done">Done</button>
             </div>
 
             <div class="flex-1 overflow-y-auto p-6 space-y-8 pb-32 lg:pb-8 custom-scrollbar">
@@ -352,13 +360,14 @@ LEMON</textarea>
                         <strong>Turn your words into a puzzle</strong>
                         <span>Start with a word list, or load an example.</span>
                     </div>
-                    <div class="word-presets" aria-label="Example puzzles">
+                    <div class="word-presets" aria-label="Edit words or load an example">
+                        <button id="settings-toggle" type="button" aria-controls="sidebar-drawer" aria-expanded="false" onclick="toggleDrawer()">Edit words</button>
                         <button type="button" onclick="loadPreset('spelling')">First spelling words</button>
                         <button type="button" onclick="loadPreset('winter')">Winter · 32 pt</button>
                     </div>
                     <div class="word-export">
                         <label>Paper <select id="paper-format" onchange="updatePrintSummary()"><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
-                        <label>PDF pages <select id="pdf-contents"><option value="pack">Puzzle + answer key</option><option value="puzzle">Puzzle only</option><option value="key">Answer key only</option></select></label>
+                        <label>PDF pages <select id="pdf-contents" onchange="updatePrintSummary()"><option value="pack">Puzzle + answer key</option><option value="puzzle">Puzzle only</option><option value="key">Answer key only</option></select></label>
                         <button type="button" class="word-download" onclick="downloadPDF()">Download PDF</button>
                     </div>
                     <p id="print-summary" role="status"></p>
@@ -497,10 +506,6 @@ LEMON</textarea>
                 </div>
             </section>
         </main>
-
-        <!-- Mobile FAB -->
-        <button id="settings-toggle" aria-expanded="false" aria-controls="sidebar-drawer" onclick="toggleDrawer()"
-            class="lg:hidden fixed bottom-6 right-6 px-4 h-12 bg-slate-900 dark:bg-brand-600 text-white rounded-full shadow-xl shadow-slate-900/30 flex items-center justify-center z-50 hover:scale-105 active:scale-95 transition-all">Edit words</button>
     </div>
 
     <!-- Scripts -->
@@ -583,18 +588,6 @@ LEMON</textarea>
         themeBtn.addEventListener('click', () => {
             if (html.classList.contains('dark')) { html.classList.remove('dark'); localStorage.theme = 'light'; } else { html.classList.add('dark'); localStorage.theme = 'dark'; }
         });
-        function toggleDrawer() {
-            const drawer = document.getElementById('sidebar-drawer');
-            const backdrop = document.getElementById('backdrop');
-            const toggle = document.getElementById('settings-toggle');
-            if (drawer.classList.contains('mobile-drawer-closed')) {
-                toggle.setAttribute('aria-expanded', 'true');
-                drawer.classList.remove('mobile-drawer-closed'); drawer.classList.add('mobile-drawer-open'); backdrop.classList.remove('hidden'); document.body.style.overflow = 'hidden';
-            } else {
-                toggle.setAttribute('aria-expanded', 'false');
-                drawer.classList.remove('mobile-drawer-open'); drawer.classList.add('mobile-drawer-closed'); backdrop.classList.add('hidden'); document.body.style.overflow = '';
-            }
-        }
         function updatePreviewText() { const title = document.getElementById('input-title').value.trim() || 'Word Search';
             document.getElementById('preview-title').textContent = title;
             if (currentPuzzle) currentPuzzle.title = title.normalize('NFKC').replace(/[^\x20-\x7E\xA0-\xFF]/g, ' ').trim() || 'Word Search'; }
@@ -666,8 +659,9 @@ LEMON</textarea>
             if (!currentPuzzle) return;
             const { grid, words, directions } = currentPuzzle;
             const paper = document.getElementById('paper-format').value === 'a4' ? 'A4' : 'US Letter';
+            const pages = document.getElementById('pdf-contents').value === 'pack' ? '2 pages' : '1 page';
             document.getElementById('print-summary').textContent =
-                `${grid[0].length} × ${grid.length} grid · ${words.length} words · ${paper}. ${directions}`;
+                `${grid[0].length} × ${grid.length} grid · ${words.length} words · ${paper} · ${pages}. ${directions}`;
         }
 
         function generatePuzzle() {
@@ -744,9 +738,6 @@ LEMON</textarea>
         }
 
         generatePuzzle();
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && document.getElementById('settings-toggle').getAttribute('aria-expanded') === 'true') toggleDrawer();
-        });
     </script>
 </body>
 

@@ -145,6 +145,38 @@
     <link rel="stylesheet" href="/styles/worksheets.css">
     <link rel="stylesheet" href="/styles/site-navigation.css">
     <script src="/script/site-navigation.js" defer></script>
+    <style>
+    .home-tasks,.sample-actions {display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    .home-tasks a,.sample-actions a {font-weight:750;font-size:.95rem;border-radius:13px;display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:10px 18px}
+    .make-name,.sample-actions a:first-child {background:#115849;color:white}
+    .pick-print,.sample-actions a+a {background:white;border:1px solid #83a99f;color:#174b43}
+    .home-tasks a:hover,.sample-actions a:hover {box-shadow:inset 0 0 0 2px #62b79e}
+    .more-tasks {font-size:.92rem;margin-top:6px}
+    .more-tasks a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+    .home-examples {min-width:0;display:grid;gap:16px}
+    .name-example {display:grid;grid-template-columns:32% 1fr;gap:18px;align-items:center;padding:20px;border-radius:22px;background:#ebf6ed;color:#173c32;border:1px solid #c6dfd3}
+    .name-example img {width:100%;height:auto;box-shadow:0 4px 11px #18363120;border-radius:4px;transform:rotate(-3deg)}
+    .name-example h2 {font:750 clamp(1.3rem,2vw,1.7rem)/1.15 Outfit,sans-serif;letter-spacing:-.02em;margin:4px 0}
+    .name-example p {font-size:.9rem;line-height:1.5}
+    .name-example .sheet-caption {color:#226453;font-size:.77rem;font-weight:750}
+    .sample-actions {margin-top:10px;gap:7px}
+    .sample-actions a {font-size:.84rem;min-height:44px;padding:8px 12px}
+    #quality,#generators {scroll-margin-top:55px}
+    #quality .paper img {max-width:100%;object-fit:contain}
+    .dark .name-example{background:#183b35;color:#fff;border-color:#487367}
+    .dark .sheet-caption{color:#b9ebd3}
+    @media(max-width:1023px){.home-tasks{justify-content:center}.home-examples{max-width:610px;width:100%;margin:auto}}
+    @media(max-width:620px){
+        .name-example{padding:13px;gap:13px;grid-template-columns:29% 1fr}
+        .name-example p{font-size:.82rem}.name-example h2{font-size:1.18rem}
+        .sample-actions a{font-size:.77rem;padding:8px}
+        .home-tasks a{padding:10px 9px;flex:1;font-size:.88rem}
+        .more-tasks{font-size:.81rem}
+        .gp-announcement-inner{justify-content:center;gap:2px 12px}
+        .gp-announcement-inner a{min-height:30px;display:inline-flex;align-items:center}
+        .gp-announcement-inner strong{flex-basis:100%;text-align:center}
+    }
+    </style>
 </head>
 
 <!-- 🟢 修复：Body 添加 dark:bg-slate-950 dark:text-slate-100 -->
@@ -159,7 +191,7 @@
             <a class="gp-brand" href="/" aria-current="page"><span class="gp-brand-mark" aria-hidden="true"></span>GenPrintable</a>
             <nav class="gp-desktop-nav" aria-label="Main navigation">
                 <details class="gp-disclosure "><summary>Tools</summary><div class="gp-panel"><div class="gp-nav-group"><p class="gp-nav-title">Create a worksheet</p><ul><li><a href="/tools/connect-the-dots.html">Connect the Dots Generator</a></li><li><a href="/tools/tracing-generator.html">Name Tracing Generator</a></li><li><a href="/tools/maze-generator.html">Maze Generator</a></li><li><a href="/tools/word-search-generator.html">Word Search Generator</a></li><li><a href="/tools/color-by-number.html">Color by Number Generator</a></li><li><a href="/tools/cut-and-paste-crafts.html">Cut and Paste Crafts</a></li></ul></div></div></details><details class="gp-disclosure gp-wide"><summary>Printables</summary><div class="gp-panel"><div class="gp-nav-group"><p class="gp-nav-title">Ready to print</p><ul><li><a href="/dots/adults/free-printable.html">Free Dot-to-Dot for Adults</a></li><li><a href="/dots/adults/printable.html">Printable Dot-to-Dot Art</a></li><li><a href="/dots/difficulty/hard-printable.html">Hard Dot-to-Dot</a></li><li><a href="/dots/difficulty/extreme-printable.html">Extreme Dot-to-Dot</a></li><li><a href="/dots/topic/alphabet-printable.html">Alphabet Dot-to-Dot</a></li><li><a href="/tracing/preschool/name-tracing.html">Name Tracing Worksheets</a></li></ul></div><div class="gp-nav-group"><p class="gp-nav-title">Christmas printables</p><ul><li><a href="/christmas/advent-calendar-printable.html">Printable Advent Calendar</a></li><li><a href="/maze/theme/christmas-printable.html">Christmas Mazes</a></li><li><a href="/word-search/theme/christmas-printable.html">Christmas Word Search</a></li></ul></div></div></details>
-                <a href="/christmas/advent-calendar-printable.html" class="gp-seasonal-link">Printable Advent Calendar</a>
+                <a href="#generators" class="gp-seasonal-link">All 6 tools</a>
                 <a href="/about.html" class="gp-about-link">About</a>
             </nav>
             <div class="gp-header-actions">
@@ -170,18 +202,18 @@
     </header>
     <aside class="gp-announcement" aria-label="New printables">
         <div class="gp-wrap gp-announcement-inner">
-            <strong>New for December</strong>
-            <a href="/christmas/advent-calendar-printable.html">Printable Advent Calendar</a>
-            <a href="/maze/theme/christmas-printable.html">Christmas Mazes</a>
+            <strong>New for class</strong>
+            <a href="/tools/tracing-generator.html">Name sheets by learner</a>
+            <a href="/tools/maze-generator.html">Student maze PDFs</a>
         </div>
     </aside>
     <!-- End shared site header -->
 
     <!-- 2. HERO SECTION (Updated for Dark Mode) -->
     <section
-        class="relative pt-8 pb-12 lg:py-12 lg:min-h-[min(600px,calc(100svh-104px))] flex items-center overflow-hidden hero-bg transition-colors duration-300">
+        class="relative pt-6 pb-12 lg:py-12 lg:min-h-[min(600px,calc(100svh-104px))] flex items-center overflow-hidden hero-bg transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center h-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center h-full">
                 <!-- Left Content -->
                 <div class="text-center lg:text-left z-10  flex flex-col justify-center">
                     <div
@@ -211,20 +243,25 @@
                         class="text-base lg:text-lg text-slate-500 dark:text-slate-400 mb-8 font-medium max-w-lg mx-auto lg:mx-0 leading-relaxed">
                         Make a name tracing sheet, build a word search or print a ready-to-use activity for home or class.
                     </p>
-                    <div class="flex flex-col sm:flex-row items-center gap-2 mb-0 justify-center lg:justify-start">
-                        <a href="#generators"
-                            class="w-full sm:w-auto px-8 py-3 lg:py-4 bg-paper-900 dark:bg-brand-500 text-white dark:text-paper-900 rounded-3xl font-bold text-base hover:bg-black dark:hover:bg-brand-400 transition-all hover:-translate-y-1 shadow-xl flex items-center justify-center gap-2 animate-bounce delay-2000">
-                            <i class="fa-solid fa-wand-magic-sparkles text-accent-400 dark:text-paper-900"></i>
-                            Start Learning Fun
-                        </a>
-                        <a href="#quality"
-                            class="w-full sm:w-auto px-8 py-3 lg:py-4 bg-white dark:bg-slate-800 text-paper-900 dark:text-white border border-paper-200 dark:border-slate-700 rounded-3xl font-bold text-base hover:bg-brand-50 dark:hover:bg-slate-700 hover:border-brand-200 transition-all flex items-center justify-center gap-2 group">
-                            <i
-                                class="fa-solid fa-graduation-cap text-brand-500 group-hover:scale-110 transition-transform"></i>
-                            Preview the Worksheets
-                        </a>
+                    <div class="home-tasks">
+                        <a class="make-name" href="/tools/tracing-generator.html">Make a name sheet</a>
+                        <a class="pick-print" href="#quality">Choose a printable</a>
                     </div>
+                    <p class="more-tasks"><a href="#generators">Browse all 6 tools</a> · <a href="/tools/word-search-generator.html">Make a word search</a></p>
                 </div>
+                <div class="home-examples">
+                <aside class="name-example" aria-label="Sample worksheet">
+                    <img src="/printable-pdf/worksheets/avery-dotted-name.webp" width="718" height="669" alt="Avery in dotted handwriting on three practice lines with a blank line underneath">
+                    <div>
+                        <p class="sheet-caption">Handwriting · 1 page</p>
+                        <h2>Trace, then try it solo</h2>
+                        <p>Trace Avery three times. Write it from memory on the last line.</p>
+                        <div class="sample-actions">
+                            <a href="/printable-pdf/worksheets/avery-dotted-name-a4.pdf" download>A4 PDF</a>
+                            <a href="/printable-pdf/worksheets/avery-dotted-name-letter.pdf" download>US Letter PDF</a>
+                        </div>
+                    </div>
+                </aside>
                 <aside class="winter-scene winter-home" aria-labelledby="winter-heading">
                     <div class="winter-trees" aria-hidden="true"></div>
                     <div class="winter-sky" aria-hidden="true">
@@ -240,6 +277,7 @@
                         </div>
                     </div>
                 </aside>
+                </div>
             </div>
         </div>
     </section>
@@ -517,7 +555,11 @@
     </section>
 
     <!-- 5. QUALITY (Dark mode handled via utility classes or existing dark background) -->
-    <section id="quality" class="sheet-library"><h2>Inside a printable pack</h2><p class="lede">Choose a puzzle, print the first page and keep the solution for checking. These previews show the worksheets in the downloadable files.</p><div class="shelf"><article class="sheet-card"><div class="paper"><img src="/printable-pdf/worksheets/christmas-easy.webp" width="435" height="615" alt="First page of Christmas lights"></div><div class="card-copy"><h2 style="margin:0;font-size:1.33rem">Christmas lights</h2><p>9 × 9 grid with 6 hidden words.</p><p class="meta">A4 · 1 puzzle + 1 answer page</p><a class="action" href="/printable-pdf/worksheets/christmas-easy.pdf" download aria-label="Download Christmas lights PDF">Download PDF</a></div></article><article class="sheet-card"><div class="paper"><img src="/printable-pdf/worksheets/rosette.webp" width="435" height="615" alt="First page of Garden rosette"></div><div class="card-copy"><h2 style="margin:0;font-size:1.33rem">Garden rosette</h2><p>85 numbered dots across 2 separate loops.</p><p class="meta">A4 · 1 puzzle + 1 answer page</p><a class="action" href="/printable-pdf/worksheets/rosette.pdf" download aria-label="Download Garden rosette PDF">Download PDF</a></div></article></div><p><a href="/word-search/theme/christmas-printable.html">See all four Christmas word searches</a> · <a href="/about.html">How we make and check worksheets</a></p></section>
+    <section id="quality" class="sheet-library"><h2>Ready to print</h2><p class="lede">Choose a sheet for today. For a two-page puzzle, print page 1 for learners and save page 2 for checking.</p><div class="shelf">
+        <article class="sheet-card"><div class="paper"><img src="/printable-pdf/worksheets/avery-dotted-name.webp" width="718" height="669" alt="Dotted Avery handwriting practice sheet"></div>
+        <div class="card-copy"><h2 style="margin:0;font-size:1.33rem">Name tracing</h2><p>Three models and one empty writing line.</p><p class="meta">A4 · one page</p>
+        <a href="/tracing/preschool/name-tracing.html">Choose US Letter or customize</a>
+        <a class="action" href="/printable-pdf/worksheets/avery-dotted-name-a4.pdf" download>Download Avery PDF</a></div></article><article class="sheet-card"><div class="paper"><img src="/printable-pdf/worksheets/christmas-easy.webp" width="435" height="615" alt="First page of Christmas lights"></div><div class="card-copy"><h2 style="margin:0;font-size:1.33rem">Christmas lights</h2><p>9 × 9 grid with 6 hidden words.</p><p class="meta">A4 · 1 puzzle + 1 answer page</p><a class="action" href="/printable-pdf/worksheets/christmas-easy.pdf" download aria-label="Download Christmas lights PDF">Download PDF</a></div></article><article class="sheet-card"><div class="paper"><img src="/printable-pdf/worksheets/rosette.webp" width="435" height="615" alt="First page of Garden rosette"></div><div class="card-copy"><h2 style="margin:0;font-size:1.33rem">Garden rosette</h2><p>85 numbered dots across 2 separate loops.</p><p class="meta">A4 · 1 puzzle + 1 answer page</p><a class="action" href="/printable-pdf/worksheets/rosette.pdf" download aria-label="Download Garden rosette PDF">Download PDF</a></div></article></div><p><a href="/word-search/theme/christmas-printable.html">See all four Christmas word searches</a> · <a href="/about.html">How we make and check worksheets</a></p></section>
 
     <!-- 7. SCROLLING TESTIMONIALS (Updated) -->
 

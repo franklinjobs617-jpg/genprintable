@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Name Tracing Worksheet Generator | GenPrintable</title>
 
     <!-- Core Tech Stack -->
@@ -147,12 +147,9 @@
             <div
                 class="p-5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center lg:hidden">
                 <h2 class="text-lg font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <i class="fa-solid fa-sliders text-brand-600"></i> Settings
+                    <i class="fa-solid fa-sliders text-brand-600"></i> Edit worksheet
                 </h2>
-                <button onclick="toggleDrawer()" aria-label="Close worksheet settings"
-                    class="w-8 h-8 flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-full text-slate-500 hover:bg-slate-200 transition-colors">
-                    <i class="fa-solid fa-chevron-down"></i>
-                </button>
+                <button type="button" onclick="toggleDrawer()" aria-label="Close worksheet settings" class="trace-done">Done</button>
             </div>
 
             <!-- Scrollable Content -->
@@ -171,6 +168,12 @@
                         class="w-full bg-slate-50 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-xl p-4 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 transition-all resize-none font-sans"
                         placeholder="Type a name or short phrase...">Avery</textarea>
                     <p id="trace-input-help" class="text-sm">Try a nickname or an invented name. Text stays in this browser. Up to 300 characters.</p>
+                    <fieldset class="trace-layout">
+                        <legend>How should the lines print?</legend>
+                        <label><input type="radio" name="layout" id="perLearner" checked> One learner per page</label>
+                        <label><input type="radio" name="layout" id="together"> Keep words together</label>
+                        <p id="layoutSummary" role="status"></p>
+                    </fieldset>
                     <div class="trace-options">
                         <label>Copies of each line <input id="lineCopies" type="number" min="1" max="10" value="3"></label>
                         <label>Letter marks <select id="letterMarks"><option value="dots">Dotted letters</option><option value="light">Light gray letters</option></select></label>
@@ -262,7 +265,7 @@
             <section class="trace-toolbar" aria-labelledby="trace-make">
                 <div>
                     <h1 id="trace-make">Name Tracing Generator</h1>
-                    <p>Try Avery, a nickname or a made-up word. The PDF includes every page you see here.</p>
+                    <p>Use a nickname for each learner. Check the page count before printing.</p>
                 </div>
                 <div class="trace-output">
                     <button type="button" id="trace-edit" aria-controls="sidebar-drawer" aria-expanded="false" onclick="toggleDrawer()">Edit worksheet</button>
@@ -277,6 +280,7 @@
                 <span id="worksheetStatus" aria-live="polite">Page 1 of 1</span>
                 <button type="button" id="pageNext" aria-label="Next preview page" disabled>Next</button>
             </div>
+            <p id="learnerPreview"></p>
             <div id="canvas-container" class="trace-sheet">
                 <canvas id="tracingCanvas" width="794" height="1123" aria-label="Preview of the name tracing worksheet"></canvas>
             </div>
@@ -285,7 +289,7 @@
                 <h2>How to print a dotted name worksheet</h2>
                 <p>Type one name per line. Choose dotted letters for a patterned model or light gray for a complete model. Write the name once without a model by adding an empty copy line.</p>
                 <p>Dotted letters are a handwriting guide. For an activity with labels in sequence, use the <a href="/dots/topic/alphabet-printable.html">alphabet connect-the-dots sheets</a>. Choose US Letter or A4 and print at actual size if your printer can show every margin.</p>
-                <p>For a class list, enter one learner per line and review the page count before exporting. Long entries wrap at spaces and single words are reduced if needed. <a href="/tracing/preschool/name-tracing.html">Compare and print ready-made examples</a>.</p>
+                <p>For a class, enter one nickname per line. Each learner starts on a new page. Blank lines are skipped. Print up to 12 learners per batch. Choose Keep words together for a spelling list or blank writing lines. Long entries wrap at spaces and single words shrink to fit. <a href="/tracing/preschool/name-tracing.html">Compare and print ready-made examples</a>.</p>
                 <p><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
             </article>
         </main>

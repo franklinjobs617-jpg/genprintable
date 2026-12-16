@@ -1,0 +1,20 @@
+/* Shared mobile controls stay in the normal flow, clear of the paper. */
+.sheet-done, #settings-toggle, .maze-actions button, #dot-downloads button {
+    font-weight:700; font-size:.88rem; line-height:1.25; border-radius:11px; min-height:44px;
+    padding:8px 13px; transition:background-color .15s;
+}
+.sheet-done,#settings-toggle {color:#153f36;background:#fff;border:1px solid #72998b}
+.sheet-done {background:#105b4d;color:white}
+#settings-toggle:focus-visible,.sheet-done:focus-visible,.maze-actions button:focus-visible,#dot-downloads button:focus-visible {
+    outline:3px solid #b57b18;outline-offset:2px
+}
+@media(min-width:1024px){#settings-toggle{display:none}}
+@media(max-width:1023px){
+    #sidebar-drawer {max-height:88dvh}
+    #sidebar-drawer > div:first-child {padding:10px 20px;flex-shrink:0}
+    #sidebar-drawer input:not([type=checkbox],[type=range]),#sidebar-drawer textarea,#sidebar-drawer select{font-size:16px}
+}
+@media(max-width:400px){
+    header > div:first-child {gap:.45rem}
+    header > div:first-child h1 {line-height:1.15}
+}

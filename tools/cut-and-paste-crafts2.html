@@ -68,68 +68,110 @@
         }
     </style>
 <style>
+        body{margin:0;background:#eef4f1;color:#17352e;font:16px/1.45 system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
         #canvasWrapper{flex-shrink:0;touch-action:none}
-        main{min-width:0;min-height:0}
+        #fishStart{display:grid;place-items:center;align-content:center;gap:14px;position:absolute;inset:0;margin:auto;z-index:8;color:#173c37;width:min(88%,500px);border:0;background:white;border-radius:3px;height:min(75%,360px);box-shadow:0 8px 24px #19392d21;padding:15px}
+        #fishStart[hidden],main:has(#fishStart:not([hidden])) #canvasWrapper{visibility:hidden}
+        #fishStart img{max-width:70%;width:auto;max-height:140px}
+        #fishStart span{font-weight:700;border-radius:12px;padding:10px;background:#13574b;color:white}
+        #fishStart:disabled{opacity:1}
+        #fishStart:disabled span{background:#425f58}
+        main:has(#fishStart:not([hidden])){overflow:clip!important}
+        main{min-width:0;min-height:340px;overflow:hidden!important}
+        header{padding:15px clamp(14px,3vw,36px);background:#113e37;color:white}
+        .brand-row,header nav,.intro,.instructions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+        .brand-row{justify-content:space-between;margin-bottom:12px}
+        header h1{font-weight:800;font-size:clamp(1.04rem,2.2vw,1.43rem)}
+        header nav button,#uploadBtn{font-weight:650;min-height:44px;border:1px solid #aec3b9;border-radius:10px;padding:7px 14px;background:#fff;color:#18473e}
+        button:disabled{opacity:.55;cursor:not-allowed}
+        button:focus-visible,a:focus-visible{outline:3px solid #cf8426;outline-offset:3px}
+        #exportPdfBtn{background:#f9d994;border-color:#f9d994;color:#193e35}
+        #language{min-height:44px;padding:6px 12px;border:1px solid #aacec5;border-radius:10px;color:white;background:transparent}
+        header [aria-pressed="true"]{color:#164238;background:#c4f5df;box-shadow:inset 0 0 0 2px #126150}
+        .intro{padding:12px clamp(14px,3vw,36px);font-size:.9rem;background:#fff;justify-content:space-between}
+        .intro a{text-decoration:underline;text-underline-offset:3px;color:#15594b}
+        .instructions{gap:6px 12px}
+        aside{font-size:.88rem}
+        #statusMessage{color:#175247;line-height:1.5}
+        #partColor{min-height:44px}
+        #deletePartBtn{background:#ffe2db;color:#802115}
+        #clearAllBtn{color:#244a41}
+        body>div.flex-1{min-height:390px}
         @media(max-width:820px){
-          body{height:100dvh}
           body>div.flex-1{flex-direction:column}
-          header{padding:10px!important}
-          header h1{font-size:18px!important;line-height:1.35!important}
-          header nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
-          header button{margin:0!important;padding:8px!important;font-size:14px}
-          aside{width:100%!important;max-height:26vh;display:grid!important;grid-template-columns:1fr 1fr;gap:6px;padding:8px!important}
+          header{padding:10px 12px}
+          header nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+          #uploadBtn{grid-column:span 2}
+          header nav button,#uploadBtn{font-size:.84rem;padding:6px}
+          header h1{max-width:72%}
+          .brand-row{margin-bottom:6px}
+          .intro{font-size:.81rem;padding:10px 12px}
+          aside{width:100%!important;display:grid!important;grid-template-columns:1fr auto;gap:6px;padding:8px!important}
           aside>div{padding:4px!important;margin:0!important}
           aside h2,aside h3{display:none}
-          #configPanel{grid-column:1/-1}
-          #configPanel:not(.hidden){display:flex;align-items:center;gap:16px}
-          #configPanel div{margin:0;display:flex;align-items:center}
+          #configPanel{grid-column:1/-1;grid-row:2}
+          #configPanel:not(.hidden){display:flex;align-items:center;justify-content:space-between;gap:8px}
+          #configPanel div{margin:0;display:flex;align-items:center;gap:6px}
           #configPanel label{white-space:nowrap}
+          #deletePartBtn{width:auto}
         }
     </style>
 </head>
-
-<body class="flex flex-col h-screen bg-gray-100">
-
-    <header class="bg-blue-600 text-white p-4 shadow-md flex flex-wrap gap-2 justify-between items-center z-10">
-        <h1 class="text-2xl font-bold">GenPrintable.com - 🤖 智能剪切</h1>
-        <nav class="space-x-4">
-            <button id="uploadBtn" class="bg-blue-700 hover:bg-blue-800 font-bold py-2 px-4 rounded transition">⬆️
-                选择图片</button>
-            <button id="pickerTool"
-                class="bg-indigo-600 hover:bg-indigo-700 font-bold py-2 px-4 rounded transition shadow-lg ring-2 ring-white">🖱️
-                拾取模式</button>
-            <button id="moveTool" class="bg-yellow-600 hover:bg-yellow-700 font-bold py-2 px-4 rounded transition">✋
-                移动模式</button>
-            <button id="exportPdfBtn"
-                class="bg-purple-600 hover:bg-purple-700 font-bold py-2 px-4 rounded transition">📥 生成 PDF</button>
+<body>
+    <header>
+        <span id="zh"></span><span id="en"></span>
+        <div class="brand-row">
+            <h1 data-en="GenPrintable · Cutout maker">GenPrintable.com - 🤖 智能剪切</h1>
+            <button id="language" type="button">English</button>
+        </div>
+        <nav>
+            <button id="uploadBtn" disabled data-en="Choose a drawing">选择画作</button>
+            <button id="sampleBtn" disabled data-en="Try a fish">试试小鱼</button>
+            <button id="pickerTool" aria-pressed="true" data-en="Pick shapes">拾取部件</button>
+            <button id="moveTool" aria-pressed="false" data-en="Move">移动</button>
+            <button id="exportPdfBtn" disabled data-en="Save PDF">导出 PDF</button>
         </nav>
     </header>
-    <p class="text-sm bg-white p-3">选择自己的画作，点按轮廓内的区域提取部件。每张 A4 最多打印两个部件，图片在本机处理。请勿使用含有儿童个人信息的照片。 <a class="underline" href="/">首页</a> · <a class="underline" href="/tools/cut-and-paste-crafts.html">下载纸艺练习</a> · <a class="underline" href="/privacy.html">隐私政策</a> · <a class="underline" href="/contact.html">反馈</a></p>
-
+    <div class="intro">
+        <div>
+            <p data-en="Choose a drawing, then tap inside a closed outline. Change its color or move the piece to check the cut.">选择自己的画作，点按封闭轮廓内的区域提取部件，可调整颜色或移动检查。</p>
+            <p data-en="The A4 PDF fits two pieces per page in selection order. Images stay on your device. Avoid personal photos.">按选取顺序排版，每张 A4 最多打印两个部件。图片仅在本机处理，请勿使用个人照片。</p>
+        </div>
+        <div class="instructions">
+            <a href="/" data-en="Home">首页</a>
+            <a href="/tools/cut-and-paste-crafts.html" data-en="Print an owl instead">下载猫头鹰模板</a>
+            <a href="/privacy.html" data-en="Privacy">隐私政策</a>
+            <a href="/contact.html" data-en="Help">反馈</a>
+        </div>
+    </div>
     <div class="flex-1 flex overflow-hidden relative">
         <aside class="w-72 bg-white p-4 shadow-lg overflow-y-auto z-10 flex flex-col">
             <div class="mb-4 p-3 bg-blue-50 rounded-lg border border-blue-100">
-                <h3 class="font-bold text-blue-800 mb-1">状态监控</h3>
-                <div id="statusMessage" class="text-sm text-blue-600 font-mono">等待引擎...</div>
+                <h3 class="font-bold mb-1" data-en="Workspace">当前进度</h3>
+                <div role="status" id="statusMessage" class="text-sm text-blue-600 font-mono">等待引擎...</div>
             </div>
-            <h2 class="text-xl font-semibold mb-4 mt-2">部件设置</h2>
+            <h2 class="text-xl font-semibold mb-4 mt-2" data-en="Selected piece">部件设置</h2>
             <div id="configPanel" class="hidden bg-gray-50 p-3 rounded-lg border border-gray-200 mb-4">
                 <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700">填充颜色:</label>
+                    <label for="partColor" class="block text-sm font-medium text-gray-700" data-en="Fill color">填充颜色</label>
                     <input type="color" id="partColor"
                         class="h-8 w-12 border border-gray-300 rounded mt-1 cursor-pointer" />
                 </div>
-                <button id="deletePartBtn"
+                <button id="deletePartBtn" data-en="Remove"
                     class="bg-red-500 hover:bg-red-600 text-white text-sm font-bold py-2 px-4 rounded w-full">🗑️
                     删除部件</button>
             </div>
             <div class="mt-auto space-y-2">
-                <button id="clearAllBtn"
+                <button id="clearAllBtn" data-en="Reset"
                     class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded w-full">重置画布</button>
             </div>
         </aside>
 
         <main class="flex-1 flex justify-center items-center bg-gray-200 p-4 relative overflow-auto">
+            <button id="fishStart" type="button" disabled>
+                <img src="/images/fish-outline.png" width="600" height="400" alt="">
+                <span data-en="Try the fish drawing">用小鱼试一试</span>
+            </button>
             <div id="canvasWrapper" class="relative bg-white shadow-2xl border border-gray-300 overflow-hidden"
                 style="width: 800px; height: 600px;">
                 <canvas id="mainCanvas" class="absolute top-0 left-0"></canvas>
@@ -141,7 +183,7 @@
                     class="absolute inset-0 bg-white/90 z-50 flex flex-col justify-center items-center force-hidden">
                     <div class="animate-spin rounded-full h-12 w-12 border-4 border-blue-600 border-t-transparent mb-4">
                     </div>
-                    <div class="text-blue-600 font-bold text-lg">AI 正在识别轮廓...</div>
+                    <div class="text-blue-600 font-bold text-lg" data-en="Finding outlines…">正在识别轮廓…</div>
                 </div>
             </div>
         </main>
@@ -186,6 +228,47 @@
         let activeTool = 'picker';
         let selectedPartId = null;
 
+        const languageButton = document.getElementById('language');
+        const sample = document.getElementById('sampleBtn');
+        const starter = document.getElementById('fishStart');
+        starter.onclick = () => sample.click();
+        const labels = document.querySelectorAll('[data-en]');
+        for (const el of labels) el.dataset.zh = el.textContent.trim();
+        let english = location.hash === '#en' || (location.hash !== '#zh' && !navigator.language.startsWith('zh'));
+        const tr = (en, zh) => english ? en : zh;
+        let message = ['Loading the editor…', '正在加载工具…'];
+        function statusText(en, zh) {
+            message = [en, zh];
+            els.statusMessage.textContent = tr(en, zh);
+            els.exportPdfBtn.disabled = parts.length === 0;
+        }
+        function language() {
+            document.documentElement.lang = tr('en', 'zh');
+            for (const el of labels) el.textContent = tr(el.dataset.en, el.dataset.zh);
+            languageButton.textContent = tr('中文', 'English');
+            statusText(...message);
+        }
+        languageButton.onclick = () => { english = !english; language(); };
+        window.addEventListener('hashchange', () => {
+            if (['#en', '#zh'].includes(location.hash)) {
+                english = location.hash === '#en';
+                language();
+            }
+        });
+        language();
+        function selectedCount() {
+            if (!parts.length) return statusText('Pick a shape to start.', '请选择一个部件。');
+            const n = parts.length, pages = Math.ceil(n / 2);
+            statusText(n + (n === 1 ? ' piece' : ' pieces') + ' · A4 · ' + pages + (pages === 1 ? ' page' : ' pages'),
+                       '已提取 ' + n + ' 个部件 · A4 共 ' + pages + ' 页');
+        }
+        function loadDrawing(url) {
+            const img = new Image();
+            img.onerror = () => statusText('Could not open this picture. Try a PNG or JPG.', '无法读取图片，请尝试 PNG 或 JPG。');
+            img.onload = () => processImage(img);
+            img.src = url;
+        }
+        sample.onclick = () => loadDrawing('/images/fish-outline.png');
         // --- Utils: Loading Control ---
         function showLoading() {
             els.loadingOverlay.classList.remove('force-hidden');
@@ -203,7 +286,7 @@
 
         function loadOpenCv() {
             if (document.getElementById('opencv-script')) return;
-            els.statusMessage.innerHTML = '⏳ 加载引擎中...';
+            statusText('Loading the editor…', '正在加载工具…');
             const script = document.createElement('script');
             script.id = 'opencv-script';
             script.src = 'https://pub-476193f3c5084ebaabd517e2c8788715.r2.dev/opencv.js';
@@ -219,11 +302,12 @@
                     if (window.cv && window.cv.Mat) {
                         clearInterval(checkCv);
                         cv = window.cv;
-                        els.statusMessage.innerHTML = '✅ <b>引擎就绪</b><br>请选择图片';
+                        els.uploadBtn.disabled = sample.disabled = starter.disabled = false;
+                        statusText('Ready. Try the fish or choose your drawing.', '工具就绪，请选择图片或试试小鱼。');
                     }
                 }, 100);
             };
-            script.onerror = () => { els.statusMessage.textContent = '加载失败，请刷新重试或下载纸艺练习。'; };
+            script.onerror = () => { statusText('Reload the editor or use the owl template.', '加载失败，请刷新重试或下载纸艺练习。'); };
             document.body.appendChild(script);
         }
 
@@ -233,24 +317,21 @@
         els.fileInput.addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
-            if (!cv) return alert("引擎尚未就绪，请稍候...");
-
+            if (!cv) return;
             const reader = new FileReader();
-            reader.onload = (evt) => {
-                const img = new Image();
-                img.onload = () => {
-                    processImage(img);
-                };
-                img.src = evt.target.result;
-            };
+            reader.onload = evt => loadDrawing(evt.target.result);
+            reader.onerror = () => statusText('Try a different file.', '无法读取文件，请更换图片。');
             reader.readAsDataURL(file);
             els.fileInput.value = '';
         });
 
         function processImage(img) {
             // 1. 显示遮罩
+            starter.hidden = true;
             showLoading();
-            els.statusMessage.innerText = "⏳ 正在处理...";
+            statusText('Finding outlines…', '正在处理…');
+            els.exportPdfBtn.disabled = true;
+            els.uploadBtn.disabled = sample.disabled = starter.disabled = true;
 
             // 2. 异步处理防止卡死 UI
             setTimeout(() => {
@@ -276,14 +357,17 @@
                     els.svgLayer.innerHTML = '';
                     els.configPanel.classList.add('hidden');
 
+                    selectedPartId = null;
+                    setTool('picker');
                     // 核心识别
                     detectContours();
 
                 } catch (err) {
                     console.error(err);
-                    els.statusMessage.innerText = "❌ 错误: " + err.message;
+                    statusText('Use a drawing with clearer edges.', '请使用轮廓更清晰的图片。');
                 } finally {
                     // 3. 强制隐藏遮罩
+                    els.uploadBtn.disabled = sample.disabled = starter.disabled = false;
                     hideLoading();
                 }
             }, 100);
@@ -319,6 +403,7 @@
                         if (pathData) {
                             allContours.push({
                                 pathData,
+                                outline: Array.from(approx.data32S),
                                 area,
                                 mat: cnt, // 引用
                                 bbox: cv.boundingRect(cnt)
@@ -333,8 +418,8 @@
                         approx.delete();
                     } else cnt.delete();
                 }
-                els.statusMessage.innerHTML = `✅ 识别到 ${allContours.length} 个部件`;
-
+                if (allContours.length) statusText('Tap inside an outline to pick a piece.', '已识别到轮廓，请点按轮廓内部。');
+                else statusText('No outlines found. Try a bolder drawing.', '未找到轮廓，请尝试线条更清楚的图片。');
             } finally {
                 src.delete(); dst.delete(); gray.delete(); hierarchy.delete(); contours.delete();
             }
@@ -370,7 +455,7 @@
             if (match) {
                 createPart(match);
                 flashHighlight(match.pathData);
-                els.statusMessage.innerText = "✂️ 已提取";
+                selectedCount();
             }
         });
 
@@ -396,7 +481,7 @@
                 id: 'p' + Date.now(),
                 x: c.bbox.x, y: c.bbox.y, originX: c.bbox.x, originY: c.bbox.y,
                 w: c.bbox.width, h: c.bbox.height,
-                path: c.pathData,
+                path: c.pathData, outline: c.outline,
                 img: crop.toDataURL(),
                 color: null
             };
@@ -412,13 +497,9 @@
 
             div.innerHTML = `
                 <svg width="100%" height="100%" viewBox="0 0 ${part.w} ${part.h}">
-                    <defs>
-                        <pattern id="pat-${part.id}" width="100%" height="100%" patternUnits="userSpaceOnUse">
-                            <image href="${part.img}" width="${part.w}" height="${part.h}" />
-                        </pattern>
-                    </defs>
-                    <path d="${part.path}" transform="translate(-${part.x}, -${part.y})" 
-                          fill="url(#pat-${part.id})" stroke="black" stroke-width="1" />
+                    <image href="${part.img}" width="${part.w}" height="${part.h}" />
+                    <path d="${part.path}" transform="translate(-${part.x}, -${part.y})"
+                          fill="none" stroke="#182a2b" stroke-width="2" />
                 </svg>
             `;
 
@@ -478,6 +559,7 @@
                 el.classList.add('selected');
                 selectedPartId = el.id;
                 els.configPanel.classList.remove('hidden');
+                els.partColorInput.value = parts.find(part => part.id === el.id).color || '#ffffff';
             }
         }
 
@@ -487,21 +569,22 @@
 
         function setTool(t) {
             activeTool = t;
-            els.pickerTool.className = t === 'picker' ? 'bg-indigo-600 text-white py-2 px-4 rounded shadow-lg ring-2' : 'bg-gray-500 text-white py-2 px-4 rounded opacity-70';
-            els.moveTool.className = t === 'move' ? 'bg-yellow-600 text-white py-2 px-4 rounded shadow-lg ring-2' : 'bg-gray-500 text-white py-2 px-4 rounded opacity-70';
+            els.pickerTool.setAttribute('aria-pressed', String(t === 'picker'));
+            els.moveTool.setAttribute('aria-pressed', String(t === 'move'));
             els.canvasWrapper.style.cursor = t === 'picker' ? 'crosshair' : 'default';
         }
 
         // --- Other Buttons ---
         els.clearAllBtn.addEventListener('click', () => {
-            if (confirm("重置?")) {
+            if (confirm(tr('Clear the drawing and all pieces?', '清空画布和所有部件？'))) {
                 parts = []; allContours.forEach(c => c.mat.delete()); allContours = []; selectPart(null);
                 originalImage = null;
+                starter.hidden = false;
                 ctx.clearRect(0, 0, workW, workH);
                 els.svgLayer.innerHTML = '';
                 document.querySelectorAll('.part-preview').forEach(e => e.remove());
                 els.fileInput.value = '';
-                els.statusMessage.innerText = "已重置";
+                statusText('Canvas cleared. Choose a drawing.', '已重置，请选择画作。');
             }
         });
 
@@ -510,6 +593,7 @@
                 document.getElementById(selectedPartId).remove();
                 parts = parts.filter(p => p.id !== selectedPartId);
                 selectPart(null);
+                selectedCount();
             }
         });
 
@@ -525,9 +609,9 @@
 
         // --- Export ---
         els.exportPdfBtn.addEventListener('click', () => {
-            if (parts.length === 0) return alert("没有部件");
+            if (!parts.length) return;
 
-            if (!window.jspdf) return alert('导出组件尚未就绪，请刷新重试。');
+            if (!window.jspdf) return alert(tr('Please reload the PDF exporter.', '导出组件尚未就绪，请刷新重试。'));
             const doc = new window.jspdf.jsPDF();
             parts.forEach((p, i) => {
                 if (i && i % 2 === 0) doc.addPage();
@@ -547,7 +631,18 @@
                     brush.stroke(shape);
                     image = piece.toDataURL();
                 }
-                doc.addImage(image, 'PNG', (210-p.w*k)/2, y, p.w*k, p.h*k);
+                const x = (210 - p.w * k) / 2;
+                doc.addImage(image, 'PNG', x, y, p.w*k, p.h*k);
+                // A white interior can lose its edge when clipped. Stroke the original
+                // contour in paper units so the cut line survives any image scale.
+                const points = p.outline, steps = [];
+                for (let j = 2; j < points.length; j += 2) {
+                    steps.push([(points[j]-points[j-2])*k, (points[j+1]-points[j-1])*k]);
+                }
+                doc.setLineWidth(0.6);
+                doc.setLineJoin('round');
+                doc.setDrawColor(24, 42, 43);
+                doc.lines(steps, x+(points[0]-p.originX)*k, y+(points[1]-p.originY)*k, [1,1], 'S', true);
             });
             doc.save('craft.pdf');
         });
