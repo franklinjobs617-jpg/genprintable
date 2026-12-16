@@ -219,6 +219,10 @@ def run(browser,w):
         download('#exportPdfBtn','craft')
         page.click('#deletePartBtn')
         assert page.is_disabled('#exportPdfBtn')
+        # Removing a piece leaves the source drawing on the canvas.
+        assert page.is_hidden('#fishStart') and page.is_enabled('#sampleBtn')
+        page.once('dialog', lambda dialog: dialog.accept())
+        page.click('#clearAllBtn')
         page.click('#fishStart')
         page.wait_for_function("document.querySelector('#statusMessage').innerText.includes('inside an outline')")
         page.locator('#mainCanvas').click()
