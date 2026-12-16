@@ -17,6 +17,7 @@
         drawer.classList.toggle('translate-y-full', !open);
         backdrop.classList.toggle('hidden', !open);
         drawer.inert = !desktop.matches && !open;
+        for (const region of document.querySelectorAll('header,main')) region.inert = open;
         editButton.setAttribute('aria-expanded', String(open));
     }
     window.toggleDrawer = () => {
@@ -33,6 +34,10 @@
 
     const preview = document.getElementById('tracingCanvas');
     const copy = document.getElementById('lineCopies');
+    const split = document.getElementById('perLearner');
+    const together = document.getElementById('together');
+    const summary = document.getElementById('layoutSummary');
+    const learner = document.getElementById('learnerPreview');
     const paperInput = document.getElementById('paperSize');
     const sizeInput = document.getElementById('fontSizeRange');
     const sizeLabel = document.getElementById('sizeLabel');
@@ -86,6 +91,8 @@
     window.quickFill = type => {
         const examples = { name: 'Avery', words: 'look\nplay\nwith', blank: '\n\n\n\n' };
         text.value = examples[type];
+        (type === 'name' ? split : together).checked = true;
+        pageIndex = 0;
         copy.value = type === 'name' ? '3' : '1';
         update();
     };
@@ -103,7 +110,9 @@
         const ctx = preview.getContext('2d');
         ctx.font = `${size}px ${font}`;
         const copies = Math.max(1, Math.min(10, Math.trunc(Number(copy.value)) || 1));
-        const rows = [];
+        const rows = [], pages = [], learners = [];
+        const separate = split.checked;
+        let problem = '';
         const rowHeight = Math.max(69, Math.ceil(size * (guideType === 'four' ? 1.79 : 1.58)));
         let fit = false;
         function wrap(line) {
@@ -121,6 +130,7 @@
             return result;
         }
         for (const source of text.value.split('\n')) {
+            if (separate && !source.trim()) continue;
             const lines = wrap(source);
             for (let repetition = 0; repetition < copies; repetition++) {
                 for (const line of lines) {
@@ -131,11 +141,26 @@
                 }
             }
             if (empty.checked && source.trim()) rows.push({ text: '', size });
+            if (separate) {
+                learners.push(source.trim());
+                pages.push(rows.splice(0));
+            }
         }
         const pageRows = Math.max(1, Math.floor((paper.height - 142) / rowHeight));
-        const pages = [];
-        for (let i = 0; i < rows.length; i += pageRows) pages.push(rows.slice(i, i + pageRows));
-        return { paper, size, font, margin, available, rowHeight, pages, fit, marks: markInput.value, guide: guideType };
+        if (separate) {
+            if (!pages.length) {
+                problem = 'Enter a nickname or choose Blank lines for handwriting practice.';
+                pages.push([]);
+            } else if (pages.some(group => group.length > pageRows)) {
+                problem = 'A learner needs more than one sheet. Reduce copies or font size to fit ' + pageRows + ' rows.';
+            }
+        } else {
+            for (let i = 0; i < rows.length; i += pageRows) pages.push(rows.slice(i, i + pageRows));
+        }
+        if (pages.length > maxPages) problem = 'Split your list into batches of up to ' + maxPages + ' pages.';
+        if (!separate && guideType === 'none' && !text.value.trim()) problem = 'Choose writing guides or enter a word.';
+        return { paper, size, font, margin, available, rowHeight, pages, fit, marks: markInput.value, guide: guideType,
+                 learners, separate, problem };
     }
 
     let mask;
@@ -208,25 +233,34 @@
     }
 
     function render() {
-        drawPage(preview, layout, pageIndex);
+        preview.parentElement.hidden = Boolean(layout.problem);
+        if (!layout.problem) drawPage(preview, layout, pageIndex);
+        learner.textContent = layout.problem ? '' : layout.separate
+            ? 'Learner ' + (pageIndex + 1) + ' · ' + layout.learners[pageIndex]
+            : 'Shared practice sheet';
+        document.querySelector('.trace-preview-title').hidden = Boolean(layout.problem);
         preview.parentElement.style.setProperty('--trace-paper-ratio', layout.paper.width / layout.paper.height);
         previous.disabled = pageIndex === 0;
         next.disabled = pageIndex >= layout.pages.length - 1;
         status.textContent = `Page ${pageIndex + 1} of ${layout.pages.length}` + (layout.fit ? ' · Long text resized' : '');
-        download.disabled = !ready || exporting || layout.pages.length > maxPages;
+        download.disabled = !ready || exporting || Boolean(layout.problem);
     }
     function update() {
         layout = buildLayout();
         pageIndex = Math.min(pageIndex, layout.pages.length - 1);
         sizeLabel.textContent = layout.size;
         render();
-        if (ready && !exporting) {
-            exportStatus.textContent = layout.pages.length > maxPages
-                ? `Use fewer copies or shorter text to export up to ${maxPages} pages.`
-                : `${layout.paper.label} PDF · ${layout.pages.length} ${layout.pages.length === 1 ? 'page' : 'pages'}`;
-        }
+        const count = layout.pages.length;
+        const info = (layout.separate ? layout.learners.length + (count === 1 ? ' learner · ' : ' learners · ') : 'Shared practice · ')
+            + count + (count === 1 ? ' page' : ' pages');
+        summary.textContent = layout.problem || (layout.separate ? info + ' · Blank lines skipped.' : 'Entries will print together. Use this for word lists.');
+        if (ready && !exporting) exportStatus.textContent = layout.problem || layout.paper.label + ' PDF · ' + info;
     }
-    [text, copy, paperInput, sizeInput, empty, markInput].forEach(field => field.addEventListener('input', update));
+    [text, copy, paperInput, sizeInput, empty, markInput, split, together].forEach(field =>
+        field.addEventListener('input', () => {
+            if (field === text || field === split || field === together) pageIndex = 0;
+            update();
+        }));
     previous.addEventListener('click', () => { pageIndex--; render(); });
     next.addEventListener('click', () => { pageIndex++; render(); });
 
@@ -262,7 +296,7 @@
         try {
             await loadHandwritingFont();
             const current = buildLayout();
-            if (current.pages.length > maxPages) throw new Error('Too many pages');
+            if (current.problem) throw new Error(current.problem);
             const pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'pt', format: current.paper.format, compress: true });
             const image = document.createElement('canvas');
             for (let i = 0; i < current.pages.length; i++) {

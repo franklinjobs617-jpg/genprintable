@@ -68,14 +68,16 @@ def header(route):
     printable_menu = group('Ready to print', PRINTABLES, route)
     desktop = disclosure('Tools', tool_menu) + disclosure('Printables', printable_menu + christmas_menu, 'gp-wide')
     mobile = disclosure('Menu', christmas_menu + tool_menu + printable_menu + group('About GenPrintable', ABOUT, route), 'gp-wide')
+    featured = ('All 6 tools', '#generators') if route == '/' else CHRISTMAS[0]
+    links = (('Name sheets by learner', TOOLS[1][1]), ('Student maze PDFs', TOOLS[2][1])) if route == '/' else CHRISTMAS[:2]
     announcement = ''
     if route in ANNOUNCE_ON:
         announcement = f'''
     <aside class="gp-announcement" aria-label="New printables">
         <div class="gp-wrap gp-announcement-inner">
-            <strong>New for December</strong>
-            {link(*CHRISTMAS[0], route)}
-            {link(*CHRISTMAS[1], route)}
+            <strong>{'New for class' if route == '/' else 'New for December'}</strong>
+            {link(*links[0], route)}
+            {link(*links[1], route)}
         </div>
     </aside>'''
     return f'''{START}
@@ -84,7 +86,7 @@ def header(route):
             <a class="gp-brand" href="/"{' aria-current="page"' if route == '/' else ''}><span class="gp-brand-mark" aria-hidden="true"></span>GenPrintable</a>
             <nav class="gp-desktop-nav" aria-label="Main navigation">
                 {desktop}
-                {link(*CHRISTMAS[0], route, 'gp-seasonal-link')}
+                {link(*featured, route, 'gp-seasonal-link')}
                 {link('About', '/about.html', route, 'gp-about-link')}
             </nav>
             <div class="gp-header-actions">
@@ -121,7 +123,7 @@ def refresh(source, route, year):
         end = source.index('</header>', start) + len('</header>')
     source = source[:start] + header(route) + source[end:]
     source = re.sub(r'<footer\b[^>]*>.*?</footer>', lambda _: footer(route, year), source, count=1, flags=re.S)
-    if HEAD not in source:
+    if '/styles/site-navigation.css' not in source and '/script/site-navigation.js' not in source:
         source = source.replace('</head>', f'    {HEAD}\n</head>', 1)
     return source
 
@@ -137,7 +139,8 @@ def main():
         route = urlsplit(url.text).path
         path = ROOT / (route.lstrip('/') or 'index.html')
         source = path.read_text()
-        if '<footer' not in source:
+        # Standalone tool editors have their own header and controls.
+        if '<footer' not in source or route == '/tools/color-by-number.html':
             continue
         updated = refresh(source, route, args.year)
         if updated != source:

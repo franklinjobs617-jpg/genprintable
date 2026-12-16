@@ -110,7 +110,7 @@
       $('solve').textContent = showing ? 'Hide' : 'Solve';
       $('show-route').textContent = showing ? 'Hide route' : 'Solve';
       $('show-route').setAttribute('aria-pressed', String(showing));
-      status.textContent = cols + ' × ' + rows + (showing ? ' · Answer shown' : ' · Puzzle ready') +
+      status.textContent = 'A4 · ' + cols + ' × ' + rows + (showing ? ' · Previewing answer' : ' · Puzzle ready') +
         (Math.max(cols, rows) > 65 ? ' · Very fine lines. Use a smaller grid for pencil work.' : '') +
         (window.jspdf ? '' : ' · PDF library unavailable. Save PNG or reload.');
     } catch (error) { status.textContent = error.message + ' Export paused.'; }
@@ -129,15 +129,20 @@
     if (!window.jspdf) return;
     const doc = new window.jspdf.jsPDF({unit:'mm', format:'a4', compress:true});
     const paper = document.createElement('canvas');
-    for (const [i, answer] of (kind === 'pdf-pair' ? [false,true] : [showing]).entries()) {
+    for (const [i, answer] of (kind === 'pdf-pair' ? [false,true] : [kind === 'pdf-key']).entries()) {
       if (i) doc.addPage();
       paint(paper, answer);
       doc.addImage(paper.toDataURL('image/png'), 'PNG', 0, 0, 210, 297);
     }
-    doc.save(kind === 'pdf-pair' ? 'maze-with-answer.pdf' : showing ? 'maze-answer.pdf' : 'maze.pdf');
+    doc.save(kind === 'pdf-pair' ? 'maze-with-answer.pdf' : kind === 'pdf-key' ? 'maze-answer.pdf' : 'maze.pdf');
   }
   document.querySelectorAll('[data-export]').forEach(b => b.onclick = () => save(b.dataset.export));
   for (const id of ['solve','show-route']) $(id).onclick = () => { showing = !showing; refresh(); };
+  $('easy-maze').onclick = () => {
+    $('width').value = $('height').value = '8';
+    $('entry').value = 'horizontal';
+    refresh(true);
+  };
   for (const id of ['create-maze','quick-generate']) $(id).onclick = () => refresh(true);
   for (const id of ['input-title','input-subtitle','height','width','wall-size','entry','color','solveColor','picker-wall','picker-path'])
     $(id).addEventListener('input', () => refresh());

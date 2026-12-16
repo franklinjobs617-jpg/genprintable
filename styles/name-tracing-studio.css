@@ -37,3 +37,21 @@
     src: url("./handwriting-fonts/eduvicwantbeginner.woff2") format("woff2");
     font-display: swap;
 }
+
+.trace-layout {border:1px solid #8eafa6;border-radius:12px;padding:6px 12px 10px}
+.trace-layout legend {font-size:.87rem;font-weight:750;padding:0 4px}
+.trace-layout label {display:flex;align-items:center;gap:9px;font-size:.88rem;min-height:44px;cursor:pointer}
+.trace-layout input {accent-color:#156458;width:18px;height:18px}
+#layoutSummary,#learnerPreview {font-size:.84rem;line-height:1.5;overflow-wrap:anywhere}
+#learnerPreview {text-align:center;margin:0 auto 8px;max-width:90%;font-weight:700}
+#learnerPreview:empty {display:none}
+.trace-preview-title {margin-inline:4px;gap:5px}
+.trace-preview-title span {min-width:0}
+#downloadBtn:disabled {opacity:.58}
+@media(max-width:480px){.trace-output{display:grid;grid-template-columns:1fr 1fr;gap:6px}.trace-output label{justify-content:center}.trace-output #downloadBtn{grid-column:1/-1}.trace-output select{max-width:26vw}.trace-preview-title span{max-width:40%}}
+.trace-preview-title[hidden],.trace-sheet[hidden]{display:none}
+
+.trace-done{min-height:44px;padding:8px 14px;background:#115849;color:white;border-radius:11px;font-size:.88rem;font-weight:700}
+#sidebar-drawer>div:first-child{padding-block:10px}
+html:not(.dark) #theme-toggle .fa-sun, html.dark #theme-toggle .fa-moon{display:none}
+@media(max-width:480px){#sidebar-drawer textarea,#sidebar-drawer select,#sidebar-drawer input[type=number]{font-size:16px}}
