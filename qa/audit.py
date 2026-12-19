@@ -43,6 +43,10 @@ def check():
         if s in sitepages:
             assert seo(paths[s])==baseline['indexed'][s],('SEO or verification change',s)
         raw=paths[s].read_text()
+        if s == 'privacy.html':
+            # Keep the policy readable before visitors make their consent choices.
+            scripts = ' '.join(d.xpath('//script/@src|//script/text()'))
+            assert not re.search(r'googletagmanager|google-analytics|gtag\s*\(|adsbygoogle|fundingchoicesmessages', scripts, re.I),s
         if 'adsbygoogle.js' in raw:ads.add(s)
         if 'googletagmanager.com' in raw:
             assert raw.count('googletagmanager.com')==1 and raw.count("gtag('config'")==1,s
@@ -59,7 +63,7 @@ def check():
             if dest.endswith('.pdf'):linked.add(dest)
     assert ads=={'dots/adults/'+s+'.html' for s in ['for-adults-printable','free-printable','printable']},ads
     assert ga==ads|{'dots/difficulty/hard-printable.html','dots/difficulty/extreme-printable.html',
-                    'about.html','terms.html','contact.html','pricing.html','privacy.html'},ga
+                    'about.html','terms.html','contact.html','pricing.html'},ga
     for s,p in paths.items():
         if p.suffix in ('.html','.css','.js','.svg','.py','.json','.cjs'):
             text=p.read_text()
